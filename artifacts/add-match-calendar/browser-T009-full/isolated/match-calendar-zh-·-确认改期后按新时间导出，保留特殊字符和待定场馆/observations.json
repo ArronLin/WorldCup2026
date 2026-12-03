@@ -1,0 +1,26 @@
+{
+  "result": "通过",
+  "lang": "zh",
+  "fixture": true,
+  "file": {
+    "filename": "worldcup-2026-match-1.ics",
+    "uid": "worldcup-2026-match-1@worldcup2026",
+    "utc": "20260612T200000Z",
+    "sha256": "572185ee0a2e5f8bb7b39d8d7bb101e64de018b951c68332415ed983cf3ac31f",
+    "lines": [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//WorldCup2026//Match Calendar//EN",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:worldcup-2026-match-1@worldcup2026",
+      "DTSTAMP:20261202T022034Z",
+      "DTSTART:20260612T200000Z",
+      "SUMMARY:测试 Équipe\\, A\\; B\\\\C\\n第二行 vs 南非",
+      "LOCATION:场馆待定",
+      "DESCRIPTION:演示赛程快照，时间可能调整。",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ]
+  }
+}

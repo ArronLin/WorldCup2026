@@ -1,0 +1,40 @@
+{
+  "result": "通过",
+  "lang": "zh",
+  "fixture": true,
+  "file": {
+    "filename": "worldcup-2026-match-1.ics",
+    "uid": "worldcup-2026-match-1@worldcup2026",
+    "utc": "20260612T200000Z",
+    "sha256": "8c7ece9a626b8bc00ac7f192dbd92fcb71ff38ac22a173d9a9493c69ea2ae72f",
+    "lines": [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//WorldCup2026//Match Calendar//EN",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:worldcup-2026-match-1@worldcup2026",
+      "DTSTAMP:20261201T080844Z",
+      "DTSTART:20260612T200000Z",
+      "SUMMARY:测试 Équipe\\, A\\; B\\\\C\\n第二行 vs 南非",
+      "LOCATION:场馆待定",
+      "DESCRIPTION:演示赛程快照，时间可能调整。",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ],
+    "sample": {
+      "path": "artifacts/add-match-calendar/samples/18017b5ac63c324b2e368f19ea590c657a0fe6890ab6988f051fc8333882d8b6/zh/match-1/rescheduled-fixture/worldcup-2026-match-1.ics",
+      "build": "18017b5ac63c324b2e368f19ea590c657a0fe6890ab6988f051fc8333882d8b6",
+      "lang": "zh",
+      "matchId": 1,
+      "variant": "rescheduled-fixture",
+      "uid": "worldcup-2026-match-1@worldcup2026",
+      "utc": "20260612T200000Z",
+      "sha256": "8c7ece9a626b8bc00ac7f192dbd92fcb71ff38ac22a173d9a9493c69ea2ae72f",
+      "fixture": true,
+      "summary": "测试 Équipe\\, A\\; B\\\\C\\n第二行 vs 南非",
+      "venue": "场馆待定",
+      "description": "演示赛程快照，时间可能调整。"
+    }
+  }
+}

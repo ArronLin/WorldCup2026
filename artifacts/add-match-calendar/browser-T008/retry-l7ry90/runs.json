@@ -1,0 +1,20 @@
+{
+  "feature": {
+    "port": 4173,
+    "path": "artifacts/add-match-calendar/browser-T008/retry-l7ry90/feature-results.json",
+    "expected": 20,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "exitCode": 0
+  },
+  "full": {
+    "port": 4173,
+    "path": "artifacts/add-match-calendar/browser-T008/retry-l7ry90/full-results.json",
+    "expected": 106,
+    "unexpected": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "exitCode": 0
+  }
+}

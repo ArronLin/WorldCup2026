@@ -1,0 +1,62 @@
+{
+  "build": "36a6ea645170ade4728abfd2440413a3040fe8b904a6d8b259167597c1d51dd3",
+  "samples": [
+    {
+      "path": "artifacts/add-match-calendar/samples/36a6ea645170ade4728abfd2440413a3040fe8b904a6d8b259167597c1d51dd3/en/match-1/rescheduled-fixture/worldcup-2026-match-1.ics",
+      "build": "36a6ea645170ade4728abfd2440413a3040fe8b904a6d8b259167597c1d51dd3",
+      "lang": "en",
+      "matchId": 1,
+      "variant": "rescheduled-fixture",
+      "uid": "worldcup-2026-match-1@worldcup2026",
+      "utc": "20260612T200000Z",
+      "sha256": "341e7b44ae881067aeb2af7f17dafae7c2371fce4d31567ffcbf6df1987cf28d",
+      "fixture": true,
+      "summary": "测试 Équipe\\, A\\; B\\\\C\\n第二行 vs South Africa",
+      "venue": "Venue TBD",
+      "description": "Demo schedule snapshot. Times may change."
+    },
+    {
+      "path": "artifacts/add-match-calendar/samples/36a6ea645170ade4728abfd2440413a3040fe8b904a6d8b259167597c1d51dd3/en/match-1/snapshot/worldcup-2026-match-1.ics",
+      "build": "36a6ea645170ade4728abfd2440413a3040fe8b904a6d8b259167597c1d51dd3",
+      "lang": "en",
+      "matchId": 1,
+      "variant": "snapshot",
+      "uid": "worldcup-2026-match-1@worldcup2026",
+      "utc": "20260611T190000Z",
+      "sha256": "b62bfe11d8ff40d492213097c06cbf8ef7f4ab3b983a85a8c7b7d1788019c6bd",
+      "fixture": false,
+      "summary": "Mexico vs South Africa",
+      "venue": "Estadio Azteca\\, Mexico City",
+      "description": "Demo schedule snapshot. Times may change."
+    },
+    {
+      "path": "artifacts/add-match-calendar/samples/36a6ea645170ade4728abfd2440413a3040fe8b904a6d8b259167597c1d51dd3/zh/match-1/rescheduled-fixture/worldcup-2026-match-1.ics",
+      "build": "36a6ea645170ade4728abfd2440413a3040fe8b904a6d8b259167597c1d51dd3",
+      "lang": "zh",
+      "matchId": 1,
+      "variant": "rescheduled-fixture",
+      "uid": "worldcup-2026-match-1@worldcup2026",
+      "utc": "20260612T200000Z",
+      "sha256": "a90dd9693e144a18b9bd359ed52b214754a91d7616353a337ce25fb6552d1d99",
+      "fixture": true,
+      "summary": "测试 Équipe\\, A\\; B\\\\C\\n第二行 vs 南非",
+      "venue": "场馆待定",
+      "description": "演示赛程快照，时间可能调整。"
+    },
+    {
+      "path": "artifacts/add-match-calendar/samples/36a6ea645170ade4728abfd2440413a3040fe8b904a6d8b259167597c1d51dd3/zh/match-1/snapshot/worldcup-2026-match-1.ics",
+      "build": "36a6ea645170ade4728abfd2440413a3040fe8b904a6d8b259167597c1d51dd3",
+      "lang": "zh",
+      "matchId": 1,
+      "variant": "snapshot",
+      "uid": "worldcup-2026-match-1@worldcup2026",
+      "utc": "20260611T190000Z",
+      "sha256": "5309460bf411e12c461c2dd5dc736e0be2443f752701e17f844de6df53f616c4",
+      "fixture": false,
+      "summary": "墨西哥 vs 南非",
+      "venue": "阿兹特克体育场，墨西哥城",
+      "description": "演示赛程快照，时间可能调整。"
+    }
+  ],
+  "manualAcceptance": "AC22 发布必需，待授权 QA 签认"
+}

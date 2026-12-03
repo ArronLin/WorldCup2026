@@ -1,0 +1,55 @@
+{
+  "result": "通过",
+  "lang": "zh",
+  "condition": "服务故障",
+  "probeStatus": 503,
+  "navigated": [
+    1,
+    2
+  ],
+  "aiRequests": 0,
+  "downloads": [
+    {
+      "filename": "worldcup-2026-match-2.ics",
+      "uid": "worldcup-2026-match-2@worldcup2026",
+      "utc": "20260612T020000Z",
+      "sha256": "713299ccb04436476a9d23fe29c0e74c785aafc0c43b034e8c736bc30287dc53",
+      "lines": [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//WorldCup2026//Match Calendar//EN",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "UID:worldcup-2026-match-2@worldcup2026",
+        "DTSTAMP:20261201T044114Z",
+        "DTSTART:20260612T020000Z",
+        "SUMMARY:韩国 vs 捷克",
+        "LOCATION:阿克龙体育场，萨波潘",
+        "DESCRIPTION:演示赛程快照，时间可能调整。",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ]
+    },
+    {
+      "filename": "worldcup-2026-match-2.ics",
+      "uid": "worldcup-2026-match-2@worldcup2026",
+      "utc": "20260612T020000Z",
+      "sha256": "a667409e258e1e41871937789c41b706947ca0a360da8342114efedc4a7e91d5",
+      "lines": [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//WorldCup2026//Match Calendar//EN",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "UID:worldcup-2026-match-2@worldcup2026",
+        "DTSTAMP:20261201T044115Z",
+        "DTSTART:20260612T020000Z",
+        "SUMMARY:韩国 vs 捷克",
+        "LOCATION:阿克龙体育场，萨波潘",
+        "DESCRIPTION:演示赛程快照，时间可能调整。",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ]
+    }
+  ]
+}
