@@ -1,0 +1,899 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\GitHub\\WorldCup2026\\node_modules\\playwright\\cli.js",
+      "test",
+      "e2e/match-calendar.spec.js",
+      "--config",
+      "artifacts/add-match-calendar/browser-T006/isolated-preview.config.mjs",
+      "--output",
+      "artifacts/add-match-calendar/browser-T006/attempt-46-isolated",
+      "--reporter",
+      "list,json",
+      "--fully-parallel",
+      "--workers",
+      "2"
+    ],
+    "configFile": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\isolated-preview.config.mjs",
+    "rootDir": "D:/GitHub/WorldCup2026/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/GitHub/WorldCup2026/artifacts/add-match-calendar/browser-T006/attempt-46-isolated",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/GitHub/WorldCup2026/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "match-calendar.spec.js",
+      "file": "match-calendar.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "zh · AI 未配置时浏览两场比赛并下载当前场",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13360,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:09:52.888Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "first",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\first-0e89f4b0e51d6d74ee241a4e9ef70017a9496845.ics"
+                    },
+                    {
+                      "name": "repeat",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\repeat-87072c39c7647b2231be611939c5626640106f8c.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\验证结果-a701cee4115c324a28cc4dd1de52e130603136da.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-21f04515304c95886934",
+          "file": "match-calendar.spec.js",
+          "line": 111,
+          "column": 5
+        },
+        {
+          "title": "zh · AI 服务故障时浏览两场比赛并下载当前场",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13700,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:09:52.937Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "first",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\first-a74dfd65039e6fda3af82a9c08baccb7a9085244.ics"
+                    },
+                    {
+                      "name": "repeat",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\repeat-8653c408e19feb1af0559151d7711329533a971f.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\验证结果-4a555d2e05088edd625dfe47872de44b7e8f3cb5.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-000bde76c89659faa680",
+          "file": "match-calendar.spec.js",
+          "line": 111,
+          "column": 5
+        },
+        {
+          "title": "zh · 比赛已取消。并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3519,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:09.663Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-比赛已取消。并阻止下载\\attachments\\验证结果-0e3fb80971ca4fa85b1c3da1069e73e6579deeb3.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-d362a5b66bd65dc10b96",
+          "file": "match-calendar.spec.js",
+          "line": 157,
+          "column": 5
+        },
+        {
+          "title": "zh · 新开球时间尚未确认。并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3308,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:10.039Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-新开球时间尚未确认。并阻止下载\\attachments\\验证结果-82c36dfd407e65fd2a122d046eb7cc09995085bb.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-3f7398d7172bff12f919",
+          "file": "match-calendar.spec.js",
+          "line": 157,
+          "column": 5
+        },
+        {
+          "title": "zh · 无法确定开球时间。并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4058,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:13.340Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-无法确定开球时间。并阻止下载\\attachments\\验证结果-0b2584b6ee62e0a2dc2271ba2b15fda3e948c530.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-9edd576bcd38e55653f3",
+          "file": "match-calendar.spec.js",
+          "line": 157,
+          "column": 5
+        },
+        {
+          "title": "zh · 确认改期后按新时间导出，保留特殊字符和待定场馆",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4976,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:13.459Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rescheduled-fixture",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-确认改期后按新时间导出，保留特殊字符和待定场馆\\attachments\\rescheduled-fixture-b796e020606aa92ff08e4276403c586166e2da53.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-确认改期后按新时间导出，保留特殊字符和待定场馆\\attachments\\验证结果-468ddb2d11457ad016d1a7167ba86d8de080fe2b.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-16ea6e6b2acae51a17b3",
+          "file": "match-calendar.spec.js",
+          "line": 175,
+          "column": 3
+        },
+        {
+          "title": "zh · 生成文件失败后从原入口重试",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4395,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:17.500Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "retry",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-生成文件失败后从原入口重试\\attachments\\retry-402bc6bfac3a16b3e53974f5355d7680ec87e0d7.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-生成文件失败后从原入口重试\\attachments\\验证结果-995f502b95ac7c06fc69406e1433a215accafbc9.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-07e970f68d5545163829",
+          "file": "match-calendar.spec.js",
+          "line": 200,
+          "column": 5
+        },
+        {
+          "title": "zh · 发起下载失败后从原入口重试",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4471,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:18.501Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "retry",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-发起下载失败后从原入口重试\\attachments\\retry-86bf5b957dd6414e5f7fe24a41a7f13322a6fbd8.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-发起下载失败后从原入口重试\\attachments\\验证结果-4ee7ec985daec4e8a42bb72e840d1768b0ac7166.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-43ff6af2a45635d84880",
+          "file": "match-calendar.spec.js",
+          "line": 200,
+          "column": 5
+        },
+        {
+          "title": "en · AI 未配置时浏览两场比赛并下载当前场",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5504,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:23.046Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "first",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\first-be465630615e7a3e8261d6a378d46a0f21562587.ics"
+                    },
+                    {
+                      "name": "repeat",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\repeat-18e0021774c7612d129c638fe1a3176ba39076a9.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\验证结果-5629fa737ec9b849ca68bea727143c07301f3951.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-74f20212b9f60b660915",
+          "file": "match-calendar.spec.js",
+          "line": 111,
+          "column": 5
+        },
+        {
+          "title": "en · AI 服务故障时浏览两场比赛并下载当前场",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6344,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:26.069Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "first",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\first-86f958cf6ca2dbedb8ea031234081708f49db620.ics"
+                    },
+                    {
+                      "name": "repeat",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\repeat-bab82cd419cebb5c7ae9c21abb9ed0d34573406f.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\验证结果-129d4d6cfb27cd45b1306e32bba192240f89dc4a.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-0f2a45bc32cd1f41bf24",
+          "file": "match-calendar.spec.js",
+          "line": 111,
+          "column": 5
+        },
+        {
+          "title": "en · This match has been cancelled.并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2181,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:28.614Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-This-match-has-been-cancelled-并阻止下载\\attachments\\验证结果-a688945ca02ebe13867ea88d31d2ff934b1d299c.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-6cc4921c183fa03f15b9",
+          "file": "match-calendar.spec.js",
+          "line": 157,
+          "column": 5
+        },
+        {
+          "title": "en · The new kick-off time is yet to be confirmed.并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2335,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:30.872Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-The-ne-8ac9e-s-yet-to-be-confirmed-并阻止下载\\attachments\\验证结果-4a544405bb6c6759bf1a6e5f086fc7c24cc41816.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-cf25b319f9155a9cc886",
+          "file": "match-calendar.spec.js",
+          "line": 157,
+          "column": 5
+        },
+        {
+          "title": "en · The kick-off time could not be determined.并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2251,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:32.472Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-The-ki-40169-uld-not-be-determined-并阻止下载\\attachments\\验证结果-5300764727e441ae2102f423ad41f94015b0a080.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-4f924bb2647773332f63",
+          "file": "match-calendar.spec.js",
+          "line": 157,
+          "column": 5
+        },
+        {
+          "title": "en · 确认改期后按新时间导出，保留特殊字符和待定场馆",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:33.317Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rescheduled-fixture",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-确认改期后按新时间导出，保留特殊字符和待定场馆\\attachments\\rescheduled-fixture-d8445e7d53e882528ac26af1e5d0c5c043c47ce4.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-确认改期后按新时间导出，保留特殊字符和待定场馆\\attachments\\验证结果-ae7d8827bee302184a3e0dbbea65f40644197618.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-0bfa1c8719e675042370",
+          "file": "match-calendar.spec.js",
+          "line": 175,
+          "column": 3
+        },
+        {
+          "title": "en · 生成文件失败后从原入口重试",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3779,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:34.786Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "retry",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-生成文件失败后从原入口重试\\attachments\\retry-8f2c91b9e75fb5f8d312f318a3f99c64c85397a1.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-生成文件失败后从原入口重试\\attachments\\验证结果-2518085e1cbe6ec7664284eebe75f6d3bccb1994.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-964b948a2e237040ff8f",
+          "file": "match-calendar.spec.js",
+          "line": 200,
+          "column": 5
+        },
+        {
+          "title": "en · 发起下载失败后从原入口重试",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4060,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T03:10:36.648Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "retry",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-发起下载失败后从原入口重试\\attachments\\retry-1cbf5011dd242a8103a806f675401e21fcf56035.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-发起下载失败后从原入口重试\\attachments\\验证结果-a5b3336de3e2008e36a6c35b0781fabdc9e0b594.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-d0ddcadb4abfce2e43ed",
+          "file": "match-calendar.spec.js",
+          "line": 200,
+          "column": 5
+        }
+      ],
+      "suites": [
+        {
+          "title": "zh · 浏览器取消下载",
+          "file": "match-calendar.spec.js",
+          "line": 238,
+          "column": 8,
+          "specs": [
+            {
+              "title": "取消后仍可浏览且没有已导入提示",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4020,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T03:10:21.966Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "验证结果",
+                          "contentType": "application/json",
+                          "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-zh-·-浏览器取消下载-取消后仍可浏览且没有已导入提示\\attachments\\验证结果-b5a5ae8cfef1aaedb55144ab100e0c1a0deb74b7.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "891bdf9174355986892d-efdebebfa9169f3f871d",
+              "file": "match-calendar.spec.js",
+              "line": 241,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "en · 浏览器取消下载",
+          "file": "match-calendar.spec.js",
+          "line": 238,
+          "column": 8,
+          "specs": [
+            {
+              "title": "取消后仍可浏览且没有已导入提示",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3865,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T03:10:38.642Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "验证结果",
+                          "contentType": "application/json",
+                          "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T006\\attempt-46-isolated\\match-calendar-en-·-浏览器取消下载-取消后仍可浏览且没有已导入提示\\attachments\\验证结果-9eac4f784e19f82c7579095939e83f54f8dd5b63.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "891bdf9174355986892d-945396a07d6079b5b979",
+              "file": "match-calendar.spec.js",
+              "line": 241,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-01T03:09:50.531Z",
+    "duration": 52405.744,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

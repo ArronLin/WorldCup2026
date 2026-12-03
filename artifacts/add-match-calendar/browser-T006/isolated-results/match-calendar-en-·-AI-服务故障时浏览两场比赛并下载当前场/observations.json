@@ -1,0 +1,55 @@
+{
+  "result": "通过",
+  "lang": "en",
+  "condition": "服务故障",
+  "probeStatus": 503,
+  "navigated": [
+    1,
+    2
+  ],
+  "aiRequests": 0,
+  "downloads": [
+    {
+      "filename": "worldcup-2026-match-2.ics",
+      "uid": "worldcup-2026-match-2@worldcup2026",
+      "utc": "20260612T020000Z",
+      "sha256": "767f220a5979c6e1b6f7de3e90a85bcc7a63f106f38e3e0177ecab41acf4ace3",
+      "lines": [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//WorldCup2026//Match Calendar//EN",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "UID:worldcup-2026-match-2@worldcup2026",
+        "DTSTAMP:20261201T014950Z",
+        "DTSTART:20260612T020000Z",
+        "SUMMARY:South Korea vs Czech Republic",
+        "LOCATION:Estadio Akron\\, Zapopan",
+        "DESCRIPTION:Demo schedule snapshot. Times may change.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ]
+    },
+    {
+      "filename": "worldcup-2026-match-2.ics",
+      "uid": "worldcup-2026-match-2@worldcup2026",
+      "utc": "20260612T020000Z",
+      "sha256": "1fd9d3e04353464aebc377410f5c0ae0e05d48e48924987a163694ca9a29ed1b",
+      "lines": [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//WorldCup2026//Match Calendar//EN",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "UID:worldcup-2026-match-2@worldcup2026",
+        "DTSTAMP:20261201T014951Z",
+        "DTSTART:20260612T020000Z",
+        "SUMMARY:South Korea vs Czech Republic",
+        "LOCATION:Estadio Akron\\, Zapopan",
+        "DESCRIPTION:Demo schedule snapshot. Times may change.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ]
+    }
+  ]
+}

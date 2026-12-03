@@ -1,0 +1,26 @@
+{
+  "result": "通过",
+  "lang": "en",
+  "fixture": true,
+  "file": {
+    "filename": "worldcup-2026-match-1.ics",
+    "uid": "worldcup-2026-match-1@worldcup2026",
+    "utc": "20260612T200000Z",
+    "sha256": "65b735d9c477a928269e5f3979e036a75068e1e17bd99b1a104b00597d65ad4a",
+    "lines": [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//WorldCup2026//Match Calendar//EN",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:worldcup-2026-match-1@worldcup2026",
+      "DTSTAMP:20261201T015445Z",
+      "DTSTART:20260612T200000Z",
+      "SUMMARY:测试 Équipe\\, A\\; B\\\\C\\n第二行 vs South Africa",
+      "LOCATION:Venue TBD",
+      "DESCRIPTION:Demo schedule snapshot. Times may change.",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ]
+  }
+}

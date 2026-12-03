@@ -1,0 +1,4174 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\GitHub\\WorldCup2026\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\playwright.config.mjs",
+      "--output",
+      "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results",
+      "--reporter=list,json"
+    ],
+    "configFile": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\playwright.config.mjs",
+    "rootDir": "D:/GitHub/WorldCup2026/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/GitHub/WorldCup2026/artifacts/add-match-calendar/browser-T007-full/attempt-48-fixed-port-retry/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/GitHub/WorldCup2026/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "added-coverage-report.spec.js",
+      "file": "added-coverage-report.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "offline report shows true aggregates, both source statuses and optional D=0 files",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1199,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:32.299Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b01a39e1d759b7ee4524-076ee83bf8aa45ad3a92",
+          "file": "added-coverage-report.spec.js",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "keyboard, file search, line filters and copied line links work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 779,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:35.584Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b01a39e1d759b7ee4524-f8180bd1fd7821eed4f1",
+          "file": "added-coverage-report.spec.js",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "375px layout keeps page within the viewport and scrolls long code inside its panel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 546,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:36.430Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b01a39e1d759b7ee4524-e382188ba20048e6d3b6",
+          "file": "added-coverage-report.spec.js",
+          "line": 57,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "export-logs.spec.js",
+      "file": "export-logs.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "真实 ZIP 内容、凭据遮盖及重复导出 zh",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2430,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:39.815Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "58965f97c7e2e1bc0fc9-4092cf0e3ca61890736d",
+          "file": "export-logs.spec.js",
+          "line": 64,
+          "column": 2
+        },
+        {
+          "title": "真实 ZIP 内容、凭据遮盖及重复导出 en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3624,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:42.290Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "58965f97c7e2e1bc0fc9-03ace5e66ce236550870",
+          "file": "export-logs.spec.js",
+          "line": 64,
+          "column": 2
+        }
+      ],
+      "suites": [
+        {
+          "title": "导出日志 E2E",
+          "file": "export-logs.spec.js",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "需求 2.1：设置面板中\"导出日志\"按钮存在且可用",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2684,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T04:40:32.317Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "58965f97c7e2e1bc0fc9-468b3e83f173a5ac88b0",
+              "file": "export-logs.spec.js",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "需求 3.2 + 2.4：点击按钮触发下载，文件名匹配格式，之后按钮恢复可用",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2732,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T04:40:37.044Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "58965f97c7e2e1bc0fc9-71ad823a80015441914b",
+              "file": "export-logs.spec.js",
+              "line": 38,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "follow-teams.empty-retry.spec.js",
+      "file": "follow-teams.empty-retry.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "no follows and no matches are separate, and removing the last follow updates returning schedule",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2682,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:37.055Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e554939e3504513a708d-98903b6d23c0e120d247",
+          "file": "follow-teams.empty-retry.spec.js",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "schedule 503 retries without losing saved follows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1620,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:39.792Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e554939e3504513a708d-6bda5e5d157f298c0819",
+          "file": "follow-teams.empty-retry.spec.js",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "follow-teams.keyboard-race.spec.js",
+      "file": "follow-teams.keyboard-race.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "keyboard can follow, filter, select a stage and open a match with visible focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1839,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:41.495Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f441a0ffc7eca56ac5c5-aa1ac1f0938a54cc0599",
+          "file": "follow-teams.keyboard-race.spec.js",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "rapid filter changes and reversed language responses leave the latest intent visible",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3389,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:43.388Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f441a0ffc7eca56ac5c5-794778003dde5286f404",
+          "file": "follow-teams.keyboard-race.spec.js",
+          "line": 9,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "follow-teams.language.spec.js",
+      "file": "follow-teams.language.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Chinese-English-Chinese preserves details, filters, results and static notice",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:46.011Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be99423e9a521062b13f-7e45b9875da90272888d",
+          "file": "follow-teams.language.spec.js",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "both empty states and unsaved warning translate in both directions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5842,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:51.004Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be99423e9a521062b13f-2230d4ddac0fa224c04e",
+          "file": "follow-teams.language.spec.js",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "English full journey works without AI; controls fit a narrow screen in both themes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3414,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:56.894Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be99423e9a521062b13f-6466dd736f275a7b2b50",
+          "file": "follow-teams.language.spec.js",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "follow-teams.persistence.spec.js",
+      "file": "follow-teams.persistence.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "real UI follows two teams, removes one, refreshes and restores in a new page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3947,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:46.880Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fbfd86ed7c2ef1c56e3e-03723822e5408ad1c1bd",
+          "file": "follow-teams.persistence.spec.js",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "invalid team entries have no follow action",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1000,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:50.877Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fbfd86ed7c2ef1c56e3e-b68a0e4992bb03519f1c",
+          "file": "follow-teams.persistence.spec.js",
+          "line": 10,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "follow-teams.schedule.spec.js",
+      "file": "follow-teams.schedule.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "follows combine with stages and survive same-tab return, refresh resets only filters",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3404,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:51.952Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb89cc3fd9885e199e8f-7239d37543983f151e37",
+          "file": "follow-teams.schedule.spec.js",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "fixture has exact union, stable grouped order and deduplicated IDs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1622,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:55.406Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb89cc3fd9885e199e8f-afbf02e6bac2b5b8f91d",
+          "file": "follow-teams.schedule.spec.js",
+          "line": 11,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "follow-teams.storage.spec.js",
+      "file": "follow-teams.storage.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "corrupt and denied read records are reported without blocking browsing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 641,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:57.070Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c0a99a684cee3c875d-45e7e01a5fb0f6cebd3e",
+          "file": "follow-teams.storage.spec.js",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "follow-key read denial allows a temporary follow; later save recovers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1338,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:57.733Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c0a99a684cee3c875d-c8980e857d415380f65c",
+          "file": "follow-teams.storage.spec.js",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "write failure preserves state across routes; a later save persists the full set",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1523,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:40:59.094Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c0a99a684cee3c875d-43fc1c23cad4710f202d",
+          "file": "follow-teams.storage.spec.js",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "all storage denied still starts and allows temporary follows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1411,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:00.657Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c0a99a684cee3c875d-c1bd010803dd9921c033",
+          "file": "follow-teams.storage.spec.js",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "503 is an error and a user retry really fetches the data again",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1249,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:02.107Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62c0a99a684cee3c875d-f45c25603ab10f84124a",
+          "file": "follow-teams.storage.spec.js",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "history.spec.js",
+      "file": "history.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "场景 A：单队 7 届倒序，每条含届次/轮次/对手/比分且无空白项",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1747,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:00.380Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "256e00334ecda521afce-a26a55b9da4a1719d50e",
+          "file": "history.spec.js",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "场景 E（前半）：未选择态、非法参数回落、参数大小写不敏感",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 663,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:02.157Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "256e00334ecda521afce-9bd6461754e6d84a66b5",
+          "file": "history.spec.js",
+          "line": 37,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "场景 D：语言切换后已选状态不丢失",
+          "file": "history.spec.js",
+          "line": 60,
+          "column": 6,
+          "specs": [
+            {
+              "title": "切换为英文后选择原样保留",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1293,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T04:41:02.849Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "256e00334ecda521afce-d94034cc370822ce7304",
+              "file": "history.spec.js",
+              "line": 66,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "match-calendar.spec.js",
+      "file": "match-calendar.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "zh · 下载第 1 场演示赛程快照",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3167,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:03.454Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "snapshot",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-下载第-1-场演示赛程快照\\attachments\\snapshot-81334a2acff70be06c7fa8106402f26621be210a.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-下载第-1-场演示赛程快照\\attachments\\验证结果-666afc72c2f4b6ef3c1e0bd3f605fe8ef62d02b4.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-108cb019314727fa54d8",
+          "file": "match-calendar.spec.js",
+          "line": 124,
+          "column": 3
+        },
+        {
+          "title": "zh · AI 未配置时浏览两场比赛并下载当前场",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3784,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:06.650Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "first",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\first-6004cecbf48139369363ee48886becf0e27c8aa7.ics"
+                    },
+                    {
+                      "name": "repeat",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\repeat-63944bec3b9f1b7539ab6f60a2e4c104de52788e.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\验证结果-d3e5bc4ca3674702938292dd0c38d013bf004a20.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-21f04515304c95886934",
+          "file": "match-calendar.spec.js",
+          "line": 136,
+          "column": 5
+        },
+        {
+          "title": "zh · AI 服务故障时浏览两场比赛并下载当前场",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4883,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:10.464Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "first",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\first-40800e52741b8edbd6a5c4206721a4e3fb48dcf5.ics"
+                    },
+                    {
+                      "name": "repeat",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\repeat-0c5b2a7763e4284cb016ed430934f2396618fd2c.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\验证结果-f2cc0496a6cfa652ad08d5f7b68bcfcec654fab0.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-000bde76c89659faa680",
+          "file": "match-calendar.spec.js",
+          "line": 136,
+          "column": 5
+        },
+        {
+          "title": "zh · 比赛已取消。并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2109,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:15.389Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-比赛已取消。并阻止下载\\attachments\\验证结果-cb819db9181f02a9360199347e6c10ea697301d2.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-d362a5b66bd65dc10b96",
+          "file": "match-calendar.spec.js",
+          "line": 182,
+          "column": 5
+        },
+        {
+          "title": "zh · 新开球时间尚未确认。并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1741,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:17.530Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-新开球时间尚未确认。并阻止下载\\attachments\\验证结果-abfa487065ff7ec7e02cd64d5ee2ef5c5492ff07.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-3f7398d7172bff12f919",
+          "file": "match-calendar.spec.js",
+          "line": 182,
+          "column": 5
+        },
+        {
+          "title": "zh · 无法确定开球时间。并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1798,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:19.302Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-无法确定开球时间。并阻止下载\\attachments\\验证结果-3c1731b78204c46906ebc728364636274fa11920.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-9edd576bcd38e55653f3",
+          "file": "match-calendar.spec.js",
+          "line": 182,
+          "column": 5
+        },
+        {
+          "title": "zh · 确认改期后按新时间导出，保留特殊字符和待定场馆",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2891,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:21.127Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rescheduled-fixture",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-确认改期后按新时间导出，保留特殊字符和待定场馆\\attachments\\rescheduled-fixture-9bcf5c57933a6aafec5c27459376f434eeb22657.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-确认改期后按新时间导出，保留特殊字符和待定场馆\\attachments\\验证结果-8762745c36a9697c3b23e212baa9d56e60aae6fd.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-16ea6e6b2acae51a17b3",
+          "file": "match-calendar.spec.js",
+          "line": 200,
+          "column": 3
+        },
+        {
+          "title": "zh · 生成文件失败后从原入口重试",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2949,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:24.052Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "retry",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-生成文件失败后从原入口重试\\attachments\\retry-d2a92517de87c3da0e7799696de5323272d075a0.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-生成文件失败后从原入口重试\\attachments\\验证结果-b5d861c9208f1b9392a4ed26e494c0fdf985319f.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-07e970f68d5545163829",
+          "file": "match-calendar.spec.js",
+          "line": 225,
+          "column": 5
+        },
+        {
+          "title": "zh · 发起下载失败后从原入口重试",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3130,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:27.046Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "retry",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-发起下载失败后从原入口重试\\attachments\\retry-93a15067338301a7281990c60b92744bae7120c0.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-发起下载失败后从原入口重试\\attachments\\验证结果-d99db8e49b27b8c79cbe196331df8dbc20e7c727.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-43ff6af2a45635d84880",
+          "file": "match-calendar.spec.js",
+          "line": 225,
+          "column": 5
+        },
+        {
+          "title": "en · 下载第 1 场演示赛程快照",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:32.762Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "snapshot",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-下载第-1-场演示赛程快照\\attachments\\snapshot-bdda749589c5d3c90b5c4eebe590b9344783134b.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-下载第-1-场演示赛程快照\\attachments\\验证结果-b65f433a61a3fc7750f890becdd42488a648406a.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-b924ea7edff21a1fe856",
+          "file": "match-calendar.spec.js",
+          "line": 124,
+          "column": 3
+        },
+        {
+          "title": "en · AI 未配置时浏览两场比赛并下载当前场",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3250,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:35.520Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "first",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\first-c62e2df8e37c5316f8572e4ef4cab5e296c4d48f.ics"
+                    },
+                    {
+                      "name": "repeat",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\repeat-047aa9ae0897953ace755080d7ad0b04620f527b.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-AI-未配置时浏览两场比赛并下载当前场\\attachments\\验证结果-dcb8ebf044d631773b21a7b0036f1358e12a840f.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-74f20212b9f60b660915",
+          "file": "match-calendar.spec.js",
+          "line": 136,
+          "column": 5
+        },
+        {
+          "title": "en · AI 服务故障时浏览两场比赛并下载当前场",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4296,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:38.802Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "first",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\first-4152231eb4e236602f5961962e23ca1cb2e9cd56.ics"
+                    },
+                    {
+                      "name": "repeat",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\repeat-42c4567ada657a371796cbca894525c14f93b7eb.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-AI-服务故障时浏览两场比赛并下载当前场\\attachments\\验证结果-6463ceb7046c4e4b4aca1a2219e258ec4b630d91.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-0f2a45bc32cd1f41bf24",
+          "file": "match-calendar.spec.js",
+          "line": 136,
+          "column": 5
+        },
+        {
+          "title": "en · This match has been cancelled.并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1765,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:43.137Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-This-match-has-been-cancelled-并阻止下载\\attachments\\验证结果-5678ac49058183242214265557748c16613ca23e.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-6cc4921c183fa03f15b9",
+          "file": "match-calendar.spec.js",
+          "line": 182,
+          "column": 5
+        },
+        {
+          "title": "en · The new kick-off time is yet to be confirmed.并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1662,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:44.946Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-The-ne-8ac9e-s-yet-to-be-confirmed-并阻止下载\\attachments\\验证结果-a4364e943ec793f4dd265fc1dc26f379e0400305.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-cf25b319f9155a9cc886",
+          "file": "match-calendar.spec.js",
+          "line": 182,
+          "column": 5
+        },
+        {
+          "title": "en · The kick-off time could not be determined.并阻止下载",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:46.648Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-The-ki-40169-uld-not-be-determined-并阻止下载\\attachments\\验证结果-18ae74acb34e55e767a25253f5a5f1d9927a6ab4.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-4f924bb2647773332f63",
+          "file": "match-calendar.spec.js",
+          "line": 182,
+          "column": 5
+        },
+        {
+          "title": "en · 确认改期后按新时间导出，保留特殊字符和待定场馆",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2587,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:48.513Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rescheduled-fixture",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-确认改期后按新时间导出，保留特殊字符和待定场馆\\attachments\\rescheduled-fixture-a2181282d7f5340f68f2d30252425516ab897a11.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-确认改期后按新时间导出，保留特殊字符和待定场馆\\attachments\\验证结果-e8bbcab989a05e854e4e6f52ce8ee782c0aeb036.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-0bfa1c8719e675042370",
+          "file": "match-calendar.spec.js",
+          "line": 200,
+          "column": 3
+        },
+        {
+          "title": "en · 生成文件失败后从原入口重试",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2986,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:51.145Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "retry",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-生成文件失败后从原入口重试\\attachments\\retry-c40b0f990142e84199a996c1dd373a0cad575959.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-生成文件失败后从原入口重试\\attachments\\验证结果-1bd010bec8194b5b189d1c6a778bee7208ccf5bd.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-964b948a2e237040ff8f",
+          "file": "match-calendar.spec.js",
+          "line": 225,
+          "column": 5
+        },
+        {
+          "title": "en · 发起下载失败后从原入口重试",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3039,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:54.180Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "retry",
+                      "contentType": "text/calendar",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-发起下载失败后从原入口重试\\attachments\\retry-ec74f6566a7d7621cf93cae8dea4ab945fd06573.ics"
+                    },
+                    {
+                      "name": "验证结果",
+                      "contentType": "application/json",
+                      "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-发起下载失败后从原入口重试\\attachments\\验证结果-aa8c343082b96f2b3b9e68df70291868f1acf07b.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "891bdf9174355986892d-d0ddcadb4abfce2e43ed",
+          "file": "match-calendar.spec.js",
+          "line": 225,
+          "column": 5
+        }
+      ],
+      "suites": [
+        {
+          "title": "zh · 浏览器取消下载",
+          "file": "match-calendar.spec.js",
+          "line": 263,
+          "column": 8,
+          "specs": [
+            {
+              "title": "取消后仍可浏览且没有已导入提示",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2488,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T04:41:30.221Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "验证结果",
+                          "contentType": "application/json",
+                          "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-zh-·-浏览器取消下载-取消后仍可浏览且没有已导入提示\\attachments\\验证结果-7dc30361d5ea575331740e37cc65cf8d95b266ff.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "891bdf9174355986892d-efdebebfa9169f3f871d",
+              "file": "match-calendar.spec.js",
+              "line": 266,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "en · 浏览器取消下载",
+          "file": "match-calendar.spec.js",
+          "line": 263,
+          "column": 8,
+          "specs": [
+            {
+              "title": "取消后仍可浏览且没有已导入提示",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2698,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T04:41:57.259Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "验证结果",
+                          "contentType": "application/json",
+                          "path": "D:\\GitHub\\WorldCup2026\\artifacts\\add-match-calendar\\browser-T007-full\\attempt-48-fixed-port-retry\\results\\match-calendar-en-·-浏览器取消下载-取消后仍可浏览且没有已导入提示\\attachments\\验证结果-476986a2521b4f42e34e1b01516c9e0847657759.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "891bdf9174355986892d-945396a07d6079b5b979",
+              "file": "match-calendar.spec.js",
+              "line": 266,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "schedule-calendar-bounds.spec.js",
+      "file": "schedule-calendar-bounds.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "calendar bounds include both ends and do not constrain handwritten application",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4469,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:04.232Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "deb25ddd85423af3264a-61cfd6bb5ba67b3d9c54",
+          "file": "schedule-calendar-bounds.spec.js",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "month and year controls cannot escape a cross-month tournament",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:08.738Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "deb25ddd85423af3264a-dd29c917e437a24ba5fd",
+          "file": "schedule-calendar-bounds.spec.js",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "empty snapshot disables calendars but preserves text and Apply",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1287,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:10.452Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "deb25ddd85423af3264a-dc7ef0a5d33f3cc7ab62",
+          "file": "schedule-calendar-bounds.spec.js",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "schedule-calendar.spec.js",
+      "file": "schedule-calendar.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "calendar interaction and layout zh dark 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2046,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:11.826Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54338ded617904f2ed05-9f03a63968f98ee3c74a",
+          "file": "schedule-calendar.spec.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "calendar interaction and layout zh dark 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3423,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:13.904Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54338ded617904f2ed05-e69779096f4a09ff17af",
+          "file": "schedule-calendar.spec.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "calendar interaction and layout zh light 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1921,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:17.358Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54338ded617904f2ed05-a96cbb93a30c055dbf93",
+          "file": "schedule-calendar.spec.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "calendar interaction and layout zh light 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3102,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:19.310Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54338ded617904f2ed05-f5adca5a9f4da7d96d85",
+          "file": "schedule-calendar.spec.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "calendar interaction and layout en dark 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2097,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:22.441Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54338ded617904f2ed05-d7f1fdd484d0f15440f8",
+          "file": "schedule-calendar.spec.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "calendar interaction and layout en dark 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:24.575Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54338ded617904f2ed05-40d789e5f180121a4865",
+          "file": "schedule-calendar.spec.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "calendar interaction and layout en light 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2023,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:27.848Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54338ded617904f2ed05-4f2d56f4f43620bf3d6f",
+          "file": "schedule-calendar.spec.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "calendar interaction and layout en light 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3183,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:29.904Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54338ded617904f2ed05-f54a373877858eaa8b31",
+          "file": "schedule-calendar.spec.js",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "calendar preserves ISO dates in UTC",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1295,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:33.143Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54338ded617904f2ed05-45a16d6e7c0a23afb2d6",
+          "file": "schedule-calendar.spec.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "calendar preserves ISO dates in Asia/Shanghai",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1300,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:34.473Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54338ded617904f2ed05-1dfa83762dafb753a18a",
+          "file": "schedule-calendar.spec.js",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "calendar preserves ISO dates in Pacific/Apia",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1405,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:35.809Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "54338ded617904f2ed05-d4c85284a0c8bdcf9cd6",
+          "file": "schedule-calendar.spec.js",
+          "line": 35,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "schedule-date-range.spec.js",
+      "file": "schedule-date-range.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "US3 unobscured long date summary zh dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3019,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:37.291Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-2a1ebd5f9013876c247b",
+          "file": "schedule-date-range.spec.js",
+          "line": 64,
+          "column": 3
+        },
+        {
+          "title": "US3 unobscured long date summary zh light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:40.352Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-e70d9e60f70229e4ad40",
+          "file": "schedule-date-range.spec.js",
+          "line": 64,
+          "column": 3
+        },
+        {
+          "title": "US3 unobscured long date summary en dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3160,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:43.193Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-7cf9935f3df07cee4823",
+          "file": "schedule-date-range.spec.js",
+          "line": 64,
+          "column": 3
+        },
+        {
+          "title": "US3 unobscured long date summary en light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3277,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:46.397Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-994153bf8d22d9626939",
+          "file": "schedule-date-range.spec.js",
+          "line": 64,
+          "column": 3
+        },
+        {
+          "title": "US3 keyboard applies, repairs and clears while reporting one count",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1369,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:49.716Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-4c8be6fd78bc459bdc13",
+          "file": "schedule-date-range.spec.js",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "US3 page navigation discards drafts; refresh and new tab reset dates only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4366,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:51.134Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-3ad1d8cf7b8cc92439fd",
+          "file": "schedule-date-range.spec.js",
+          "line": 95,
+          "column": 1
+        },
+        {
+          "title": "US3 actual language and theme transitions preserve applied",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3647,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:55.549Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-33794fe45ded6e46d59b",
+          "file": "schedule-date-range.spec.js",
+          "line": 106,
+          "column": 3
+        },
+        {
+          "title": "US3 actual language and theme transitions preserve draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3691,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:41:59.244Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-4b62511b30c03ac919c4",
+          "file": "schedule-date-range.spec.js",
+          "line": 106,
+          "column": 3
+        },
+        {
+          "title": "US3 actual language and theme transitions preserve error",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4152,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:00.147Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-40b23013d0f3d7342136",
+          "file": "schedule-date-range.spec.js",
+          "line": 106,
+          "column": 3
+        },
+        {
+          "title": "US3 returning after changed follows recomputes the applied date intersection",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5426,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:02.994Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-41e3f7a914d8b934ade8",
+          "file": "schedule-date-range.spec.js",
+          "line": 139,
+          "column": 1
+        },
+        {
+          "title": "US3 delayed dictionary respects latest date focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1625,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:04.344Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-1509df9a5f2091978752",
+          "file": "schedule-date-range.spec.js",
+          "line": 161,
+          "column": 3
+        },
+        {
+          "title": "US3 delayed dictionary respects latest card focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1547,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:06.012Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-3af38ffe037a63512668",
+          "file": "schedule-date-range.spec.js",
+          "line": 161,
+          "column": 3
+        },
+        {
+          "title": "US3 delayed dictionary respects latest navigation focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1470,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:07.601Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-d324c44c671ac098ea79",
+          "file": "schedule-date-range.spec.js",
+          "line": 161,
+          "column": 3
+        },
+        {
+          "title": "US3 delayed dictionary respects latest theme focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1559,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:08.458Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-bc5d37cb2a65b13e1bc4",
+          "file": "schedule-date-range.spec.js",
+          "line": 161,
+          "column": 3
+        },
+        {
+          "title": "US3 delayed dictionary respects latest disabled focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1494,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:09.117Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-3c08740d72c75a3c54f3",
+          "file": "schedule-date-range.spec.js",
+          "line": 161,
+          "column": 3
+        },
+        {
+          "title": "US3 rapid valid then invalid submissions retain the last valid results",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 843,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:10.053Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-a1fc1102af2ff55dcdfa",
+          "file": "schedule-date-range.spec.js",
+          "line": 178,
+          "column": 1
+        },
+        {
+          "title": "US3 layout 1440 zh dark: five states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "environment",
+                  "description": "Chromium 151.0.7922.34, 1440x900, zh, dark, scale 1"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3418,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:10.650Z",
+                  "annotations": [
+                    {
+                      "type": "environment",
+                      "description": "Chromium 151.0.7922.34, 1440x900, zh, dark, scale 1"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-df9c983c519e0d06650d",
+          "file": "schedule-date-range.spec.js",
+          "line": 190,
+          "column": 3
+        },
+        {
+          "title": "US3 layout 1440 zh light: five states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "environment",
+                  "description": "Chromium 151.0.7922.34, 1440x900, zh, light, scale 1"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3388,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:10.949Z",
+                  "annotations": [
+                    {
+                      "type": "environment",
+                      "description": "Chromium 151.0.7922.34, 1440x900, zh, light, scale 1"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-f9317ff27a9a8e28f11c",
+          "file": "schedule-date-range.spec.js",
+          "line": 190,
+          "column": 3
+        },
+        {
+          "title": "US3 layout 1440 en dark: five states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "environment",
+                  "description": "Chromium 151.0.7922.34, 1440x900, en, dark, scale 1"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3989,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:14.109Z",
+                  "annotations": [
+                    {
+                      "type": "environment",
+                      "description": "Chromium 151.0.7922.34, 1440x900, en, dark, scale 1"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-7747bef43abda0c1a88e",
+          "file": "schedule-date-range.spec.js",
+          "line": 190,
+          "column": 3
+        },
+        {
+          "title": "US3 layout 1440 en light: five states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "environment",
+                  "description": "Chromium 151.0.7922.34, 1440x900, en, light, scale 1"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3739,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:14.392Z",
+                  "annotations": [
+                    {
+                      "type": "environment",
+                      "description": "Chromium 151.0.7922.34, 1440x900, en, light, scale 1"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-588a7747b7976e8525b7",
+          "file": "schedule-date-range.spec.js",
+          "line": 190,
+          "column": 3
+        },
+        {
+          "title": "US3 layout 390 zh dark: five states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "environment",
+                  "description": "Chromium 151.0.7922.34, 390x844, zh, dark, scale 1"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2521,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:18.141Z",
+                  "annotations": [
+                    {
+                      "type": "environment",
+                      "description": "Chromium 151.0.7922.34, 390x844, zh, dark, scale 1"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-0ce001d76c7c7f1d2f90",
+          "file": "schedule-date-range.spec.js",
+          "line": 190,
+          "column": 3
+        },
+        {
+          "title": "US3 layout 390 zh light: five states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "environment",
+                  "description": "Chromium 151.0.7922.34, 390x844, zh, light, scale 1"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2435,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:18.176Z",
+                  "annotations": [
+                    {
+                      "type": "environment",
+                      "description": "Chromium 151.0.7922.34, 390x844, zh, light, scale 1"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-709856b90050229462b8",
+          "file": "schedule-date-range.spec.js",
+          "line": 190,
+          "column": 3
+        },
+        {
+          "title": "US3 layout 390 en dark: five states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "environment",
+                  "description": "Chromium 151.0.7922.34, 390x844, en, dark, scale 1"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2274,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:20.655Z",
+                  "annotations": [
+                    {
+                      "type": "environment",
+                      "description": "Chromium 151.0.7922.34, 390x844, en, dark, scale 1"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-b27195de4b9baba000fc",
+          "file": "schedule-date-range.spec.js",
+          "line": 190,
+          "column": 3
+        },
+        {
+          "title": "US3 layout 390 en light: five states",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "environment",
+                  "description": "Chromium 151.0.7922.34, 390x844, en, light, scale 1"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2279,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:20.706Z",
+                  "annotations": [
+                    {
+                      "type": "environment",
+                      "description": "Chromium 151.0.7922.34, 390x844, en, light, scale 1"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-e74fa425f885f4585ccd",
+          "file": "schedule-date-range.spec.js",
+          "line": 190,
+          "column": 3
+        },
+        {
+          "title": "US2 intersects conditions and clears only dates, including repeated clear",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2715,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:22.969Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-5500912176fe5f987a4f",
+          "file": "schedule-date-range.spec.js",
+          "line": 212,
+          "column": 1
+        },
+        {
+          "title": "US2 zero results have no empty groups and clearing need not produce matches",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2345,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:23.016Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-136c9fde7cf63bee9e48",
+          "file": "schedule-date-range.spec.js",
+          "line": 227,
+          "column": 1
+        },
+        {
+          "title": "US1 drafts, validation focus and one-application recovery",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2791,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:39.785Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-c7b5cc49b5021fc9ead6",
+          "file": "schedule-date-range.spec.js",
+          "line": 268,
+          "column": 1
+        },
+        {
+          "title": "US1 loading and failed data stay distinct from zero matches and recover by retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1742,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:40.738Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-23897fcb343469fe198d",
+          "file": "schedule-date-range.spec.js",
+          "line": 282,
+          "column": 1
+        },
+        {
+          "title": "US1 restores applied dates and other filters after a decoded-data fault and retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2284,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:42.514Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-2e6ec50ad38da3fb7eae",
+          "file": "schedule-date-range.spec.js",
+          "line": 294,
+          "column": 1
+        },
+        {
+          "title": "US1 cached date operations and match details work with AI unconfigured",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1449,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:42.606Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-2b778a3bce6f40e0839a",
+          "file": "schedule-date-range.spec.js",
+          "line": 333,
+          "column": 3
+        },
+        {
+          "title": "US1 cached date operations and match details work with AI unavailable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1559,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:44.089Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d07dcb55375c2ffa4b6c-1ee5bf44b0df541171be",
+          "file": "schedule-date-range.spec.js",
+          "line": 333,
+          "column": 3
+        }
+      ],
+      "suites": [
+        {
+          "title": "US1 UTC",
+          "file": "schedule-date-range.spec.js",
+          "line": 235,
+          "column": 8,
+          "specs": [
+            {
+              "title": "zh inclusive results and literal calendar summaries",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4783,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T04:42:25.398Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d07dcb55375c2ffa4b6c-52a39bbbff3c263b422a",
+              "file": "schedule-date-range.spec.js",
+              "line": 238,
+              "column": 7
+            },
+            {
+              "title": "en inclusive results and literal calendar summaries",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5027,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T04:42:25.717Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d07dcb55375c2ffa4b6c-9f60d17da6dfcfc6b649",
+              "file": "schedule-date-range.spec.js",
+              "line": 238,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "US1 Asia/Shanghai",
+          "file": "schedule-date-range.spec.js",
+          "line": 235,
+          "column": 8,
+          "specs": [
+            {
+              "title": "zh inclusive results and literal calendar summaries",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4718,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T04:42:30.221Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d07dcb55375c2ffa4b6c-f24672bf479ae58b87b5",
+              "file": "schedule-date-range.spec.js",
+              "line": 238,
+              "column": 7
+            },
+            {
+              "title": "en inclusive results and literal calendar summaries",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5147,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T04:42:30.776Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d07dcb55375c2ffa4b6c-131434063d904072560b",
+              "file": "schedule-date-range.spec.js",
+              "line": 238,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "US1 Pacific/Apia",
+          "file": "schedule-date-range.spec.js",
+          "line": 235,
+          "column": 8,
+          "specs": [
+            {
+              "title": "zh inclusive results and literal calendar summaries",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4778,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T04:42:34.975Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d07dcb55375c2ffa4b6c-b224aad46d26e516eb88",
+              "file": "schedule-date-range.spec.js",
+              "line": 238,
+              "column": 7
+            },
+            {
+              "title": "en inclusive results and literal calendar summaries",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4748,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-01T04:42:35.954Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d07dcb55375c2ffa4b6c-9c1e893edff113ec30d8",
+              "file": "schedule-date-range.spec.js",
+              "line": 238,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke.spec.js",
+      "file": "smoke.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "routes, language switch and schedule filters are available",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1313,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:44.848Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-df1044f941ee715b2b39",
+          "file": "smoke.spec.js",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "mock chat loads lazily and accepts a question",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3429,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:46.188Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2c14808d47b386fba9eb-051cc9d376ae6594013d",
+          "file": "smoke.spec.js",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "standings-sort.spec.js",
+      "file": "standings-sort.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "keyboard Enter: two independent activations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Enter 1: descending",
+                      "duration": 130
+                    },
+                    {
+                      "title": "Enter 2: ascending",
+                      "duration": 103
+                    }
+                  ],
+                  "startTime": "2026-12-01T04:42:45.724Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "56ba8efd1f8076a0183e-b051e18ab677b53cdbad",
+          "file": "standings-sort.spec.js",
+          "line": 38,
+          "column": 3
+        },
+        {
+          "title": "keyboard Space: two independent activations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1898,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Space 1: descending",
+                      "duration": 101
+                    },
+                    {
+                      "title": "Space 2: ascending",
+                      "duration": 93
+                    }
+                  ],
+                  "startTime": "2026-12-01T04:42:47.439Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "56ba8efd1f8076a0183e-03a1a1ce304c92e9735f",
+          "file": "standings-sort.spec.js",
+          "line": 38,
+          "column": 3
+        },
+        {
+          "title": "AC9: independent groups, bilingual pointer controls, source and team detail",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:49.367Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "56ba8efd1f8076a0183e-5a64d3c507be299124ca",
+          "file": "standings-sort.spec.js",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "AI unconfigured: four sorting metrics remain independent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2276,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:56.330Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "56ba8efd1f8076a0183e-34db28279c9e5b409dfd",
+          "file": "standings-sort.spec.js",
+          "line": 94,
+          "column": 3
+        },
+        {
+          "title": "AI service error: four sorting metrics remain independent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3444,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:58.626Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "56ba8efd1f8076a0183e-faf917c197004f9511d8",
+          "file": "standings-sort.spec.js",
+          "line": 94,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "teams-dropdown.spec.js",
+      "file": "teams-dropdown.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "team dropdown filters, restores all, supports keyboard and translated mobile UI",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2276,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:49.677Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1baf16305f989d59d939-f3b847883b0cfb60a633",
+          "file": "teams-dropdown.spec.js",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "clear filters works by keyboard in both languages on a narrow screen",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2634,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T04:42:51.979Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1baf16305f989d59d939-f32c6a3a3767a226a9d7",
+          "file": "teams-dropdown.spec.js",
+          "line": 51,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-01T04:40:30.219Z",
+    "duration": 152040.76200000002,
+    "expected": 106,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

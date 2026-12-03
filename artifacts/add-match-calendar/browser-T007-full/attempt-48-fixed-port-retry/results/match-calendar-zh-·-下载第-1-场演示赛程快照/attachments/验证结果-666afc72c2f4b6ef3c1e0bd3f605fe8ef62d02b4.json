@@ -1,0 +1,26 @@
+{
+  "result": "通过",
+  "lang": "zh",
+  "fixture": false,
+  "file": {
+    "filename": "worldcup-2026-match-1.ics",
+    "uid": "worldcup-2026-match-1@worldcup2026",
+    "utc": "20260611T190000Z",
+    "sha256": "21d95edb8eaa9d3428078c4461e4365183c5e0add53ac250b0729e19e805147e",
+    "lines": [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//WorldCup2026//Match Calendar//EN",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:worldcup-2026-match-1@worldcup2026",
+      "DTSTAMP:20261201T044105Z",
+      "DTSTART:20260611T190000Z",
+      "SUMMARY:墨西哥 vs 南非",
+      "LOCATION:阿兹特克体育场，墨西哥城",
+      "DESCRIPTION:演示赛程快照，时间可能调整。",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//WorldCup2026//Match Calendar//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:worldcup-2026-match-2@worldcup2026
+DTSTAMP:20261201T031030Z
+DTSTART:20260612T020000Z
+SUMMARY:South Korea vs Czech Republic
+LOCATION:Estadio Akron\, Zapopan
+DESCRIPTION:Demo schedule snapshot. Times may change.
+END:VEVENT
+END:VCALENDAR

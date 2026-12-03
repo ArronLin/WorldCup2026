@@ -1,0 +1,28 @@
+{
+  "result": "通过",
+  "lang": "en",
+  "boundary": "发起下载",
+  "failure": "Unable to download the calendar file. Please try again.",
+  "downloadsBeforeRetry": 0,
+  "file": {
+    "filename": "worldcup-2026-match-1.ics",
+    "uid": "worldcup-2026-match-1@worldcup2026",
+    "utc": "20260611T190000Z",
+    "sha256": "f493130eccf89aca88d4013e30aa5947402480ae71e7b6fee1a5dc8ce308b4bd",
+    "lines": [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//WorldCup2026//Match Calendar//EN",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:worldcup-2026-match-1@worldcup2026",
+      "DTSTAMP:20261201T081416Z",
+      "DTSTART:20260611T190000Z",
+      "SUMMARY:Mexico vs South Africa",
+      "LOCATION:Estadio Azteca\\, Mexico City",
+      "DESCRIPTION:Demo schedule snapshot. Times may change.",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ]
+  }
+}

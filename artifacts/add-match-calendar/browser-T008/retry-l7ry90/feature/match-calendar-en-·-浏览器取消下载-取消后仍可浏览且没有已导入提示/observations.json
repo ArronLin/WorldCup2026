@@ -1,0 +1,6 @@
+{
+  "result": "通过",
+  "lang": "en",
+  "cancellation": "Pass { acceptDownloads: true } when you are creating your browser context.",
+  "returnedToSchedule": true
+}

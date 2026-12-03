@@ -1,0 +1,40 @@
+{
+  "result": "通过",
+  "lang": "en",
+  "fixture": false,
+  "file": {
+    "filename": "worldcup-2026-match-1.ics",
+    "uid": "worldcup-2026-match-1@worldcup2026",
+    "utc": "20260611T190000Z",
+    "sha256": "6168940c0ad7993d896625caefa7952a58d083139dc4d6fcd9003efe63614f32",
+    "lines": [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//WorldCup2026//Match Calendar//EN",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:worldcup-2026-match-1@worldcup2026",
+      "DTSTAMP:20261201T073614Z",
+      "DTSTART:20260611T190000Z",
+      "SUMMARY:Mexico vs South Africa",
+      "LOCATION:Estadio Azteca\\, Mexico City",
+      "DESCRIPTION:Demo schedule snapshot. Times may change.",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ],
+    "sample": {
+      "path": "artifacts/add-match-calendar/samples/18017b5ac63c324b2e368f19ea590c657a0fe6890ab6988f051fc8333882d8b6/en/match-1/snapshot/worldcup-2026-match-1.ics",
+      "build": "18017b5ac63c324b2e368f19ea590c657a0fe6890ab6988f051fc8333882d8b6",
+      "lang": "en",
+      "matchId": 1,
+      "variant": "snapshot",
+      "uid": "worldcup-2026-match-1@worldcup2026",
+      "utc": "20260611T190000Z",
+      "sha256": "6168940c0ad7993d896625caefa7952a58d083139dc4d6fcd9003efe63614f32",
+      "fixture": false,
+      "summary": "Mexico vs South Africa",
+      "venue": "Estadio Azteca\\, Mexico City",
+      "description": "Demo schedule snapshot. Times may change."
+    }
+  }
+}

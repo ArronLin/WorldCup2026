@@ -1,0 +1,13 @@
+{
+  "command": "npm run test:e2e -- --output artifacts/add-match-calendar/browser-T010-full --config artifacts/add-match-calendar/browser-T008/playwright.sandbox.config.mjs --reporter=line,json",
+  "build": "36a6ea645170ade4728abfd2440413a3040fe8b904a6d8b259167597c1d51dd3",
+  "exitCode": 1,
+  "stats": {
+    "startTime": "2026-12-02T10:02:29.276Z",
+    "duration": 149781.09399999998,
+    "expected": 99,
+    "skipped": 3,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}
