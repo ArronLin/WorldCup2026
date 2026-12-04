@@ -1,4 +1,7 @@
 {
+  "match.copyInfo.button": "复制对阵信息",
+  "match.copyInfo.success": "已复制对阵信息",
+  "match.copyInfo.fallback": "请手动复制",
   "teams.clearFilters": "清除筛选",
   "teams.filter": "筛选小组",
   "teams.all": "全部小组",

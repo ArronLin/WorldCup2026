@@ -1,0 +1,896 @@
+{
+  "baseline": "250f4b8ced2e2f22ab059d39241e5d0477ed3d7b",
+  "collection": {
+    "node": "v24.21.0",
+    "time": "2026-12-04T03:47:41.393Z",
+    "reportSha256": "365e445802e3c5024c46da546da4ed0f1b35db7067c0fd5cbda942fdb2cd4bfc",
+    "provider": "v8",
+    "command": "npm run test:coverage -- --testTimeout=20000",
+    "passedTests": 475
+  },
+  "mapping": "新增模块全部原始 branchMap；详情文件基线差异第61至63行条件表达式；隐式出口按原始b计数。",
+  "files": [
+    {
+      "path": "src/features/copy-match-info.js",
+      "sha256": "d6f7d5715866818433288c759c3a030af8f0d42d0d396fe100254eabb53c1a59",
+      "branches": [
+        {
+          "id": "0",
+          "type": "if",
+          "location": {
+            "start": {
+              "line": 10,
+              "column": 4
+            },
+            "end": {
+              "line": 10,
+              "column": null
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 10,
+                  "column": 4
+                },
+                "end": {
+                  "line": 10,
+                  "column": null
+                }
+              },
+              "hits": 2
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {},
+                "end": {}
+              },
+              "hits": 2744
+            }
+          ]
+        },
+        {
+          "id": "1",
+          "type": "binary-expr",
+          "location": {
+            "start": {
+              "line": 10,
+              "column": 8
+            },
+            "end": {
+              "line": 10,
+              "column": 80
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 10,
+                  "column": 8
+                },
+                "end": {
+                  "line": 10,
+                  "column": 19
+                }
+              },
+              "hits": 2746
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {
+                  "line": 10,
+                  "column": 23
+                },
+                "end": {
+                  "line": 10,
+                  "column": 47
+                }
+              },
+              "hits": 2744
+            },
+            {
+              "index": 2,
+              "location": {
+                "start": {
+                  "line": 10,
+                  "column": 51
+                },
+                "end": {
+                  "line": 10,
+                  "column": 80
+                }
+              },
+              "hits": 2744
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "type": "if",
+          "location": {
+            "start": {
+              "line": 18,
+              "column": 4
+            },
+            "end": {
+              "line": 18,
+              "column": null
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 18,
+                  "column": 4
+                },
+                "end": {
+                  "line": 18,
+                  "column": null
+                }
+              },
+              "hits": 18
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {},
+                "end": {}
+              },
+              "hits": 392
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "type": "binary-expr",
+          "location": {
+            "start": {
+              "line": 18,
+              "column": 8
+            },
+            "end": {
+              "line": 18,
+              "column": 33
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 18,
+                  "column": 8
+                },
+                "end": {
+                  "line": 18,
+                  "column": 13
+                }
+              },
+              "hits": 410
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {
+                  "line": 18,
+                  "column": 17
+                },
+                "end": {
+                  "line": 18,
+                  "column": 33
+                }
+              },
+              "hits": 394
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "type": "binary-expr",
+          "location": {
+            "start": {
+              "line": 19,
+              "column": 12
+            },
+            "end": {
+              "line": 19,
+              "column": 46
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 19,
+                  "column": 12
+                },
+                "end": {
+                  "line": 19,
+                  "column": 26
+                }
+              },
+              "hits": 392
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {
+                  "line": 19,
+                  "column": 30
+                },
+                "end": {
+                  "line": 19,
+                  "column": 46
+                }
+              },
+              "hits": 392
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "type": "binary-expr",
+          "location": {
+            "start": {
+              "line": 31,
+              "column": 9
+            },
+            "end": {
+              "line": 33,
+              "column": 47
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 31,
+                  "column": 9
+                },
+                "end": {
+                  "line": 31,
+                  "column": 25
+                }
+              },
+              "hits": 188
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {
+                  "line": 31,
+                  "column": 29
+                },
+                "end": {
+                  "line": 31,
+                  "column": null
+                }
+              },
+              "hits": 170
+            },
+            {
+              "index": 2,
+              "location": {
+                "start": {
+                  "line": 32,
+                  "column": 7
+                },
+                "end": {
+                  "line": 32,
+                  "column": null
+                }
+              },
+              "hits": 146
+            },
+            {
+              "index": 3,
+              "location": {
+                "start": {
+                  "line": 33,
+                  "column": 6
+                },
+                "end": {
+                  "line": 33,
+                  "column": 47
+                }
+              },
+              "hits": 128
+            }
+          ]
+        },
+        {
+          "id": "6",
+          "type": "if",
+          "location": {
+            "start": {
+              "line": 45,
+              "column": 4
+            },
+            "end": {
+              "line": 45,
+              "column": null
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 45,
+                  "column": 4
+                },
+                "end": {
+                  "line": 45,
+                  "column": null
+                }
+              },
+              "hits": 0
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {},
+                "end": {}
+              },
+              "hits": 40
+            }
+          ]
+        },
+        {
+          "id": "7",
+          "type": "if",
+          "location": {
+            "start": {
+              "line": 55,
+              "column": 2
+            },
+            "end": {
+              "line": 55,
+              "column": null
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 55,
+                  "column": 2
+                },
+                "end": {
+                  "line": 55,
+                  "column": null
+                }
+              },
+              "hits": 10
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {},
+                "end": {}
+              },
+              "hits": 71
+            }
+          ]
+        },
+        {
+          "id": "8",
+          "type": "binary-expr",
+          "location": {
+            "start": {
+              "line": 55,
+              "column": 6
+            },
+            "end": {
+              "line": 55,
+              "column": 36
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 55,
+                  "column": 6
+                },
+                "end": {
+                  "line": 55,
+                  "column": 11
+                }
+              },
+              "hits": 81
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {
+                  "line": 55,
+                  "column": 15
+                },
+                "end": {
+                  "line": 55,
+                  "column": 36
+                }
+              },
+              "hits": 81
+            }
+          ]
+        },
+        {
+          "id": "9",
+          "type": "if",
+          "location": {
+            "start": {
+              "line": 68,
+              "column": 2
+            },
+            "end": {
+              "line": 68,
+              "column": null
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 68,
+                  "column": 2
+                },
+                "end": {
+                  "line": 68,
+                  "column": null
+                }
+              },
+              "hits": 26
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {},
+                "end": {}
+              },
+              "hits": 41
+            }
+          ]
+        },
+        {
+          "id": "10",
+          "type": "binary-expr",
+          "location": {
+            "start": {
+              "line": 68,
+              "column": 6
+            },
+            "end": {
+              "line": 68,
+              "column": 66
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 68,
+                  "column": 6
+                },
+                "end": {
+                  "line": 68,
+                  "column": 27
+                }
+              },
+              "hits": 67
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {
+                  "line": 68,
+                  "column": 31
+                },
+                "end": {
+                  "line": 68,
+                  "column": 66
+                }
+              },
+              "hits": 45
+            }
+          ]
+        },
+        {
+          "id": "11",
+          "type": "if",
+          "location": {
+            "start": {
+              "line": 69,
+              "column": 2
+            },
+            "end": {
+              "line": 76,
+              "column": null
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 69,
+                  "column": 2
+                },
+                "end": {
+                  "line": 76,
+                  "column": null
+                }
+              },
+              "hits": 22
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {
+                  "line": 71,
+                  "column": 9
+                },
+                "end": {
+                  "line": 76,
+                  "column": null
+                }
+              },
+              "hits": 19
+            }
+          ]
+        },
+        {
+          "id": "12",
+          "type": "if",
+          "location": {
+            "start": {
+              "line": 80,
+              "column": 2
+            },
+            "end": {
+              "line": 80,
+              "column": null
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 80,
+                  "column": 2
+                },
+                "end": {
+                  "line": 80,
+                  "column": null
+                }
+              },
+              "hits": 76
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {},
+                "end": {}
+              },
+              "hits": 2
+            }
+          ]
+        },
+        {
+          "id": "13",
+          "type": "if",
+          "location": {
+            "start": {
+              "line": 86,
+              "column": 4
+            },
+            "end": {
+              "line": 86,
+              "column": null
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 86,
+                  "column": 4
+                },
+                "end": {
+                  "line": 86,
+                  "column": null
+                }
+              },
+              "hits": 0
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {},
+                "end": {}
+              },
+              "hits": 0
+            }
+          ]
+        }
+      ],
+      "covered": 28,
+      "total": 31,
+      "uncovered": [
+        {
+          "branchId": "6",
+          "branchLocation": {
+            "start": {
+              "line": 45,
+              "column": 4
+            },
+            "end": {
+              "line": 45,
+              "column": null
+            }
+          },
+          "index": 0,
+          "location": {
+            "start": {
+              "line": 45,
+              "column": 4
+            },
+            "end": {
+              "line": 45,
+              "column": null
+            }
+          },
+          "hits": 0
+        },
+        {
+          "branchId": "13",
+          "branchLocation": {
+            "start": {
+              "line": 86,
+              "column": 4
+            },
+            "end": {
+              "line": 86,
+              "column": null
+            }
+          },
+          "index": 0,
+          "location": {
+            "start": {
+              "line": 86,
+              "column": 4
+            },
+            "end": {
+              "line": 86,
+              "column": null
+            }
+          },
+          "hits": 0
+        },
+        {
+          "branchId": "13",
+          "branchLocation": {
+            "start": {
+              "line": 86,
+              "column": 4
+            },
+            "end": {
+              "line": 86,
+              "column": null
+            }
+          },
+          "index": 1,
+          "location": {
+            "start": {},
+            "end": {}
+          },
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "path": "src/views/match-detail.js",
+      "sha256": "42f1483addb6644fc1c4cc8d31bf19361f4ee5198d7768088724878a716ae82b",
+      "branches": [
+        {
+          "id": "13",
+          "type": "cond-expr",
+          "location": {
+            "start": {
+              "line": 61,
+              "column": 10
+            },
+            "end": {
+              "line": 61,
+              "column": 177
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 61,
+                  "column": 66
+                },
+                "end": {
+                  "line": 61,
+                  "column": 172
+                }
+              },
+              "hits": 72
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {
+                  "line": 61,
+                  "column": 175
+                },
+                "end": {
+                  "line": 61,
+                  "column": 177
+                }
+              },
+              "hits": 6
+            }
+          ]
+        },
+        {
+          "id": "14",
+          "type": "cond-expr",
+          "location": {
+            "start": {
+              "line": 62,
+              "column": 10
+            },
+            "end": {
+              "line": 62,
+              "column": 134
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 62,
+                  "column": 23
+                },
+                "end": {
+                  "line": 62,
+                  "column": 129
+                }
+              },
+              "hits": 73
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {
+                  "line": 62,
+                  "column": 132
+                },
+                "end": {
+                  "line": 62,
+                  "column": 134
+                }
+              },
+              "hits": 5
+            }
+          ]
+        },
+        {
+          "id": "15",
+          "type": "cond-expr",
+          "location": {
+            "start": {
+              "line": 63,
+              "column": 10
+            },
+            "end": {
+              "line": 63,
+              "column": 164
+            }
+          },
+          "exits": [
+            {
+              "index": 0,
+              "location": {
+                "start": {
+                  "line": 63,
+                  "column": 26
+                },
+                "end": {
+                  "line": 63,
+                  "column": 159
+                }
+              },
+              "hits": 73
+            },
+            {
+              "index": 1,
+              "location": {
+                "start": {
+                  "line": 63,
+                  "column": 162
+                },
+                "end": {
+                  "line": 63,
+                  "column": 164
+                }
+              },
+              "hits": 5
+            }
+          ]
+        }
+      ],
+      "covered": 6,
+      "total": 6,
+      "uncovered": []
+    }
+  ],
+  "covered": 34,
+  "total": 37,
+  "ratio": 0.918918918918919,
+  "threshold": 0.8,
+  "passed": true,
+  "excluded": [
+    "词典和静态标签无业务分支，以双语单测及数据校验验证",
+    "未改动的既有条件不纳入"
+  ],
+  "verification": {
+    "target": {
+      "exitCode": 0,
+      "passed": 53
+    },
+    "full": {
+      "command": "npm test -- --testTimeout=20000",
+      "exitCode": 0,
+      "passed": 475
+    },
+    "build": {
+      "exitCode": 0
+    },
+    "initialAttempts": [
+      {
+        "command": "npm test",
+        "exitCode": 1,
+        "passed": 474,
+        "failed": 1,
+        "reason": "added-coverage.test.js:73 默认 5000ms 超时"
+      },
+      {
+        "command": "npm run test:coverage",
+        "exitCode": 1,
+        "passed": 474,
+        "failed": 1,
+        "reason": "同一默认超时，重采集成功"
+      }
+    ],
+    "addedLines": {
+      "exitCode": 0,
+      "covered": 53,
+      "total": 54,
+      "ratio": 0.9814814814814815,
+      "report": "coverage/copy-match-info-added-lines.json"
+    }
+  }
+}

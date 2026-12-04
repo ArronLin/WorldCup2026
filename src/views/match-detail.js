@@ -2,6 +2,7 @@
 import { t } from '../i18n.js';
 import { getMatch, getTeams } from '../store.js';
 import { L, formatDateFull, flagSVG, stageLabel, sortEvents, icon, translatePlayer, translateStadium } from '../utils.js';
+import { escapeDisplayText, initCopyMatchInfo } from '../features/copy-match-info.js';
 
 export default async function matchDetailView(matchId) {
   const match = await getMatch(matchId);
@@ -17,7 +18,8 @@ export default async function matchDetailView(matchId) {
   const at = teams[awayCode] || { name: { en: match.away.name, zh: match.away.nameZh }, code: awayCode };
   const lang = window.__lang || 'zh';
 
-  let html = `<div class="match-detail-page">`;
+  initCopyMatchInfo();
+  let html = `<div class="match-detail-page" data-copy-match-route="#/match/${Number(matchId)}" data-copy-match-lang="${lang}">`;
 
   // Back link
   html += `<a href="#/schedule" class="back-link">${icon('back')} ${t('common.back')}</a>`;
@@ -41,7 +43,7 @@ export default async function matchDetailView(matchId) {
         <div class="match-detail-team">
           ${flagSVG(homeCode, 'lg')}
           <span class="team-code">${homeCode}</span>
-          <span class="team-full">${L(ht.name)}</span>
+          <span class="team-full" data-copy-match-field="home">${escapeDisplayText(L(ht.name))}</span>
         </div>
         <div class="match-detail-score">
           <span class="score-num">${match.homeScore ?? '-'}</span>
@@ -52,16 +54,22 @@ export default async function matchDetailView(matchId) {
         <div class="match-detail-team">
           ${flagSVG(awayCode, 'lg')}
           <span class="team-code">${awayCode}</span>
-          <span class="team-full">${L(at.name)}</span>
+          <span class="team-full" data-copy-match-field="away">${escapeDisplayText(L(at.name))}</span>
         </div>
       </div>
       <div class="match-detail-meta">
-        <span>${icon('calendar')} ${formatDateFull(match.date)}</span>
-        ${match.time ? `<span>${icon('clock')} ${match.time}</span>` : ''}
-        ${match.stadium ? `<span>${icon('location')} ${translateStadium(match.stadium)}</span>` : ''}
+        ${Number.isFinite(Date.parse(`${match.date}T00:00:00`)) ? `<span>${icon('calendar')} <span data-copy-match-field="date">${formatDateFull(match.date)}</span></span>` : ''}
+        ${match.time ? `<span>${icon('clock')} <span data-copy-match-field="time">${escapeDisplayText(match.time)}</span></span>` : ''}
+        ${match.stadium ? `<span>${icon('location')} <span data-copy-match-field="stadium">${escapeDisplayText(translateStadium(match.stadium))}</span></span>` : ''}
         ${match.attendance ? `<span>${t('match.attendance')}: ${match.attendance}</span>` : ''}
         ${match.referee ? `<span>${icon('whistle')} ${match.referee}</span>` : ''}
       </div>
+      <div>
+        <button class="filter-btn" type="button" data-copy-match>${t('match.copyInfo.button')}</button>
+        <span role="status" data-copy-match-status></span>
+        <input type="text" data-copy-match-fallback readonly hidden aria-label="${t('match.copyInfo.button')}" />
+      </div>
+      <p data-match-snapshot>${t('match.calendar.snapshot')}</p>
     </div>`;
 
   // Timeline
