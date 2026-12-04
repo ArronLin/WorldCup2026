@@ -219,7 +219,12 @@ test('US2 intersects conditions and clears only dates, including repeated clear'
   expect(await clear(page).count()).toBe(1);
   for(let i=0;i<2;i++){
     await clear(page).click();await expect(clear(page)).toBeFocused();await expect(start(page)).toHaveValue('');await expect(end(page)).toHaveValue('');await expect(summary(page)).toHaveText('不限日期');
-    expect(await ids(page)).toEqual([201,202]);await expect(page.getByRole('checkbox')).toBeChecked();await expect(page.locator('[data-filter="group"]')).toHaveAttribute('aria-pressed','true');await expect(pending(page)).toBeHidden();await expect(page.locator('[aria-invalid="true"]')).toHaveCount(0);
+    // The date summary updates synchronously. The match cards refresh asynchronously.
+    await expect.poll(() => ids(page)).toEqual([201,202]);
+    await expect(page.getByRole('checkbox')).toBeChecked();
+    await expect(page.locator('[data-filter="group"]')).toHaveAttribute('aria-pressed','true');
+    await expect(pending(page)).toBeHidden();
+    await expect(page.locator('[aria-invalid="true"]')).toHaveCount(0);
   }
   expect(await page.evaluate(()=>localStorage.getItem('wc2026-followed-teams'))).toBe(saved);
 });
