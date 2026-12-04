@@ -1,4 +1,7 @@
 {
+  "match.copyInfo.button": "Copy match info",
+  "match.copyInfo.success": "Match info copied",
+  "match.copyInfo.fallback": "Please copy manually",
   "teams.clearFilters": "Clear filters",
   "teams.filter": "Filter groups",
   "teams.all": "All groups",
