@@ -10,6 +10,7 @@ import { renderFollowNotice, renderDataError } from '../features/follow-teams/vi
 import { scheduleDateState } from '../features/schedule-date-range/state.js';
 import { filterMatchesByDate } from '../features/schedule-date-range/date-range.js';
 import { renderDateControls } from '../features/schedule-date-range/view.js';
+import { hasClearableScheduleFilters } from '../features/schedule-reset.js';
 
 export default async function scheduleView() {
   const result = await getTournamentSnapshot({ retry: consumeRetry() });
@@ -33,6 +34,7 @@ export default async function scheduleView() {
   }
   html += '</div>';
   html += renderDateControls(dateSnapshot, getCalendarBounds(result.matches));
+  html += `<button type="button" class="filter-btn schedule-reset" data-schedule-reset ${hasClearableScheduleFilters(snapshot, dateSnapshot) ? '' : 'disabled'}>${t('schedule.reset')}</button>`;
   if (!matches.length) {
     html += '<div class="follow-empty"><p>' + t(snapshot.followOnly && !snapshot.teamCodes.length ? 'follow.noTeams' : 'follow.noMatches') + '</p><a href="#/teams" class="back-link" data-route-focus="schedule-choose-teams">' + t('follow.chooseTeams') + '</a></div>';
   }

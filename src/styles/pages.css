@@ -552,3 +552,7 @@
 @media (max-width: 600px) {
   .schedule-calendar { position: fixed; left: 16px; top: 50%; transform: translateY(-50%); max-height: calc(100dvh - 100px); overflow: auto; }
 }
+
+.schedule-reset { min-height: 44px; margin-bottom: var(--space-md); }
+.schedule-reset:disabled { cursor: default; }
+.schedule-reset:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }

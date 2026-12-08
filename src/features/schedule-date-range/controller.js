@@ -2,6 +2,8 @@ import { createCalendar } from './calendar.js';
 import { handleRoute, subscribeRouteLifecycle } from '../../router.js';
 import { scheduleDateState } from './state.js';
 import { syncDateControls } from './view.js';
+import { followState } from '../follow-teams/state.js';
+import { hasClearableScheduleFilters, resetScheduleFilters } from '../schedule-reset.js';
 
 const roots = new WeakMap();
 const isSchedule = path => /^\/schedule\/?$/.test(path);
@@ -28,6 +30,7 @@ export function initScheduleDateRange({ root = document.getElementById('app'), s
   };
   const wrap = (options, defaultTarget) => {
     if (!isSchedule(location.hash.slice(1))) return options;
+    sync();
     const capturedVersion = version, capturedEpoch = epoch;
     const fallback = defaultTarget || (options.focusKey ? { kind: 'key', key: options.focusKey } : identity(document.activeElement, root));
     return { ...options, resolveFocusTarget: () => {
@@ -39,7 +42,12 @@ export function initScheduleDateRange({ root = document.getElementById('app'), s
   const focusin = event => {
     if (!restoring && isSchedule(location.hash.slice(1))) record(identity(event.target, root));
   };
-  const sync = () => syncDateControls(root, state.getSnapshot());
+  const sync = () => {
+    const dates = state.getSnapshot();
+    syncDateControls(root, dates);
+    const reset = root.querySelector('[data-schedule-reset]');
+    if (reset) reset.disabled = !hasClearableScheduleFilters(followState.getSnapshot(), dates);
+  };
   const calendar = createCalendar(root, state, sync);
   const input = event => {
     const field = event.target.dataset.dateField;
@@ -73,6 +81,17 @@ export function initScheduleDateRange({ root = document.getElementById('app'), s
     }
   });
   const click = event => {
+    const reset = event.target.closest('[data-schedule-reset]');
+    if (reset) {
+      if (reset.disabled || !hasClearableScheduleFilters(followState.getSnapshot(), state.getSnapshot())) return;
+      calendar.close();
+      resetScheduleFilters(followState, state);
+      sync();
+      const target = { kind: 'key', key: 'follow-stage-all' };
+      record(target);
+      void refresh(wrap({ preserveScroll: true }, target));
+      return;
+    }
     if (!event.target.closest('[data-date-action="clear"]')) return;
     calendar.close();
     state.clear();

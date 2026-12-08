@@ -111,6 +111,7 @@
   "common.home": "H",
   "common.away": "A",
   "home.recentResults": "Recent Results",
+  "schedule.reset": "Reset all filters",
   "schedule.all": "All",
   "schedule.matchCount": "All {count} matches from group stage to final",
   "groups.subtitle": "12 group standings. Top 2 and 8 best third-placed teams advance to Round of 32",
