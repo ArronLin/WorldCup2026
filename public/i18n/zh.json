@@ -111,6 +111,7 @@
   "common.home": "主",
   "common.away": "客",
   "home.recentResults": "最近赛果",
+  "schedule.reset": "重置全部筛选",
   "schedule.all": "全部",
   "schedule.matchCount": "从小组赛到决赛的全部 {count} 场比赛",
   "groups.subtitle": "12个小组积分榜，前两名及8个最佳第三名晋级三十二强",
