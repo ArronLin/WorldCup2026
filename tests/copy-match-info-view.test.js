@@ -4,9 +4,9 @@ import zh from '../public/i18n/zh.json';
 import en from '../public/i18n/en.json';
 import { setLang } from '../src/i18n.js';
 import matchDetailView from '../src/views/match-detail.js';
-import { getMatch, getTeams } from '../src/store.js';
+import { getMatch, getMatches, getTeams } from '../src/store.js';
 
-vi.mock('../src/store.js', () => ({ getMatch: vi.fn(), getTeams: vi.fn() }));
+vi.mock('../src/store.js', () => ({ getMatch: vi.fn(), getMatches: vi.fn(), getTeams: vi.fn() }));
 const match = { id: 1, stage: 'group', home: { code: 'AAA', nameZh: '甲队' }, away: { code: 'BBB', nameZh: '乙队' }, date: '2026-06-12', time: '20:00', stadium: '示例球场', attendance: 123, referee: 'Referee' };
 const writeText = vi.fn();
 let fulfill;
@@ -24,6 +24,7 @@ beforeEach(async () => {
   vi.stubGlobal('fetch', vi.fn(async url => ({ ok: true, json: async () => url === 'i18n/en.json' ? en : zh })));
   await setLang('zh');
   getTeams.mockResolvedValue({});
+  getMatches.mockResolvedValue([match]);
   writeText.mockReset().mockImplementation(() => new Promise(resolve => { fulfill = resolve; }));
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
 });

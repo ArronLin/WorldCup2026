@@ -35,6 +35,8 @@
   "match.goals": "进球",
   "match.cards": "红黄牌",
   "match.timeline": "比赛时间线",
+  "match.previousMatch": "上一场",
+  "match.nextMatch": "下一场",
   "match.noData": "暂无详细数据",
   "match.venue": "球场",
   "match.kickoff": "开球时间",
