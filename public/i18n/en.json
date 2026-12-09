@@ -35,6 +35,8 @@
   "match.goals": "Goals",
   "match.cards": "Cards",
   "match.timeline": "Match Timeline",
+  "match.previousMatch": "Previous match",
+  "match.nextMatch": "Next match",
   "match.noData": "No detailed data available",
   "match.venue": "Venue",
   "match.kickoff": "Kick-off",
