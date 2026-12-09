@@ -1,8 +1,26 @@
 // ===== Match Detail View =====
 import { t } from '../i18n.js';
-import { getMatch, getTeams } from '../store.js';
+import { getMatch, getMatches, getTeams } from '../store.js';
 import { L, formatDateFull, flagSVG, stageLabel, sortEvents, icon, translatePlayer, translateStadium } from '../utils.js';
 import { escapeDisplayText, initCopyMatchInfo } from '../features/copy-match-info.js';
+
+function adjacentMatches(matches, id) {
+  let previous, next;
+  for (const candidate of matches) {
+    if (candidate.id < id && (!previous || candidate.id > previous.id)) previous = candidate;
+    if (candidate.id > id && (!next || candidate.id < next.id)) next = candidate;
+  }
+  return { previous, next };
+}
+
+function displayName(side, teams) {
+  return escapeDisplayText(L(teams[side.code]?.name || { en: side.name, zh: side.nameZh }));
+}
+
+function navigationLink(match, label, teams) {
+  const name = side => displayName(side, teams);
+  return `<a class="adjacent-match-link" href="#/match/${match.id}">${label} · ${name(match.home)} vs ${name(match.away)}</a>`;
+}
 
 export default async function matchDetailView(matchId) {
   const match = await getMatch(matchId);
@@ -14,8 +32,6 @@ export default async function matchDetailView(matchId) {
   const teams = await getTeams();
   const homeCode = match.home.code;
   const awayCode = match.away.code;
-  const ht = teams[homeCode] || { name: { en: match.home.name, zh: match.home.nameZh }, code: homeCode };
-  const at = teams[awayCode] || { name: { en: match.away.name, zh: match.away.nameZh }, code: awayCode };
   const lang = window.__lang || 'zh';
 
   initCopyMatchInfo();
@@ -43,7 +59,7 @@ export default async function matchDetailView(matchId) {
         <div class="match-detail-team">
           ${flagSVG(homeCode, 'lg')}
           <span class="team-code">${homeCode}</span>
-          <span class="team-full" data-copy-match-field="home">${escapeDisplayText(L(ht.name))}</span>
+          <span class="team-full" data-copy-match-field="home">${displayName(match.home, teams)}</span>
         </div>
         <div class="match-detail-score">
           <span class="score-num">${match.homeScore ?? '-'}</span>
@@ -54,7 +70,7 @@ export default async function matchDetailView(matchId) {
         <div class="match-detail-team">
           ${flagSVG(awayCode, 'lg')}
           <span class="team-code">${awayCode}</span>
-          <span class="team-full" data-copy-match-field="away">${escapeDisplayText(L(at.name))}</span>
+          <span class="team-full" data-copy-match-field="away">${displayName(match.away, teams)}</span>
         </div>
       </div>
       <div class="match-detail-meta">
@@ -71,6 +87,14 @@ export default async function matchDetailView(matchId) {
       </div>
       <p data-match-snapshot>${t('match.calendar.snapshot')}</p>
     </div>`;
+
+  const { previous, next } = adjacentMatches(await getMatches(), match.id);
+  if (previous || next) {
+    html += `<nav class="match-detail-navigation">`;
+    if (previous) html += navigationLink(previous, t('match.previousMatch'), teams);
+    if (next) html += navigationLink(next, t('match.nextMatch'), teams);
+    html += '</nav>';
+  }
 
   // Timeline
   const events = [];

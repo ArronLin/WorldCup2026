@@ -747,8 +747,9 @@ img.flag { display: inline-block; }
   gap: var(--space-md);
 }
 
-/* --- Back button --- */
-.back-link {
+/* --- Page navigation links --- */
+.back-link,
+.adjacent-match-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -757,7 +758,8 @@ img.flag { display: inline-block; }
   margin-bottom: var(--space-lg);
   transition: color var(--transition);
 }
-.back-link:hover { color: var(--accent); }
+.back-link:hover,
+.adjacent-match-link:hover { color: var(--accent); }
 
 /* --- Loading --- */
 .loading {
