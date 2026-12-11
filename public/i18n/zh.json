@@ -1,5 +1,8 @@
 {
   "match.copyInfo.button": "复制对阵信息",
+  "match.copyLink.button": "复制比赛链接",
+  "match.copyLink.success": "已复制比赛链接",
+  "match.copyLink.fallback": "未能复制比赛链接，请手动复制下方网址",
   "match.copyInfo.success": "已复制对阵信息",
   "match.copyInfo.fallback": "请手动复制",
   "teams.clearFilters": "清除筛选",

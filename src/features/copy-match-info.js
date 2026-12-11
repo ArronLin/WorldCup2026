@@ -23,19 +23,27 @@ export function readCopyMatchInfo(root) {
   return [matchup, kickoff, field('stadium')].filter(Boolean).join('｜');
 }
 
-const latestWrite = new WeakMap();
+const pendingWrites = new WeakMap();
 const invalidRoots = new WeakSet();
 let initialized = false;
 
 function currentContext(root) {
   return root.isConnected && !invalidRoots.has(root)
-    && location.hash.replace(/\/$/, '') === root.dataset.copyMatchRoute
+    && location.hash.replace(/^#\/match\/(\d+)\/?$/, (_, id) => `#/match/${Number(id)}`) === root.dataset.copyMatchRoute
     && getLang() === root.dataset.copyMatchLang;
 }
 
-function clearFeedback(root) {
-  root.querySelector('[data-copy-match-status]').textContent = '';
-  const fallback = root.querySelector('[data-copy-match-fallback]');
+function controls(root, kind) {
+  const prefix = kind === 'link' ? 'data-copy-match-link' : 'data-copy-match';
+  return {
+    button: root.querySelector(`button[${prefix}]`),
+    status: root.querySelector(`[${prefix}-status]`),
+    fallback: root.querySelector(`[${prefix}-fallback]`),
+  };
+}
+
+function clearFeedback({ status, fallback }) {
+  status.textContent = '';
   fallback.value = '';
   fallback.hidden = true;
 }
@@ -44,35 +52,58 @@ function invalidateChangedContext() {
   for (const root of document.querySelectorAll('.match-detail-page[data-copy-match-route]')) {
     if (currentContext(root)) continue;
     invalidRoots.add(root);
-    latestWrite.delete(root);
-    clearFeedback(root);
+    pendingWrites.delete(root);
+    for (const kind of ['info', 'link']) clearFeedback(controls(root, kind));
   }
 }
 
 async function copyMatchOnClick(event) {
-  const button = event.target.closest?.('button[data-copy-match]');
+  const button = event.target.closest?.('button[data-copy-match], button[data-copy-match-link]');
   const root = button?.closest('.match-detail-page');
   if (!root || !currentContext(root)) return;
-  const status = root.querySelector('[data-copy-match-status]');
+  const kind = button.hasAttribute('data-copy-match-link') ? 'link' : 'info';
+  let pending = pendingWrites.get(root);
+  if (!pending) {
+    pending = new Map();
+    pendingWrites.set(root, pending);
+  }
+  if (pending.has(kind)) return;
   const operation = {};
-  latestWrite.set(root, operation);
-  clearFeedback(root);
-  const text = readCopyMatchInfo(root);
+  pending.set(kind, operation);
+  const hadFocus = document.activeElement === button;
+  button.disabled = true;
+  const fields = controls(root, kind);
+  clearFeedback(fields);
+  let text;
+  if (kind === 'link') {
+    const url = new URL(location.href);
+    url.search = '';
+    url.hash = root.dataset.copyMatchRoute;
+    text = url.href;
+  } else {
+    text = readCopyMatchInfo(root);
+  }
   let succeeded = false;
   try {
     await navigator.clipboard.writeText(text);
     succeeded = true;
   } catch {
-    // The original text remains available for manual selection.
+    // Keep the original text available for manual selection.
   }
-  if (!currentContext(root) || latestWrite.get(root) !== operation) return;
+  if (!currentContext(root) || pendingWrites.get(root)?.get(kind) !== operation) return;
+  pending.delete(kind);
+  button.disabled = false;
+  // Native disabling can move keyboard focus to the document. Restore it
+  // only when the user has not focused another control in the meantime.
+  if (hadFocus && document.activeElement === document.body) button.focus();
   if (succeeded) {
-    status.textContent = t('match.copyInfo.success');
+    fields.status.textContent = t(kind === 'link' ? 'match.copyLink.success' : 'match.copyInfo.success');
   } else {
-    status.textContent = t('match.copyInfo.fallback');
-    const fallback = root.querySelector('[data-copy-match-fallback]');
-    fallback.value = text;
-    fallback.hidden = false;
+    fields.status.textContent = kind === 'link'
+      ? t('match.copyLink.fallback')
+      : t('match.copyInfo.fallback');
+    fields.fallback.value = text;
+    fields.fallback.hidden = false;
   }
 }
 

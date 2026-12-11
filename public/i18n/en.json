@@ -1,5 +1,8 @@
 {
   "match.copyInfo.button": "Copy match info",
+  "match.copyLink.button": "Copy match link",
+  "match.copyLink.success": "Match link copied",
+  "match.copyLink.fallback": "Could not copy the match link. Please copy the URL below.",
   "match.copyInfo.success": "Match info copied",
   "match.copyInfo.fallback": "Please copy manually",
   "teams.clearFilters": "Clear filters",
