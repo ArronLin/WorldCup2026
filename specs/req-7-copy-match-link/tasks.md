@@ -10,7 +10,7 @@
 
 独立验收时从 A 复制链接，在新标签页打开；经「下一场」进入 B，再用无历史记录的浏览器上下文打开实际复制值，逐次比对比赛编号与对阵。
 
-- [ ] T001 [US1] 在 `src/views/match-detail.js` 和 `src/features/copy-match-info.js` 接入有效比赛的链接按钮，在 `tests/copy-match-info-view.test.js` 验证点击时生成完整网址
+- [x] T001 [US1] 在 `src/views/match-detail.js` 和 `src/features/copy-match-info.js` 接入有效比赛的链接按钮，在 `tests/copy-match-info-view.test.js` 验证点击时生成完整网址
   **验证步骤** <!-- specflow:detail -->
   > 验证一次点击写入当前部署下的正确网址、兑现前后反馈及无效详情；保留现状、目标断言失败和实现后复跑的命令输出。
   > 1. 在绑定的 req/6-copy-match-link 工作区核对 node --version（24+）、package.json 与 package-lock.json，使用 npm ci 准备锁定依赖。运行 npm test -- tests/copy-match-info-view.test.js tests/match-detail-navigation.test.js 记录基线。
@@ -31,7 +31,7 @@
 
 实现依据为 `data-model.md` 的 `当前详情.已从快照找到的比赛`、`当前详情.规范详情片段`、`比赛链接.当前部署地址与当前详情片段组合的绝对网址`。两个词典补齐本任务使用的按钮及成功文案。保留原摘要选择器，把单测中宽泛的状态区定位改为操作专属定位。
 
-- [ ] T002 [US1] 在 `e2e/copy-match-link.spec.js` 验证新标签页、独立会话及两种 AI 环境下的比赛直达
+- [x] T002 [US1] 在 `e2e/copy-match-link.spec.js` 验证新标签页、独立会话及两种 AI 环境下的比赛直达
   **验证步骤** <!-- specflow:detail -->
   > 在新标签页和全新会话直接打开真实剪贴板值；记录比赛 ID、对阵、快照提示及 AI 请求观察结果。
   > 1. 使用 T001 的锁定依赖、localhost 安全上下文及 Chromium，缺少浏览器时按 quickstart.md 安装 npx playwright install chromium。用 npm run build 生成当前 dist/，确认数据、词典校验及构建成功。确认 4173 可用于本次预览，设置 CI=1，由现有 playwright.config.js 启动当前构建。
@@ -50,7 +50,7 @@
 
 独立验收时分别按两个顺序完成写入，再让两个请求交错返回。核对实际写入、各自反馈、重复点击次数与重试结果。
 
-- [ ] T003 [US2] 在 `src/features/copy-match-info.js` 隔离两个按钮的写入与反馈，在 `tests/copy-match-info-view.test.js` 覆盖重入、重试与交错完成
+- [x] T003 [US2] 在 `src/features/copy-match-info.js` 隔离两个按钮的写入与反馈，在 `tests/copy-match-info-view.test.js` 覆盖重入、重试与交错完成
   **验证步骤** <!-- specflow:detail -->
   > 用可控写入分别核对两种顺序、交错兑现、重复触发和成功失败后的重试；保存真实失败断言与复测结果。
   > 1. 使用已安装依赖，先跑 npm test -- tests/copy-match-info-view.test.js 。修改测试矩阵，仅将 repeat 的旧期望替换为同一按钮在途一次写入，保留 match、language、leave 和原摘要用例。渲染比赛详情，由 `initCopyMatchInfo` 注册 `document` 点击监听，分别定位两个按钮及各自的状态区和回退控件，只隔离外部剪贴板。V009 先点击摘要按钮，V010 先点击链接按钮。每例让首次 `writeText` 保持待决，断言原按钮已禁用、写入次数为 1。在 `document` 注册冒泡观察监听后，从原按钮执行 `button.dispatchEvent(new MouseEvent('click', { bubbles: true }))`。断言观察监听收到此次点击且 `event.target === button`，写入次数仍为 1。再点击另一个空闲按钮，断言写入次数增至 2，并逐字核对第二次写入值为该按钮对应的当前网址或摘要。
@@ -79,7 +79,7 @@
 
 独立验收时在中英文界面分别拒绝写入或移除剪贴板接口，选中完整网址；在 A 有反馈或写入待决时切换至 B，核对两个按钮的状态及新网址。
 
-- [ ] T004 [US3] 在 `public/i18n/zh.json`、`public/i18n/en.json`、`src/views/match-detail.js` 和 `src/features/copy-match-info.js` 完成双语回退及详情失效处理
+- [x] T004 [US3] 在 `public/i18n/zh.json`、`public/i18n/en.json`、`src/views/match-detail.js` 和 `src/features/copy-match-info.js` 完成双语回退及详情失效处理
   **验证步骤** <!-- specflow:detail -->
   > T004 执行者按步骤 2、3 逐例记录双语四例的结果：全程无额外权限请求或授权提示，显示本地化手动说明、无成功提示，选区全文等于当前比赛完整网址，换场后旧回调隔离检查通过。
   > 1. 用已安装依赖在 tests/copy-match-info-view.test.js 先写具名断言，运行 npm test -- tests/copy-match-info-view.test.js tests/match-detail-navigation.test.js 。记录新增缺失行为的失败；已满足的组合保留为通过的回归。真实词典驱动中文→英文→中文，每次验证两个操作名称、链接成功、失败说明及目标相同。
@@ -113,7 +113,7 @@
 
 ## 综合回归与覆盖率
 
-- [ ] T005 按 `quickstart.md` 执行完整单测、构建和浏览器回归，用 `coverage/coverage-final.json` 核验本次变更的业务分支覆盖率
+- [x] T005 按 `quickstart.md` 执行完整单测、构建和浏览器回归，用 `coverage/coverage-final.json` 核验本次变更的业务分支覆盖率
   **验证步骤** <!-- specflow:detail -->
   > 执行全量单测、构建和浏览器回归，逐项核对业务变更的分支出口，记录实际命中数、分母与验收缺口。
   > 1. 在各故事完成的同一工作区使用已安装依赖和 Chromium。运行 npm test 和 npm run build，核对数据、两套词典、单元测试及构建结果。设置 CI=1 且确保 4173 空闲，执行 npm run test:e2e -- --output=artifacts/copy-match-link/regression-browser 。保存宿主执行记录中的命令、退出码、具名用例、失败和跳过原因。
@@ -123,3 +123,21 @@
 ## 依赖与交付顺序
 
 T001 → T002 → T003 → T004 → T005。用户故事 1 共 2 项，故事 2、3 各 1 项，综合验收 1 项，共 5 项。T001、T002 构成首个可独立演示的范围。各故事的只读断言可由工具并发运行；交付任务共享源码、测试环境或构建输出，按顺序执行。所有任务使用连续编号、复选框及具体路径；故事任务均带故事标记。
+
+## Phase 1: Convergence
+
+新增 1 项待实施任务，追溯至 FR-003，关联 T001、T003、T004。沿用 T001–T005 的既有执行回执，修复后重新核对受影响的复制、导航和分支覆盖率。前置依赖为已完成的复制入口及上下文失效处理（T001、T004）。
+
+- [x] T006 [US1] [实现] 在 `src/features/copy-match-info.js` 修复带前导零的有效比赛详情地址上的复制操作，保持规范分享网址和旧详情失效行为（FR-003，partial）
+  **验证步骤** <!-- specflow:detail -->
+  > T006 执行者按步骤 2–6 核验两种入口的链接与摘要复制、V033 换场隔离及 A→B→A 两条旧回调用例逐例通过。修复后构建、定向及全量浏览器回归须通过，实读 A、B 网址分别直达正确编号和对阵，变更分支覆盖率至少 80%。
+  > 1. 在承接前置实现的工作区使用 Node.js 24+ 和已安装的锁定依赖。核对 src/app.js、src/store.js 的路由与比赛查找规则，以及 src/views/match-detail.js 生成的规范片段。运行 npm test -- tests/copy-match-info-view.test.js tests/match-detail-navigation.test.js --reporter=verbose 记录基线。
+  > 2. 在 tests/copy-match-info-view.test.js 分别以 #/match/01、#/match/01/ 打开第 1 场，触发真实按钮和点击处理器。仅控制外部剪贴板，逐次断言链接恰好写入一次、值等于部署地址加 #/match/1，摘要恰好写入一次且与页面摘要一致。核对两个独立状态区仅在各自写入成功后提示成功。另让旧详情的复制保持待决，通过下一场进入 B，再完成旧请求，核对 B 没有旧提示或回退网址，再次复制得到 B 的完整网址。先复跑定向命令，记录预期一次写入、实际零次的业务断言失败。
+  > 3. 在 src/features/copy-match-info.js 最小修正有效比赛的上下文匹配，沿用详情生成的规范分享片段及现有节点、语言和失效检查。复跑步骤 1 的定向命令，记录新增用例与既有复制、无效详情及导航用例的实际结果和退出码。从 `--reporter=verbose` 输出分别记录「重绘前旧回调 match resolve 不复活」和「重绘前旧回调 match reject 不复活」的完整标题及结果。核对 A→B→A 后点击旧 A 节点不会增加写入次数，旧请求成功时不会恢复成功提示，失败时不会恢复失败提示或回退文本。两例分别须通过，缺失、跳过或失败均记录为缺口。V033 单独核对 A→B。
+  > 4. 运行 npm run test:coverage。按 quickstart.md 的基线核对实际源码变更，将 coverage/coverage-final.json 的 branchMap 和 b 映射到变更的自有业务分支，记录位置、命中出口数、纳入出口数和比例，核对至少 80%。无法可靠映射时记录未核验及原因。
+  > 5. 用修复后的源码执行 `npm run build`，确认生成本次 `dist/`。使用已安装的 Chromium，确认 4173 端口空闲，设置 `CI=1`，由 Playwright 启动本次构建。先运行 `npm run test:e2e -- e2e/copy-match-link.spec.js --output=artifacts/copy-match-link/t006-browser/targeted`，再运行 `npm run test:e2e -- --output=artifacts/copy-match-link/t006-browser/full`。分别记录构建、定向及全量运行的退出码和浏览器用例结果。
+  > 6. 在本次构建上用允许读写剪贴板的发送页从 `#/match/01` 进入 A，点击链接按钮，读取系统剪贴板，在接收方新标签页打开实读网址。回到发送页点击「下一场」进入 B，重复复制、读取和打开。断言两个实读网址不同，并分别用赛事快照核对接收页显示的比赛编号及双方队名。将两个实读网址、各自预期与实见编号和队名、断言结果及命令退出码记入 T006 本次浏览器回执。如果既有套件未从前导零入口执行此路径，使用同一构建和 Playwright 另行执行并留证。AC3 以此次接收方直达结果验收。V033 验证旧回调隔离及新网址。T002、T004、T005 的浏览器回执仅对应各自当时的构建。
+> [V032] FR-003　从 `#/match/01` 或 `#/match/01/` 打开第 1 场，点击链接按钮恰好写入一次包含 `#/match/1` 的当前部署完整网址，并显示链接成功反馈。点击摘要按钮写入该场既有格式的摘要，并显示独立的成功反馈。
+> [V033] FR-003、FR-006　从带前导零的比赛详情发起复制并保持待决，切至另一场后兑现旧写入。新详情不出现旧反馈或旧网址，再次复制得到新比赛的完整网址。
+> [protect] {"behavior":"A→B→A 后，旧 A 写入成功也不能恢复成功提示或再次发起写入","source":"src/features/copy-match-info.js","test":"tests/copy-match-info-view.test.js","case":"重绘前旧回调 match resolve 不复活"}
+> [protect] {"behavior":"A→B→A 后，旧 A 写入失败也不能恢复失败提示、回退文本或再次发起写入","source":"src/features/copy-match-info.js","test":"tests/copy-match-info-view.test.js","case":"重绘前旧回调 match reject 不复活"}
