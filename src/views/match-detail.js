@@ -84,6 +84,9 @@ export default async function matchDetailView(matchId) {
         <button class="filter-btn" type="button" data-copy-match>${t('match.copyInfo.button')}</button>
         <span role="status" data-copy-match-status></span>
         <input type="text" data-copy-match-fallback readonly hidden aria-label="${t('match.copyInfo.button')}" />
+        <button class="filter-btn" type="button" data-copy-match-link>${t('match.copyLink.button')}</button>
+        <span role="status" data-copy-match-link-status></span>
+        <input type="text" data-copy-match-link-fallback readonly hidden aria-label="${t('match.copyLink.button')}" />
       </div>
       <p data-match-snapshot>${t('match.calendar.snapshot')}</p>
     </div>`;
