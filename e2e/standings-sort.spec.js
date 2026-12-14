@@ -34,6 +34,40 @@ async function check(card, g, metric, direction, lang = 'zh') {
   await expect(card.locator('.standings-sort-arrow').filter({ hasText: /[↑↓]/ })).toHaveCount(1);
   await rows(card, order(g, metric, direction), lang);
 }
+test.beforeEach(async ({ page, baseURL }) => {
+  await page.route('**/*', route => {
+    return new URL(route.request().url()).origin === new URL(baseURL).origin
+      ? route.continue()
+      : route.abort();
+  });
+});
+
+test('中文积分榜完整表头在桌面和窄屏均可阅读', async ({ page }) => {
+  await page.goto('/#/');
+  await enter(page);
+  const headers = group(page, 'A').getByRole('columnheader');
+  await expect(headers).toHaveText(['#', '球队', '场次', '胜场', '平场', '负场', '进球', '失球', '净胜球', '积分']);
+
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const header of await headers.all()) {
+      await header.scrollIntoViewIfNeeded();
+      const label = await header.textContent();
+      expect(await header.evaluate(cell => {
+        const range = document.createRange();
+        range.selectNodeContents(cell.querySelector('button') ?? cell);
+        const bounds = cell.getBoundingClientRect();
+        const wrap = cell.closest('.table-wrap');
+        const visibleLeft = Math.max(0, bounds.left, wrap.getBoundingClientRect().left + wrap.clientLeft);
+        const visibleRight = Math.min(innerWidth, bounds.right, wrap.getBoundingClientRect().left + wrap.clientLeft + wrap.clientWidth);
+        const text = range.getBoundingClientRect();
+        return text.width > 0 && text.left >= visibleLeft && text.right <= visibleRight &&
+          text.top >= Math.max(0, bounds.top) && text.bottom <= Math.min(innerHeight, bounds.bottom);
+      }), `${width}px 下应能完整读到「${label}」`).toBe(true);
+    }
+  }
+});
+
 for (const key of ['Enter', 'Space']) {
   test(`keyboard ${key}: two independent activations`, async ({ page }) => {
     await open(page); await enter(page);

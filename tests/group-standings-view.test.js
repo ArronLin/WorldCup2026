@@ -86,6 +86,15 @@ function captureRows(table) {
 }
 
 describe('单组积分榜排序', () => {
+  it.each([
+    ['zh', ['#', '球队', '场次', '胜场', '平场', '负场', '进球', '失球', '净胜球', '积分']],
+    ['en', ['#', 'Team', 'P', 'W', 'D', 'L', 'GF', 'GA', 'GD', 'Pts']],
+  ])('%s：表头按统计列顺序显示', async (lang, labels) => {
+    await setLang(lang);
+    const table = await mount();
+    expect([...table.tHead.rows[0].cells].map(cell => cell.textContent.trim())).toEqual(labels);
+  });
+
   it.each(['zh', 'en'])('%s：初始顺序、四个本地化按钮及未选择状态', async (lang) => {
     await setLang(lang);
     const table = await mount();
