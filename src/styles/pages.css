@@ -10,6 +10,15 @@
 }
 
 /* --- Match Detail Page --- */
+.match-detail-navigation {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+.match-detail-navigation .adjacent-match-link {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
 .match-detail-page .detail-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

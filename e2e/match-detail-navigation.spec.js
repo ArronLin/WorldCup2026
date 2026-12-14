@@ -17,6 +17,29 @@ const href = id => '#/match/' + id;
 const nav = page => page.locator('.match-detail-navigation');
 const link = (page, id) => nav(page).locator('a[href="' + href(id) + '"]');
 
+test.beforeEach(async ({ page, baseURL }) => {
+  const origin = new URL(baseURL).origin;
+  await page.route(url => url.origin !== origin, route => route.abort());
+});
+
+for (const [lang, width] of [['zh', 1280], ['en', 390]]) {
+  test(`相邻场次同排且留有间距 ${lang} ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.addInitScript(lang => localStorage.setItem('wc2026-lang', lang), lang);
+    await page.goto('/#/schedule');
+    await page.locator('.match-card[data-route="/match/2"]').click();
+    await expect(page).toHaveURL(/#\/match\/2$/);
+    await expect(link(page, 1)).toBeVisible();
+    await expect(link(page, 3)).toBeVisible();
+    const [previous, next] = await Promise.all([link(page, 1).boundingBox(), link(page, 3).boundingBox()]);
+    expect(Math.abs(previous.y - next.y)).toBeLessThan(1);
+    expect(next.x - (previous.x + previous.width)).toBeGreaterThanOrEqual(16);
+    expect(next.x + next.width).toBeLessThanOrEqual(width);
+    await link(page, 3).click();
+    await expect(page).toHaveURL(/#\/match\/3$/);
+  });
+}
+
 async function setup(page, route = '/schedule') {
   await page.addInitScript(() => localStorage.setItem('wc2026-lang', 'zh'));
   await installDateData(page, matches);
