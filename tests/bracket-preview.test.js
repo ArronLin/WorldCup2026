@@ -217,19 +217,30 @@ describe('淘汰赛路由接入', () => {
     await new Promise(resolve => setImmediate(resolve));
   };
 
+  const open = (id = 73) => {
+    const card = document.querySelector(`[data-bracket-match-id="${id}"]`);
+    const scroller = document.querySelector('.bracket-scroll');
+    for (const element of [card, scroller]) {
+      element.getBoundingClientRect = () => ({ left: 10, right: 120, top: 30, bottom: 100 });
+    }
+    const event = new dom.window.MouseEvent('pointermove', { bubbles: true });
+    Object.defineProperty(event, 'pointerType', { value: 'mouse' });
+    card.dispatchEvent(event);
+    return document.querySelector(`[data-bracket-preview="${id}"]`);
+  };
+
+  it('第 89 场悬停预览保留比赛信息，状态行和演示说明不进入面板', async () => {
+    await visit();
+    const panel = open(89);
+    expect(panel.querySelector('[data-bracket-preview-side="home"]').textContent).toBe('加拿大');
+    expect(panel.querySelector('[data-bracket-preview-side="away"]').textContent).toBe('摩洛哥');
+    expect([...panel.querySelectorAll('[data-bracket-preview-field]')].map(node => node.dataset.bracketPreviewField))
+      .toEqual(['teams', 'round', 'kickoff', 'stadium', 'score']);
+    expect(panel.textContent).not.toContain(dictionaries.zh['follow.demo']);
+  });
+
   it('在真实视图的六轮共 32 个入口绑定身份，重绘和离页均释放面板', async () => {
     await visit();
-    const open = () => {
-      const card = document.querySelector('[data-bracket-match-id="73"]');
-      const scroller = document.querySelector('.bracket-scroll');
-      for (const element of [card, scroller]) {
-        element.getBoundingClientRect = () => ({ left: 10, right: 120, top: 30, bottom: 100 });
-      }
-      const event = new dom.window.MouseEvent('pointermove', { bubbles: true });
-      Object.defineProperty(event, 'pointerType', { value: 'mouse' });
-      card.dispatchEvent(event);
-      return document.querySelector('[data-bracket-preview="73"]');
-    };
     const ids = [...document.querySelectorAll('[data-bracket-match-id]')].map(node => Number(node.dataset.bracketMatchId));
     expect(ids.sort((a, b) => a - b)).toEqual(Array.from({ length: 32 }, (_, index) => 73 + index));
     const original = open();
@@ -284,8 +295,7 @@ describe('淘汰赛同场字段投影', () => {
     };
     const detail = { id: 104, stadium: { zh: '待定', en: 'TBD' }, status: 'unknown', homeScore: 0.5, awayScore: 0 };
     expect(project(104, { final: round }, [detail])).toMatchObject({
-      home: team, away: seat, date, time: missing, stadium: tbd, status: missing, score: missing,
-      source: dictionaries[language]['follow.demo'],
+      home: team, away: seat, date, time: missing, stadium: tbd, score: missing,
     });
     expect(project(104, { final: { ...round, home: 'W101', homeName: '待定', stadium: undefined } }, [
       { id: 104, away: { code: 'W102' }, time: 'TBD', stadium: ' ' },
@@ -310,7 +320,7 @@ describe('淘汰赛同场字段投影', () => {
     expect(projectBracketMatch(96, ...inputs)).toEqual({
       id: 96, home: '瑞士', away: '哥伦比亚', round: '十六强',
       date: '2026年7月7日', time: '1:00 p.m. UTC−7', stadium: 'BC广场体育场，温哥华',
-      status: '已结束', score: '0–0 (点球大战: 4–3)', source: dictionaries.zh['follow.demo'],
+      score: '0–0 (点球大战: 4–3)',
     });
     expect(inputs).toEqual(before);
   });
@@ -334,7 +344,7 @@ describe('淘汰赛同场字段投影', () => {
   it('拒绝重复详情和任一侧参赛方冲突，只保留本场对阵图字段', () => {
     const detail = matches.find(match => match.id === 96);
     const sameMatch = { id: 96, round: '十六强', home: '瑞士', away: '哥伦比亚',
-      time: '暂无数据', score: '0–0 (pen: 4–3)', status: '暂无数据' };
+      time: '暂无数据', score: '0–0 (pen: 4–3)' };
     expect(project(96, bracket, [detail, { ...detail }])).toMatchObject(sameMatch);
     expect(project(96, bracket, [{ ...detail, home: { code: 'ARG' }, status: 'finished' }])).toMatchObject(sameMatch);
     expect(project(96, bracket, [{ ...detail, away: { code: 'ARG' }, status: 'finished' }])).toMatchObject(sameMatch);
@@ -361,13 +371,13 @@ describe('淘汰赛同场字段投影', () => {
   it('独立回退字段，拒绝无效日期、无效比分和由跨记录组成的半场比分', () => {
     const rounds = { final: { id: 104, date: '2026-07-19', homeScore: 0, time: '3:00 p.m. UTC−4' } };
     expect(project(104, rounds, [{ id: 104, date: '2026-02-30', time: '无效', awayScore: 0, status: 'scheduled' }])).toMatchObject({
-      date: '2026年7月19日', time: '3:00 p.m. UTC−4', stadium: '暂无数据', score: '暂无数据', status: '未开赛',
+      date: '2026年7月19日', time: '3:00 p.m. UTC−4', stadium: '暂无数据', score: '暂无数据',
     });
     expect(project(104, rounds, [{ id: 104, score: '不明', homeScore: -1, awayScore: 2, status: 'finished' }])).toMatchObject({
-      score: '暂无数据', status: '已结束',
+      score: '暂无数据',
     });
     expect(project(104, rounds, [{ id: 104, score: '0:0', status: 'unknown', winner: 'ARG' }])).toMatchObject({
-      score: '0:0', status: '暂无数据',
+      score: '0:0',
     });
     expect(project(104, rounds, [{ id: 104, score: '0:0', penaltyShootout: { home: 0, away: null } }])).toMatchObject({
       score: '0:0',
