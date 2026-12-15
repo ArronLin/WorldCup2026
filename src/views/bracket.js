@@ -1,7 +1,25 @@
 // ===== Bracket View =====
 import { t } from '../i18n.js';
-import { getBracket, getTeams } from '../store.js';
+import { getBracket, getMatches, getTeams } from '../store.js';
 import { L, flagSVG, stageLabel } from '../utils.js';
+import { subscribeRouteLifecycle } from '../router.js';
+import { mountBracketPreview, projectBracketMatch } from '../features/bracket-preview.js';
+
+let activePage;
+let disposePreview;
+
+subscribeRouteLifecycle(async event => {
+  disposePreview?.();
+  disposePreview = undefined;
+  activePage = null;
+  if (event.type !== 'rendered' || !/^\/bracket\/?$/.test(event.path)) return;
+  const root = document.querySelector('#app .bracket-page');
+  if (!root?.querySelector('.bracket-scroll')) return;
+  activePage = root;
+  const [bracket, matches, teams] = await Promise.all([getBracket(), getMatches(), getTeams()]);
+  if (activePage !== root || !root.isConnected) return;
+  disposePreview = mountBracketPreview(root, id => projectBracketMatch(id, bracket, matches, teams));
+});
 
 // Reorder match arrays so adjacent pairs feed into the next round.
 // This mapping was derived by tracing which R32 winners appear in each R16 match,
@@ -41,7 +59,7 @@ function renderMatch(bm, teams, isChampion, champPath) {
   const onPath = champPath.has(bm.id);
   const hasPen = !!bm.penaltyShootout;
 
-  let html = `<div class="bracket-match ${isChampion ? 'winner-glow' : ''} ${onPath ? 'champion-path' : ''}" data-route="/match/${bm.id}" role="link" tabindex="0">`;
+  let html = `<div class="bracket-match ${isChampion ? 'winner-glow' : ''} ${onPath ? 'champion-path' : ''}" data-bracket-match-id="${bm.id}" data-route="/match/${bm.id}" role="link" tabindex="0">`;
   html += `<div class="bracket-team ${homeWon ? 'won' : (awayWon ? 'lost' : '')}">
     <span class="team-info">${flagSVG(bm.home, 'sm')}<span class="bracket-team-name">${homeName}</span></span>
     <span class="score">${bm.homeScore ?? '-'}</span>
@@ -71,11 +89,9 @@ function renderMatch(bm, teams, isChampion, champPath) {
 }
 
 export default async function bracketView() {
-  const bracket = await getBracket();
-  const teams = await getTeams();
-  const lang = window.__lang || 'zh';
+  const [bracket, teams] = await Promise.all([getBracket(), getTeams(), getMatches()]);
 
-  let html = `<div class="bracket-page">`;
+  let html = `<div class="bracket-page" style="position: relative">`;
   html += `<h1 class="page-title">${t('nav.bracket')}</h1>`;
   html += `<p class="page-subtitle">${t('bracket.subtitle')}</p>`;
 
