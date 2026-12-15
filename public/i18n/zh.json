@@ -107,6 +107,8 @@
   "common.noData": "暂无数据",
   "common.vs": "vs",
   "common.tbd": "待定",
+  "bracket.previewTbd": "待定",
+  "bracket.previewNoData": "暂无数据",
   "common.group": "小组",
   "common.player": "球员",
   "common.team": "球队",

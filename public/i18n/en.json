@@ -107,6 +107,8 @@
   "common.noData": "No data",
   "common.vs": "vs",
   "common.tbd": "TBD",
+  "bracket.previewTbd": "To be determined",
+  "bracket.previewNoData": "No data available",
   "common.group": "Group",
   "common.player": "Player",
   "common.team": "Team",
