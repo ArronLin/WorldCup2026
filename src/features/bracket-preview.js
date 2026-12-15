@@ -11,18 +11,6 @@ const rounds = [
   ['final', 'final'],
 ];
 
-const scheduled = { zh: '未开赛', en: 'Not started' };
-const live = { zh: '进行中', en: 'In progress' };
-const statuses = new Map([
-  ['scheduled', scheduled],
-  ['not_started', scheduled],
-  ['live', live],
-  ['in_progress', live],
-  ['finished', { zh: '已结束', en: 'Finished' }],
-  ['postponed', { zh: '已推迟', en: 'Postponed' }],
-  ['cancelled', { zh: '已取消', en: 'Cancelled' }],
-]);
-
 const isTbd = value => typeof value === 'string' && /^(?:tbd|to be determined|待定)$/i.test(value.trim());
 const text = value => typeof value === 'string' && value.trim() ? value : '';
 const codeOf = side => typeof side === 'string' ? side : side?.code;
@@ -106,9 +94,7 @@ export function projectBracketMatch(id, bracket, matches, teams) {
     date: field(detail.date, match.date, formatPreviewDate),
     time: field(detail.time, match.time, formatPreviewTime),
     stadium: field(detail.stadium, match.stadium, formatPreviewStadium),
-    status: L(statuses.get(detail.status)) || L(statuses.get(match.status)) || t('bracket.previewNoData'),
     score: matchScore(detail) || matchScore(match) || t('bracket.previewNoData'),
-    source: t('follow.demo'),
   };
 }
 
@@ -182,7 +168,6 @@ function renderPreview(panel, match) {
     ['round', t('history.round'), match.round],
     ['kickoff', t('match.kickoff'), `${match.date} · ${match.time}`],
     ['stadium', t('match.venue'), match.stadium],
-    ['status', L({ zh: '状态', en: 'Status' }), match.status],
     ['score', t('history.score'), match.score],
   ];
   for (const [key, label, value] of fields) {
@@ -193,9 +178,7 @@ function renderPreview(panel, match) {
     row.append(`${label}: `, content);
     details.append(row);
   }
-  const source = document.createElement('p');
-  source.textContent = match.source;
-  panel.replaceChildren(teams, details, source);
+  panel.replaceChildren(teams, details);
   panel.dataset.bracketPreview = match.id;
 }
 

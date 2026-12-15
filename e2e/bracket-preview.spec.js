@@ -87,8 +87,8 @@ const fixture = [
   { ...readSnapshot('matches').find(match => match.id === 76), status: 'live', stadium: 'Fixture BBVA', score: '3–0', penaltyShootout: null },
 ];
 const expected = [
-  { teams: 'South Africa – Canada', round: 'Round of 32', kickoff: 'June 28, 2026 · 12:00 p.m. UTC−7', stadium: 'Fixture <SoFi>', status: 'Finished', score: '2–1' },
-  { teams: 'Netherlands – Morocco', round: 'Round of 32', kickoff: 'June 29, 2026 · 7:00 p.m. UTC−6', stadium: 'Fixture BBVA', status: 'In progress', score: '3–0' },
+  { teams: 'South Africa – Canada', round: 'Round of 32', kickoff: 'June 28, 2026 · 12:00 p.m. UTC−7', stadium: 'Fixture <SoFi>', score: '2–1' },
+  { teams: 'Netherlands – Morocco', round: 'Round of 32', kickoff: 'June 29, 2026 · 7:00 p.m. UTC−6', stadium: 'Fixture BBVA', score: '3–0' },
 ];
 
 async function armFrame(page, id, opening, expectedFields) {
@@ -148,7 +148,7 @@ async function openMatch(page, id = matchId) {
 
 const fieldsEvidence = 'test-results/bracket-preview-fields';
 
-test('[V001] 真实快照六轮 32 场逐场核对六项字段并在 500 毫秒内打开和关闭', async ({ page }, testInfo) => {
+test('[V001] 真实快照六轮 32 场逐场核对五项字段并在 500 毫秒内打开和关闭', async ({ page }, testInfo) => {
   test.setTimeout(50_000);
   await startWithSettings(page, 'en', 'light');
   await openBracket(page);
@@ -173,7 +173,6 @@ test('[V001] 真实快照六轮 32 场逐场核对六项字段并在 500 毫秒�
     expect(sameId).toHaveLength(1);
     const [detail] = sameId;
     expect([detail.home.code, detail.away.code]).toEqual([match.home, match.away]);
-    expect(detail.status ?? match.status).toBeUndefined();
     const day = new Date(detail.date + 'T00:00:00Z').toLocaleDateString('en-US', {
       timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric',
     });
@@ -182,7 +181,7 @@ test('[V001] 真实快照六轮 32 场逐场核对六项字段并在 500 毫秒�
       : detail.score;
     const fields = {
       teams: `${teams[match.home].name.en} – ${teams[match.away].name.en}`,
-      round, kickoff: `${day} · ${detail.time}`, stadium: detail.stadium, status: 'No data available', score,
+      round, kickoff: `${day} · ${detail.time}`, stadium: detail.stadium, score,
     };
     await expect(panel(page)).toHaveCount(0);
     await card(page, id).evaluate(element => element.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
@@ -234,8 +233,9 @@ test('[V003] 缓慢跨入面板并停留后仍可阅读末项', async ({ page })
   expect(distance).toBeGreaterThan(0);
   await page.mouse.wheel(0, distance + 1);
   await expect.poll(() => panel(page).evaluate(element => element.scrollTop)).toBeGreaterThanOrEqual(distance - 1);
-  await expect(panel(page).locator('p').last()).toBeInViewport();
-  await expect(panel(page).locator('p').last()).toContainText(/演示|Static demo data/);
+  const score = panel(page).locator('[data-bracket-preview-field="score"]');
+  await expect(score).toBeInViewport({ ratio: 1 });
+  await expect(score).toHaveText(/\d+[–:-]\d+/);
 });
 
 test('[V004] 移到空白处后逐帧确认 500 毫秒内完全关闭', async ({ page }) => {
@@ -288,9 +288,12 @@ test('[V006] 离开淘汰赛路由后没有旧预览', async ({ page }) => {
 });
 
 const languages = {
-  zh: ['轮次', '开球时间', '球场', '状态', '比分', '当前展示静态演示数据，不代表实时赛况或官方信息。'],
-  en: ['Round', 'Kick-off', 'Venue', 'Status', 'Score',
-    'Static demo data. Results do not represent live scores or official tournament information.'],
+  zh: ['轮次', '开球时间', '球场', '比分'],
+  en: ['Round', 'Kick-off', 'Venue', 'Score'],
+};
+const demoCopy = {
+  zh: '当前展示静态演示数据，不代表实时赛况或官方信息。',
+  en: 'Static demo data. Results do not represent live scores or official tournament information.',
 };
 const themeColors = {
   light: ['rgb(255, 255, 255)', 'rgb(15, 23, 42)'],
@@ -305,11 +308,11 @@ async function startWithSettings(page, language, theme) {
 }
 
 async function expectPreviewLanguage(page, language) {
-  const [source] = languages[language].slice(-1);
-  await expect(panel(page).locator('p')).toHaveText(source);
+  await expect(panel(page).getByText(demoCopy[language], { exact: true })).toHaveCount(0);
+  await expect(panel(page).locator('[data-bracket-preview-field="status"]')).toHaveCount(0);
   const rows = panel(page).locator(':scope > div > div');
-  await expect(rows).toHaveCount(5);
-  for (const [index, label] of languages[language].slice(0, -1).entries()) {
+  await expect(rows).toHaveCount(4);
+  for (const [index, label] of languages[language].entries()) {
     await expect(rows.nth(index)).toContainText(label + ':');
   }
 }
@@ -318,12 +321,12 @@ const fieldCopy = {
   zh: {
     home: '南非', away: '加拿大', date: '2026年6月28日', venue: 'SoFi体育场，英格尔伍德',
     seat: '第 72 场 <席位> & 后备', tbd: '待定', missing: '暂无数据',
-    scheduled: '未开赛', finished: '已结束', penalties: '点球大战',
+    penalties: '点球大战',
   },
   en: {
     home: 'South Africa', away: 'Canada', date: 'June 28, 2026', venue: 'SoFi Stadium, Inglewood',
     seat: 'Winner <seat> & reserve', tbd: 'To be determined', missing: 'No data available',
-    scheduled: 'Not started', finished: 'Finished', penalties: 'Penalties',
+    penalties: 'Penalties',
   },
 };
 const kickoffTime = '12:00 p.m. UTC−7';
@@ -343,11 +346,11 @@ const fieldCases = [
   ['V013', '场地缺失保留球队与时间', { stadium: null }, { stadium: null },
     copy => ({ stadium: copy.missing })],
   ['V014', '未开赛且没有比分', {}, { status: 'scheduled' },
-    copy => ({ status: copy.scheduled })],
-  ['V015', '有效零比分保留点球和明确状态', {}, { homeScore: 0, awayScore: 0, status: 'finished', penaltyShootout: { home: 4, away: 3 } },
-    copy => ({ status: copy.finished, score: `0–0 (${copy.penalties}: 4–3)` })],
+    () => ({})],
+  ['V015', '有效零比分保留点球', {}, { homeScore: 0, awayScore: 0, status: 'finished', penaltyShootout: { home: 4, away: 3 } },
+    copy => ({ score: `0–0 (${copy.penalties}: 4–3)` })],
   ['V016', '已结束但缺比分和胜者', {}, { status: 'finished' },
-    copy => ({ status: copy.finished })],
+    () => ({})],
   ['V017', '有原始比分但状态缺失', {}, { score: '0:0' },
     () => ({ score: '0:0' })],
 ];
@@ -377,7 +380,7 @@ for (const [language, copy] of Object.entries(fieldCopy)) {
         await expectPreviewLanguage(page, language);
         const expected = {
           home: copy.home, away: copy.away, round: language === 'zh' ? '三十二强' : 'Round of 32',
-          kickoff: `${copy.date} · ${kickoffTime}`, stadium: copy.venue, status: copy.missing, score: copy.missing,
+          kickoff: `${copy.date} · ${kickoffTime}`, stadium: copy.venue, score: copy.missing,
           ...expectedOverrides(copy),
         };
         const actual = {};
@@ -388,23 +391,24 @@ for (const [language, copy] of Object.entries(fieldCopy)) {
           await expect(content.locator(':scope > *')).toHaveCount(0);
           actual[key] = await content.textContent();
         }
-        const source = await panel(page).locator('p').textContent();
         mkdirSync(fieldsEvidence, { recursive: true });
         const file = join(mkdtempSync(join(fieldsEvidence, `${id}-${language}-`)), 'fields.json');
-        writeFileSync(file, JSON.stringify({ title: testInfo.title, language, result: '通过', expected, actual, source }, null, 2));
+        writeFileSync(file, JSON.stringify({ title: testInfo.title, language, result: '通过', expected, actual }, null, 2));
         await testInfo.attach('逐字段双语核对', { path: file, contentType: 'application/json' });
       });
     }
   });
 
-  test(`[V018] ${language} 真实快照预览显示演示数据来源说明`, async ({ page }) => {
-    await startWithSettings(page, language, 'light');
+  test(`[V018] ${language} 加拿大对摩洛哥的悬停预览保留五项比赛信息`, async ({ page }) => {
+    await startWithSettings(page, language, 'dark');
     await openBracket(page);
-    for (const id of [73, 104]) {
-      await openMatch(page, id);
-      await expect(panel(page).locator('p')).toBeVisible();
-      await expectPreviewLanguage(page, language);
-    }
+    await openMatch(page, 89);
+    await expectPreviewLanguage(page, language);
+    await expect(panel(page).locator('[data-bracket-preview-field="teams"]'))
+      .toHaveText(language === 'zh' ? '加拿大 – 摩洛哥' : 'Canada – Morocco');
+    await expect(panel(page).locator('[data-bracket-preview-field="score"]')).toHaveText('0–3');
+    await expect(page.locator('.bracket-page > .follow-demo')).toHaveText(demoCopy[language]);
+    await expect(page.locator('.bracket-page > .follow-demo')).toBeVisible();
   });
 }
 
@@ -510,7 +514,7 @@ for (const [size, width, height] of [['1280×720', 1280, 720], ['1024×768', 102
         await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
         await page.mouse.wheel(0, distance + 10);
         await expect.poll(() => panel(page).evaluate(element => element.scrollTop)).toBeGreaterThanOrEqual(distance - 1);
-        const last = panel(page).locator('p');
+        const last = panel(page).locator('[data-bracket-preview-field="score"]');
         await expect(last).toBeInViewport({ ratio: 1 });
         const lastItem = await last.innerText();
 

@@ -101,6 +101,8 @@ export default async function bracketView() {
     return html;
   }
 
+  html += `<p class="follow-demo">${t('follow.demo')}</p>`;
+
   const champPath = championPath(bracket);
 
   // Reorder matches for proper bracket tree structure.
