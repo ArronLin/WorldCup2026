@@ -23,13 +23,13 @@
   --ambient-opacity: 0.15;
   --grid-opacity: 0.03;
 
-  --standing-first-fill: #1c332e;
+  --standing-first-fill: #345431;
   --standing-first-mark: #58c4a0;
-  --standing-second-fill: #293750;
+  --standing-second-fill: #303b57;
   --standing-second-mark: #91baff;
-  --standing-third-fill: #352a20;
+  --standing-third-fill: #5a3833;
   --standing-third-mark: #e5a266;
-  --standing-fourth-fill: #2a303a;
+  --standing-fourth-fill: #22262c;
   --standing-fourth-mark: #9ba6b6;
 }
 
