@@ -6,17 +6,34 @@ test.use({ locale: 'zh-CN' });
 const data = JSON.parse(readFileSync(new URL('../public/data/standings.json', import.meta.url), 'utf8'));
 const dictionaries = Object.fromEntries(['zh', 'en'].map(lang => [lang, JSON.parse(readFileSync(new URL(`../public/i18n/${lang}.json`, import.meta.url), 'utf8'))]));
 const metrics = { points: 'pts', goalsFor: 'gf', goalsAgainst: 'ga', goalDifference: 'gd' };
-const rankStatuses = ['top-two', 'top-two', 'third', 'fourth'];
+const rankStatuses = ['first', 'second', 'third', 'fourth'];
 const lightColors = [
-  { status: 'top-two', fill: 'rgb(229, 243, 235)', mark: 'rgb(40, 119, 85)' },
-  { status: 'third', fill: 'rgb(251, 239, 226)', mark: 'rgb(164, 90, 30)' },
+  { status: 'first', fill: 'rgb(217, 242, 229)', mark: 'rgb(40, 119, 85)' },
+  { status: 'second', fill: 'rgb(222, 235, 255)', mark: 'rgb(36, 93, 176)' },
+  { status: 'third', fill: 'rgb(252, 232, 214)', mark: 'rgb(164, 90, 30)' },
   { status: 'fourth', fill: 'rgb(237, 240, 243)', mark: 'rgb(98, 108, 121)' },
 ];
-const legendLabels = ['当前小组前二', '当前小组第三（需比较各组第三名）', '当前小组第四'];
+const legendLabels = ['当前小组第一', '当前小组第二', '当前小组第三（需比较各组第三名）', '当前小组第四'];
 const legendNote = '仅表示当前排名对应的出线形势，不代表已确定晋级或淘汰。';
-const englishLegendLabels = ['Current group top two', 'Current group third place (comparison across groups required)', 'Current group fourth place'];
+const englishLegendLabels = ['Current group first place', 'Current group second place', 'Current group third place (comparison across groups required)', 'Current group fourth place'];
 const englishLegendNote = 'Based on current standings only; does not confirm qualification or elimination.';
 const chineseHeaders = ['#', '球队', '场次', '胜场', '平场', '负场', '进球', '失球', '净胜球', '积分'];
+
+for (const theme of ['light', 'dark']) {
+  test(`积分榜四个名次各有独立配色（${theme}）`, async ({ page }, testInfo) => {
+    await openLight(page, theme, { direct: true });
+    const card = group(page, 'A');
+    await page.mouse.move(0, 0);
+    const appearance = await rowAppearance(card);
+    expect(appearance.map(row => row.rank)).toEqual(['1', '2', '3', '4']);
+    expect(new Set(appearance.map(row => row.stripe)).size).toBe(4);
+    expect(new Set(appearance.map(row => row.fill)).size).toBe(4);
+    const swatches = await card.locator('.standings-swatch').evaluateAll(items =>
+      items.map(item => getComputedStyle(item).backgroundColor));
+    expect(appearance.map(row => row.stripe)).toEqual(swatches.map(color => `${color} 3px 0px 0px 0px inset`));
+    await attachGroup(card, testInfo, `rank-colors-${theme}`, appearance);
+  });
+}
 // Fixed input snapshot, with deliberately non-ranked initial sequence.
 const fixture = Object.fromEntries(Object.entries(data).map(([g, rows]) => [g, [...rows].reverse()]));
 const group = (page, g) => page.locator('standings-group').filter({ has: page.locator('h3').filter({ hasText: new RegExp(` ${g}$`) }) });
@@ -238,7 +255,7 @@ for (const { unavailable, acceptance } of [
   test(acceptance, verifyAIIsolation);
 }
 
-test('[V001] A 至 L 逐队按快照名次显示三类背景和左侧色条，保留十列', async ({ page }, testInfo) => {
+test('[V001] A 至 L 逐队按快照名次显示四类背景和左侧色条，保留十列', async ({ page }, testInfo) => {
   await openLight(page);
   const appearance = {};
   for (const letter of 'ABCDEFGHIJKL') {
@@ -248,7 +265,7 @@ test('[V001] A 至 L 逐队按快照名次显示三类背景和左侧色条，�
     await rows(card, expected, 'zh');
     appearance[letter] = await rowAppearance(card);
     for (const [index, { code, position }] of expected.entries()) {
-      const color = lightColors[position <= 2 ? 0 : position - 2];
+      const color = lightColors[position - 1];
       expect(appearance[letter][index], `${letter} 组 ${code}`).toMatchObject({
         route: `/team/${code}`, rank: String(position), status: color.status, fill: color.fill,
         stripe: `${color.mark} 3px 0px 0px 0px inset`,
@@ -258,7 +275,7 @@ test('[V001] A 至 L 逐队按快照名次显示三类背景和左侧色条，�
   await attachGroup(group(page, 'A'), testInfo, 'all-groups', appearance);
 });
 
-test('[V014] 浅色中文每组的表格滚动区外常显完整三类图例和说明', async ({ page }, testInfo) => {
+test('[V014] 浅色中文每组的表格滚动区外常显完整四类图例和说明', async ({ page }, testInfo) => {
   await openLight(page);
   for (const letter of 'ABCDEFGHIJKL') await expectLegend(group(page, letter));
   await attachGroup(group(page, 'A'), testInfo, 'chinese-legend');
@@ -374,7 +391,7 @@ async function captureStandingsTheme(page, testInfo, label) {
   expect.soft(minimumMark.ratio, `${label} 类别标记最低值 ${JSON.stringify(minimumMark)}`).toBeGreaterThanOrEqual(3);
   expect(normal.map(row => row.hovered)).toEqual(tableRows.map(() => false));
   expect(hovered.map(row => row.hovered)).toEqual(tableRows.map(() => true));
-  expect([...new Set(normal.map(row => row.status))].sort()).toEqual(['fourth', 'pending', 'third', 'top-two']);
+  expect([...new Set(normal.map(row => row.status))].sort()).toEqual(['first', 'fourth', 'pending', 'third']);
   for (const [index, row] of hovered.entries()) expect(row.fill).not.toEqual(normal[index].fill);
   for (const row of [...normal, ...hovered]) {
     if (row.status === 'pending') {
@@ -390,7 +407,7 @@ async function captureStandingsTheme(page, testInfo, label) {
   return { teams, normal, hovered, legend };
 }
 
-test('[V015] 深色中文每组表格后常显完整三类图例和排名说明', async ({ page }, testInfo) => {
+test('[V015] 深色中文每组表格后常显完整四类图例和排名说明', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 760, height: 900 });
   await openLight(page);
   await page.locator('#themeToggle').click();
@@ -475,8 +492,8 @@ test('排序后刷新两版快照，同一球队从第二变第三，待定球�
   await sortAscending();
   const secondRow = teamRow(second.code);
   await expect(secondRow.locator('td').first()).toHaveText('2');
-  await expect(secondRow).toHaveCSS('background-color', lightColors[0].fill);
-  await expect(secondRow.locator('td').first()).toHaveCSS('box-shadow', `${lightColors[0].mark} 3px 0px 0px 0px inset`);
+  await expect(secondRow).toHaveCSS('background-color', lightColors[1].fill);
+  await expect(secondRow.locator('td').first()).toHaveCSS('box-shadow', `${lightColors[1].mark} 3px 0px 0px 0px inset`);
   await attachGroup(card, testInfo, 'snapshot-before');
 
   version = 1;
@@ -484,8 +501,8 @@ test('排序后刷新两版快照，同一球队从第二变第三，待定球�
   await expect(card).toBeVisible();
   await sortAscending();
   await expect(secondRow.locator('td').first()).toHaveText('3');
-  await expect(secondRow).toHaveCSS('background-color', lightColors[1].fill);
-  await expect(secondRow.locator('td').first()).toHaveCSS('box-shadow', `${lightColors[1].mark} 3px 0px 0px 0px inset`);
+  await expect(secondRow).toHaveCSS('background-color', lightColors[2].fill);
+  await expect(secondRow.locator('td').first()).toHaveCSS('box-shadow', `${lightColors[2].mark} 3px 0px 0px 0px inset`);
   const pending = teamRow(third.code);
   await expect(pending.locator('td').first()).toHaveText('排名待定');
   await expect(pending.locator('td').first()).toHaveCSS('box-shadow', 'none');
@@ -506,8 +523,8 @@ test('[V030] 未完赛演示快照的第三名统一为橙色，来源和当前�
     const { code } = records.find(row => row.position === 3);
     const third = card.locator(`tr[data-route="/team/${code}"]`);
     await expect(third.locator('td').nth(2)).toHaveText('2');
-    await expect(third).toHaveCSS('background-color', lightColors[1].fill);
-    await expect(third.locator('td').first()).toHaveCSS('box-shadow', `${lightColors[1].mark} 3px 0px 0px 0px inset`);
+    await expect(third).toHaveCSS('background-color', lightColors[2].fill);
+    await expect(third.locator('td').first()).toHaveCSS('box-shadow', `${lightColors[2].mark} 3px 0px 0px 0px inset`);
     await expect(card.locator('.standings-legend p')).toHaveText(legendNote);
     appearance[letter] = await rowAppearance(card);
   }
@@ -707,9 +724,9 @@ async function expectMobile(card, testInfo, label, enlarged = false) {
     expect.soft(row.visible && row.separated, label + ' ' + row.route).toBe(true);
   }
   for (const entry of m.entries) expect.soft(entry.visible, label + ' ' + entry.text).toBe(true);
-  expect.soft(m.entries[3].lines.length, label + ' 说明换行').toBeGreaterThan(1);
+  expect.soft(m.entries.at(-1).lines.length, label + ' 说明换行').toBeGreaterThan(1);
   if (enlarged) {
-    expect.soft(m.entries[1].lines.length).toBeGreaterThan(1);
+    expect.soft(m.entries[2].lines.length).toBeGreaterThan(1);
     expect.soft(m.stripes[0].names.length).toBeGreaterThan(1);
     expect.soft(m.stripes[0].names.length, label + ' 长队名可连续阅读').toBeLessThanOrEqual(8);
   }
@@ -743,7 +760,7 @@ for (const [title, theme, lang] of [
 
 test('[V026] 320 像素放大文字后长队名与长译文换行，色条和旗帜无遮挡', async ({ page }, testInfo) => {
   const name = 'NorthwesternCoastalRegionalRepresentativeFootballTeam';
-  const third = englishLegendLabels[1] + ' — IntercontinentalRepresentativeComparisonRequired';
+  const third = englishLegendLabels[2] + ' — IntercontinentalRepresentativeComparisonRequired';
   const records = [{ ...data.A[0], name: { ...data.A[0].name, en: name } }, ...data.A.slice(1)];
   await page.route('**/data/standings.json', route => route.fulfill({ json: { ...data, A: records } }));
   await page.route('**/i18n/en.json', route => route.fulfill({
@@ -752,7 +769,7 @@ test('[V026] 320 像素放大文字后长队名与长译文换行，色条和旗
   await page.setViewportSize({ width: 320, height: 900 });
   await openLight(page, 'light', { direct: true, lang: 'en' });
   const card = group(page, 'A');
-  await expectLegend(card, 'light', 'en', [englishLegendLabels[0], third, englishLegendLabels[2]]);
+  await expectLegend(card, 'light', 'en', englishLegendLabels.map((label, index) => index === 2 ? third : label));
   await rows(card, records, 'en');
   await page.locator('html').evaluate(root => {
     root.style.fontSize = `${parseFloat(getComputedStyle(root).fontSize) * 1.5}px`;
