@@ -101,29 +101,21 @@
 .standings-table th[aria-sort] .standings-sort-button { color: var(--standings-accent-text); }
 .standings-sort-button:focus-visible { outline: 2px solid var(--standings-accent-text); outline-offset: 2px; }
 
-.standings-page [data-standing-status="top-two"] {
-  --standing-fill: #1c332e;
-  --standing-mark: #58c4a0;
+.standings-page [data-standing-status="first"] {
+  --standing-fill: var(--standing-first-fill);
+  --standing-mark: var(--standing-first-mark);
+}
+.standings-page [data-standing-status="second"] {
+  --standing-fill: var(--standing-second-fill);
+  --standing-mark: var(--standing-second-mark);
 }
 .standings-page [data-standing-status="third"] {
-  --standing-fill: #352a20;
-  --standing-mark: #e5a266;
+  --standing-fill: var(--standing-third-fill);
+  --standing-mark: var(--standing-third-mark);
 }
 .standings-page [data-standing-status="fourth"] {
-  --standing-fill: #2a303a;
-  --standing-mark: #9ba6b6;
-}
-[data-theme="light"] .standings-page [data-standing-status="top-two"] {
-  --standing-fill: #e5f3eb;
-  --standing-mark: #287755;
-}
-[data-theme="light"] .standings-page [data-standing-status="third"] {
-  --standing-fill: #fbefe2;
-  --standing-mark: #a45a1e;
-}
-[data-theme="light"] .standings-page [data-standing-status="fourth"] {
-  --standing-fill: #edf0f3;
-  --standing-mark: #626c79;
+  --standing-fill: var(--standing-fourth-fill);
+  --standing-mark: var(--standing-fourth-mark);
 }
 .standings-page .standings-table tr[data-standing-status] {
   background-color: var(--standing-fill);

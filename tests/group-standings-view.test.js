@@ -73,10 +73,10 @@ it.each([['zh', zh], ['en', en]])('每张有球队的卡片在表格外显示完
     const legend = legends[0];
     expect(card.querySelector(':scope > .table-wrap').nextElementSibling).toBe(legend);
     expect([...legend.querySelectorAll('li')].map(item => item.textContent.trim())).toEqual([
-      dictionary['standings.statusTopTwo'], dictionary['standings.statusThird'], dictionary['standings.statusFourth'],
-    ]);
+      'standings.statusFirst', 'standings.statusSecond', 'standings.statusThird', 'standings.statusFourth',
+    ].map(key => dictionary[key]));
     expect([...legend.querySelectorAll('[aria-hidden="true"]')].map(swatch => swatch.dataset.standingStatus))
-      .toEqual(['top-two', 'third', 'fourth']);
+      .toEqual(['first', 'second', 'third', 'fourth']);
     expect(legend.querySelector('p').textContent.trim()).toBe(dictionary['standings.statusDisclaimer']);
   }
 });
@@ -111,7 +111,7 @@ function captureRows(table) {
   return new Map(rows(table).map(row => [row.dataset.route.split('/').at(-1), { node: row, html: row.outerHTML }]));
 }
 
-const rankStatuses = ['top-two', 'top-two', 'third', 'fourth'];
+const rankStatuses = ['first', 'second', 'third', 'fourth'];
 
 function expectRank(table, code, label, status) {
   const row = table.querySelector(`tr[data-route="/team/${code}"]`);
@@ -155,7 +155,7 @@ describe('球队赛事名次归属', () => {
       team('CZE', NaN, 9, 8, 7, 1),
       team('RSA', '<strong>3</strong>', 9, 9, 8, 1),
     ] });
-    expectRank(table, 'ARG', '1', 'top-two');
+    expectRank(table, 'ARG', '1', 'first');
     for (const code of ['KOR', 'JPN', 'BRA', 'CAN', 'MEX', 'CZE', 'RSA']) {
       const row = expectRank(table, code, pending, null);
       expect(row.cells[0].children).toHaveLength(0);
@@ -187,7 +187,7 @@ describe('球队赛事名次归属', () => {
     const previous = [records[0], records[1], { ...records[2], position: null }, records[3]];
     const a = await mount({ A: previous });
     activate(a, column, column.direction, column.first, captureRows(a));
-    expectRank(a, 'BRA', '2', 'top-two');
+    expectRank(a, 'BRA', '2', 'second');
     expectRank(a, 'JPN', '排名待定', null);
 
     const updated = [records[0], { ...records[1], position: 3, points: 8 }, { ...records[2], position: 2 }, records[3]];

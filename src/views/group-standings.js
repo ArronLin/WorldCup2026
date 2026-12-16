@@ -5,8 +5,8 @@ import { L, flagSVG } from '../utils.js';
 import { SORT_METRICS, nextSortState, sortStandings } from '../standings-sort.js';
 
 const rankStatuses = new Map([
-  [1, 'top-two'],
-  [2, 'top-two'],
+  [1, 'first'],
+  [2, 'second'],
   [3, 'third'],
   [4, 'fourth'],
 ]);
@@ -78,7 +78,8 @@ export default async function standingsView() {
   const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
   const legend = `<div class="standings-legend">
     <ul role="list">
-      <li><span class="standings-swatch" data-standing-status="top-two" aria-hidden="true"></span>${t('standings.statusTopTwo')}</li>
+      <li><span class="standings-swatch" data-standing-status="first" aria-hidden="true"></span>${t('standings.statusFirst')}</li>
+      <li><span class="standings-swatch" data-standing-status="second" aria-hidden="true"></span>${t('standings.statusSecond')}</li>
       <li><span class="standings-swatch" data-standing-status="third" aria-hidden="true"></span>${t('standings.statusThird')}</li>
       <li><span class="standings-swatch" data-standing-status="fourth" aria-hidden="true"></span>${t('standings.statusFourth')}</li>
     </ul>
