@@ -21,16 +21,36 @@ const chineseHeaders = ['#', '球队', '场次', '胜场', '平场', '负场', '
 
 for (const theme of ['light', 'dark']) {
   test(`积分榜四个名次各有独立配色（${theme}）`, async ({ page }, testInfo) => {
-    await openLight(page, theme, { direct: true });
+    await page.setViewportSize({ width: 760, height: 900 });
+    await openLight(page, 'light', { direct: true });
+    if (theme === 'dark') await page.locator('#themeToggle').click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     const card = group(page, 'A');
     await page.mouse.move(0, 0);
-    const appearance = await rowAppearance(card);
-    expect(appearance.map(row => row.rank)).toEqual(['1', '2', '3', '4']);
+    const ranks = card.locator('tbody tr > td:first-child');
+    await expect(ranks).toHaveText(['1', '2', '3', '4']);
+    const appearance = [];
+    for (const row of await card.locator('tbody tr').all()) {
+      appearance.push(await sampleContrast(row));
+    }
     expect(new Set(appearance.map(row => row.stripe)).size).toBe(4);
-    expect(new Set(appearance.map(row => row.fill)).size).toBe(4);
+    expect(new Set(appearance.map(row => row.fill.join(','))).size).toBe(4);
     const swatches = await card.locator('.standings-swatch').evaluateAll(items =>
       items.map(item => getComputedStyle(item).backgroundColor));
     expect(appearance.map(row => row.stripe)).toEqual(swatches.map(color => `${color} 3px 0px 0px 0px inset`));
+    if (theme === 'dark') {
+      // Guard against near-identical row fills in sRGB alongside the text and marker checks.
+      for (const [index, row] of appearance.entries()) {
+        for (const other of appearance.slice(index + 1)) {
+          const distance = Math.hypot(...row.fill.slice(0, 3).map((value, channel) => value - other.fill[channel]));
+          expect.soft(distance, `${row.status} / ${other.status}`).toBeGreaterThanOrEqual(45);
+        }
+      }
+    }
+    for (const row of appearance) {
+      for (const sample of row.text) expect.soft(sample.ratio, sample.label).toBeGreaterThanOrEqual(4.5);
+      for (const sample of row.marks) expect.soft(sample.ratio, sample.label).toBeGreaterThanOrEqual(3);
+    }
     await attachGroup(card, testInfo, `rank-colors-${theme}`, appearance);
   });
 }
