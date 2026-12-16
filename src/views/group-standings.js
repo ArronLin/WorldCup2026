@@ -4,6 +4,19 @@ import { getStandings } from '../store.js';
 import { L, flagSVG } from '../utils.js';
 import { SORT_METRICS, nextSortState, sortStandings } from '../standings-sort.js';
 
+const rankStatuses = new Map([
+  [1, 'top-two'],
+  [2, 'top-two'],
+  [3, 'third'],
+  [4, 'fourth'],
+]);
+
+function pendingRankLabel() {
+  const key = 'standings.rankingPending';
+  const label = t(key);
+  return label === key ? L({ zh: '排名待定', en: 'Ranking pending' }) : label;
+}
+
 function sortHeader(metric, label) {
   return `<th><button type="button" class="standings-sort-button" data-sort-metric="${metric}">${t(label)}<span aria-hidden="true" class="standings-sort-arrow"></span></button></th>`;
 }
@@ -63,6 +76,14 @@ export default async function standingsView() {
   const standingsData = await getStandings();
 
   const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
+  const legend = `<div class="standings-legend">
+    <ul role="list">
+      <li><span class="standings-swatch" data-standing-status="top-two" aria-hidden="true"></span>${t('standings.statusTopTwo')}</li>
+      <li><span class="standings-swatch" data-standing-status="third" aria-hidden="true"></span>${t('standings.statusThird')}</li>
+      <li><span class="standings-swatch" data-standing-status="fourth" aria-hidden="true"></span>${t('standings.statusFourth')}</li>
+    </ul>
+    <p>${t('standings.statusDisclaimer')}</p>
+  </div>`;
 
   let html = `<div class="standings-page">`;
   html += `<h1 class="page-title">${t('nav.groups')}</h1>`;
@@ -91,10 +112,10 @@ export default async function standingsView() {
     </tr></thead><tbody>`;
 
     groupData.forEach((row) => {
-      const pos = row.position ?? '';
-      const qualClass = (row.position === 1 || row.position === 2) ? 'qual-line' : 'elim-line';
-      html += `<tr class="${qualClass}" data-route="/team/${row.code}" style="cursor:pointer">
-        <td>${pos}</td>
+      const status = rankStatuses.get(row.position);
+      const statusAttribute = status ? `data-standing-status="${status}"` : '';
+      html += `<tr ${statusAttribute} data-route="/team/${row.code}" style="cursor:pointer">
+        <td>${status ? row.position : pendingRankLabel()}</td>
         <td><div class="team-cell">${flagSVG(row.code, 'sm')} ${L(row.name)}</div></td>
         <td>${row.played ?? 0}</td>
         <td>${row.won ?? 0}</td>
@@ -107,8 +128,7 @@ export default async function standingsView() {
       </tr>`;
     });
 
-    html += `</tbody></table></div>`;
-    html += `</standings-group>`;
+    html += `</tbody></table></div>${legend}</standings-group>`;
   }
 
   html += `</div>`;

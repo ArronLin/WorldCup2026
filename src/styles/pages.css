@@ -57,11 +57,16 @@
 .match-detail-page .lineup-player.sub { opacity: 0.7; }
 
 /* --- Group Standings Page --- */
+.standings-page {
+  --standings-accent-text: var(--accent);
+}
+[data-theme="light"] .standings-page {
+  --standings-accent-text: #236448;
+}
 .standings-page .group-card {
   display: block;
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  min-width: 0;
+  background: var(--bg-surface);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   padding: var(--space-md);
@@ -72,11 +77,12 @@
 .standings-page .group-card h3 {
   font-size: 0.9rem;
   margin-bottom: var(--space-md);
-  color: var(--accent);
+  color: var(--standings-accent-text);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 .standings-page .third-place-section { margin-top: var(--space-2xl); }
+.standings-page .standings-table thead th { color: var(--text-secondary); }
 .standings-sort-button {
   display: inline-flex;
   align-items: center;
@@ -92,8 +98,79 @@
   white-space: nowrap;
 }
 .standings-sort-button:hover,
-.standings-table th[aria-sort] .standings-sort-button { color: var(--accent); }
-.standings-sort-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.standings-table th[aria-sort] .standings-sort-button { color: var(--standings-accent-text); }
+.standings-sort-button:focus-visible { outline: 2px solid var(--standings-accent-text); outline-offset: 2px; }
+
+.standings-page [data-standing-status="top-two"] {
+  --standing-fill: #1c332e;
+  --standing-mark: #58c4a0;
+}
+.standings-page [data-standing-status="third"] {
+  --standing-fill: #352a20;
+  --standing-mark: #e5a266;
+}
+.standings-page [data-standing-status="fourth"] {
+  --standing-fill: #2a303a;
+  --standing-mark: #9ba6b6;
+}
+[data-theme="light"] .standings-page [data-standing-status="top-two"] {
+  --standing-fill: #e5f3eb;
+  --standing-mark: #287755;
+}
+[data-theme="light"] .standings-page [data-standing-status="third"] {
+  --standing-fill: #fbefe2;
+  --standing-mark: #a45a1e;
+}
+[data-theme="light"] .standings-page [data-standing-status="fourth"] {
+  --standing-fill: #edf0f3;
+  --standing-mark: #626c79;
+}
+.standings-page .standings-table tr[data-standing-status] {
+  background-color: var(--standing-fill);
+}
+.standings-page .standings-table tr[data-standing-status]:hover {
+  background-color: color-mix(in srgb, var(--standing-fill) 82%, var(--bg-hover));
+}
+.standings-page .standings-table tr[data-standing-status] > td:first-child {
+  box-shadow: inset 3px 0 var(--standing-mark);
+}
+[data-theme="light"] .standings-page .standings-table .pts { color: var(--text-primary); }
+
+.standings-legend {
+  margin-top: var(--space-md);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.standings-legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-primary);
+}
+.standings-legend li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.standings-legend p { margin: var(--space-xs) 0 0; }
+.standings-swatch {
+  flex: 0 0 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  background-color: var(--standing-mark);
+}
+
+@media (max-width: 480px) {
+  .standings-page .standings-table .team-cell {
+    inline-size: min(10rem, 60vw);
+    overflow-wrap: anywhere;
+  }
+}
 
 /* --- Team Detail Page --- */
 .team-detail-page .team-header {

@@ -30,9 +30,12 @@ const records = Object.freeze([
 ]);
 
 beforeEach(async () => {
-  // Supply the real dictionaries at the network boundary; do not mock translation or rendering.
+  // Supply the dictionaries at the network boundary and exercise real translation.
   vi.stubGlobal('fetch', async (url) => {
-    const dict = { 'i18n/zh.json': zh, 'i18n/en.json': en }[String(url)];
+    const dict = {
+      'i18n/zh.json': zh,
+      'i18n/en.json': en,
+    }[String(url)];
     return { ok: Boolean(dict), json: async () => dict };
   });
   await setLang('zh');
@@ -54,6 +57,29 @@ const rows = (table) => [...table.querySelectorAll('tbody tr')];
 const codes = (table) => rows(table).map(row => row.dataset.route.split('/').at(-1));
 const header = (table, column) => table.tHead.rows[0].cells[column.index];
 const activeHeaders = (table) => [...table.querySelectorAll('th[aria-sort="ascending"], th[aria-sort="descending"]')];
+
+it.each([['zh', zh], ['en', en]])('每张有球队的卡片在表格外显示完整图例（%s）', async (lang, dictionary) => {
+  await setLang(lang);
+  await mount({ A: records, B: [], C: [records[2]] });
+
+  const cards = [...document.querySelectorAll('standings-group')];
+  expect(cards).toHaveLength(2);
+  expect(cards.map(card => card.querySelector('h3').textContent)).toEqual([
+    `${dictionary['common.group']} A`, `${dictionary['common.group']} C`,
+  ]);
+  for (const card of cards) {
+    const legends = card.querySelectorAll('.standings-legend');
+    expect(legends).toHaveLength(1);
+    const legend = legends[0];
+    expect(card.querySelector(':scope > .table-wrap').nextElementSibling).toBe(legend);
+    expect([...legend.querySelectorAll('li')].map(item => item.textContent.trim())).toEqual([
+      dictionary['standings.statusTopTwo'], dictionary['standings.statusThird'], dictionary['standings.statusFourth'],
+    ]);
+    expect([...legend.querySelectorAll('[aria-hidden="true"]')].map(swatch => swatch.dataset.standingStatus))
+      .toEqual(['top-two', 'third', 'fourth']);
+    expect(legend.querySelector('p').textContent.trim()).toBe(dictionary['standings.statusDisclaimer']);
+  }
+});
 
 function button(table, column) {
   const element = header(table, column).querySelector('button[type="button"]');
@@ -84,6 +110,110 @@ function activate(table, column, direction, expected, originalRows) {
 function captureRows(table) {
   return new Map(rows(table).map(row => [row.dataset.route.split('/').at(-1), { node: row, html: row.outerHTML }]));
 }
+
+const rankStatuses = ['top-two', 'top-two', 'third', 'fourth'];
+
+function expectRank(table, code, label, status) {
+  const row = table.querySelector(`tr[data-route="/team/${code}"]`);
+  expect(row, code).not.toBeNull();
+  expect(row.cells[0].textContent.trim(), code).toBe(label);
+  expect(row.getAttribute('data-standing-status'), code).toBe(status);
+  return row;
+}
+
+function expectRankedRecords(table, input = records) {
+  for (const record of input) {
+    const { code, position, played, won, drawn, lost, goalsFor, goalsAgainst, goalDifference, points } = record;
+    const row = expectRank(table, code, String(position), rankStatuses[position - 1]);
+    expect(row.cells[1].textContent).toContain(code);
+    expect([...row.cells].slice(2).map(cell => cell.textContent.trim())).toEqual([
+      played, won, drawn, lost, goalsFor, goalsAgainst,
+      goalDifference > 0 ? `+${goalDifference}` : goalDifference, points,
+    ].map(String));
+  }
+}
+
+describe('球队赛事名次归属', () => {
+  it('[V011] 同分球队仍各自显示数据给出的赛事名次和类别', async () => {
+    expectRankedRecords(await mount());
+  });
+
+  it.each([
+    ['[V012]', 'zh', '排名待定'],
+    ['[V013]', 'en', 'Ranking pending'],
+  ])('%s %s：同分未定、缺失和非法名次显示待定且无类别', async (_marker, lang, pending) => {
+    await setLang(lang);
+    const missing = { ...team('KOR', 4, 9, 4, 3, 1) };
+    delete missing.position;
+    const table = await mount({ A: [
+      team('ARG', 1, 9, 2, 1, 1),
+      missing,
+      team('JPN', null, 9, 3, 2, 1),
+      team('BRA', '3', 9, 5, 4, 1),
+      team('CAN', 5, 9, 6, 5, 1),
+      team('MEX', '', 9, 7, 6, 1),
+      team('CZE', NaN, 9, 8, 7, 1),
+      team('RSA', '<strong>3</strong>', 9, 9, 8, 1),
+    ] });
+    expectRank(table, 'ARG', '1', 'top-two');
+    for (const code of ['KOR', 'JPN', 'BRA', 'CAN', 'MEX', 'CZE', 'RSA']) {
+      const row = expectRank(table, code, pending, null);
+      expect(row.cells[0].children).toHaveLength(0);
+      expect(row.cells[9].textContent).toBe('9');
+      expect(row.className).toBe('');
+    }
+  });
+
+  it.each([
+    ['[V002]', 0, false], ['[V003]', 0, true],
+    ['[V004]', 1, false], ['[V005]', 1, true],
+    ['[V006]', 2, false], ['[V007]', 2, true],
+    ['[V008]', 3, false], ['[V009]', 3, true],
+  ])('%s 第 %i 项指标切换方向时保留逐队记录（反向：%s）', async (_marker, index, reverse) => {
+    const a = await mount({ A: records, B: records });
+    const b = document.querySelectorAll('.standings-table')[1];
+    const column = columns[index];
+    const original = captureRows(a);
+    const other = b.outerHTML;
+    if (reverse) button(a, column).click();
+    const opposite = column.direction === 'ascending' ? 'descending' : 'ascending';
+    activate(a, column, reverse ? opposite : column.direction, reverse ? column.second : column.first, original);
+    expectRankedRecords(a);
+    expect(b.outerHTML).toBe(other);
+  });
+
+  it('[V010] 重绘后同一排序条件使用球队的新名次及统计', async () => {
+    const column = columns[0];
+    const previous = [records[0], records[1], { ...records[2], position: null }, records[3]];
+    const a = await mount({ A: previous });
+    activate(a, column, column.direction, column.first, captureRows(a));
+    expectRank(a, 'BRA', '2', 'top-two');
+    expectRank(a, 'JPN', '排名待定', null);
+
+    const updated = [records[0], { ...records[1], position: 3, points: 8 }, { ...records[2], position: 2 }, records[3]];
+    const b = await mount({ A: updated });
+    expect(b).not.toBe(a);
+    activate(b, column, column.direction, ['JPN', 'CAN', 'BRA', 'ARG'], captureRows(b));
+    expectRankedRecords(b, updated);
+  });
+
+  it('[V027] 空组不生成积分榜卡片或球队行', async () => {
+    await mount({ A: [], B: records, C: [] });
+    const groups = document.querySelectorAll('standings-group');
+    expect(groups).toHaveLength(1);
+    expect(groups[0].querySelector('h3').textContent).toBe(`${t('common.group')} B`);
+    expect(codes(groups[0].querySelector('table'))).toEqual(['ARG', 'BRA', 'JPN', 'CAN']);
+  });
+
+  it.each([
+    ['zh', zh, '排名待定'],
+    ['en', en, 'Ranking pending'],
+  ])('%s：独立交付视图时，当前发布词典也可显示待定文案', async (lang, dict, pending) => {
+    vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => dict }));
+    await setLang(lang);
+    expectRank(await mount({ A: [team('CAN', null, 9, 2, 1, 1)] }), 'CAN', pending, null);
+  });
+});
 
 describe('单组积分榜排序', () => {
   it.each([
