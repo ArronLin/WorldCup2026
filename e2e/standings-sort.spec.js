@@ -354,14 +354,16 @@ async function sampleContrast(target) {
       const mark = stripe.match(/^rgb\([^)]+\)/)?.[0];
       const code = element.dataset.route.split('/').at(-1);
       const fill = backgroundOf(element);
-      const badge = team.querySelector('.standings-qualification');
+      const markNode = rank.querySelector('.standings-qualification');
       return {
         code, status: element.dataset.standingStatus ?? 'pending', hovered: element.matches(':hover'), fill, mark, stripe,
         text: [text(rank, `${code}·排名`), text(team.querySelector('.team-cell'), `${code}·球队`),
-          ...(badge ? [text(badge, `${code}·当前晋级名额`)] : []),
           ...stats.map((cell, index) => text(cell, `${code}·${element.closest('table').tHead.rows[0].cells[index + 2].textContent.trim()}`))],
-        marks: mark ? [measure(`${code}·色条／行`, mark, backgroundOf(rank)),
-          measure(`${code}·色条／表格`, mark, backgroundOf(element.parentElement))] : [],
+        marks: [
+          ...(mark ? [measure(`${code}·色条／行`, mark, backgroundOf(rank)),
+            measure(`${code}·色条／表格`, mark, backgroundOf(element.parentElement))] : []),
+          ...(markNode ? [measure(`${code}·当前晋级名额`, getComputedStyle(markNode).borderTopColor, backgroundOf(rank))] : []),
+        ],
       };
     }
 
@@ -539,12 +541,14 @@ test('排序后刷新两版快照，同一球队从第二变第三，待定球�
 });
 
 async function expectQualification(page, lang) {
-  const topTwo = page.locator('tr:is([data-standing-status="first"], [data-standing-status="second"]) .standings-qualification');
-  const bestThird = page.locator('tr[data-standing-status="third"] .standings-qualification');
+  const topTwo = page.locator('tr:is([data-standing-status="first"], [data-standing-status="second"]) td:first-child [data-qualification="top-two"]');
+  const bestThird = page.locator('tr[data-standing-status="third"] td:first-child [data-qualification="best-third"]');
   await expect(topTwo).toHaveCount(24);
   await expect(bestThird).toHaveCount(8);
-  await expect(topTwo.first()).toHaveText(dictionaries[lang]['standings.qualificationTopTwo']);
-  await expect(bestThird.first()).toHaveText(dictionaries[lang]['standings.qualificationBestThird']);
+  await expect(topTwo.first().locator('xpath=ancestor::tr').locator('.visually-hidden'))
+    .toHaveText(dictionaries[lang]['standings.qualificationTopTwo']);
+  await expect(bestThird.first().locator('xpath=ancestor::tr').locator('.visually-hidden'))
+    .toHaveText(dictionaries[lang]['standings.qualificationBestThird']);
   expect(await bestThird.evaluateAll(items => items.map(item => item.closest('tr').dataset.route.split('/').at(-1)).sort()))
     .toEqual(bestThirdCodes);
   await expect(page.locator('tr[data-standing-status="fourth"] .standings-qualification')).toHaveCount(0);
@@ -567,6 +571,73 @@ test('积分榜显示当前晋级名额，窄屏、语言、主题和排序切�
   await badge.click();
   await expect(page).toHaveURL(/#\/team\/BIH$/);
 });
+
+for (const width of [320, 1280]) {
+  for (const [lang, theme] of [['zh', 'light'], ['en', 'dark']]) {
+    test(`名额图形和球队行可扫读（${width}，${lang}，${theme}）`, async ({ page }, testInfo) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openLight(page, theme, { direct: true, lang });
+      await expectQualification(page, lang);
+      const dictionary = dictionaries[lang];
+      const legend = page.getByRole('list', { name: dictionary['standings.qualificationLegend'], exact: true });
+      await expect(legend.getByRole('listitem')).toHaveText([
+        dictionary['standings.qualificationTopTwoShort'], dictionary['standings.qualificationBestThirdShort'],
+      ]);
+
+      for (const [code, kind] of [['MEX', 'top-two'], ['RSA', 'top-two'], ['BIH', 'best-third']]) {
+        const row = page.locator(`tr[data-route="/team/${code}"]`);
+        const mark = row.locator(`td:first-child [data-qualification="${kind}"]`);
+        await expect(mark).toBeVisible();
+        const layout = await mark.evaluate(node => {
+          const row = node.closest('tr');
+          const rank = row.cells[0];
+          const name = row.cells[1].querySelector('.team-cell').lastChild;
+          const range = document.createRange();
+          range.selectNodeContents(name);
+          const nameLines = range.getClientRects().length;
+          range.selectNodeContents(rank.firstChild);
+          const rankBox = range.getBoundingClientRect();
+          const markBox = node.getBoundingClientRect();
+          const before = row.getBoundingClientRect().height;
+          node.style.visibility = 'hidden';
+          node.style.position = 'absolute';
+          const withoutMark = row.getBoundingClientRect().height;
+          node.style.removeProperty('visibility');
+          node.style.removeProperty('position');
+          return {
+            nameLines, before, withoutMark,
+            sameLine: markBox.top < rankBox.bottom && markBox.bottom > rankBox.top && markBox.left > rankBox.right,
+          };
+        });
+        expect(layout.sameLine, code).toBe(true);
+        expect(layout.before, code).toBeCloseTo(layout.withoutMark, 0);
+        if (code !== 'BIH' || lang === 'zh') expect(layout.nameLines, code).toBe(1);
+        const sample = (await sampleContrast(row)).marks.find(mark => mark.label.includes('当前晋级名额'));
+        expect(sample.ratio, code).toBeGreaterThanOrEqual(3);
+      }
+      await expect(page.locator('tr[data-route="/team/KOR"] .standings-qualification')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+
+      // Match the legend to the row solely by shape using color-neutral screenshots.
+      const shapes = await page.locator('.standings-qualification').evaluateAll(nodes => {
+        return Object.fromEntries(['top-two', 'best-third'].map(kind => {
+          const styles = nodes.filter(node => node.dataset.qualification === kind).map(node => {
+            const style = getComputedStyle(node);
+            return `${style.borderRadius} ${style.transform}`;
+          });
+          return [kind, [...new Set(styles)]];
+        }));
+      });
+      expect(shapes['top-two']).toHaveLength(1);
+      expect(shapes['best-third']).toHaveLength(1);
+      expect(shapes['top-two']).not.toEqual(shapes['best-third']);
+      await testInfo.attach('积分榜标题与图例', { body: await page.screenshot(), contentType: 'image/png' });
+      await attachGroup(group(page, 'A'), testInfo, 'qualification-group-a');
+      await page.addStyleTag({ content: '.standings-page { filter: grayscale(1); }' });
+      await attachGroup(group(page, 'B'), testInfo, 'qualification-group-b-grayscale');
+    });
+  }
+}
 
 for (const [lang, theme] of [['zh', 'light'], ['en', 'dark']]) {
   test(`320 像素顶栏可用键盘导航和搜索（${lang}，${theme}）`, async ({ page }) => {
@@ -603,7 +674,7 @@ test('跨组第三名数据不足时显示待定说明并保留组内前二标�
     json: { ...data, A: data.A.filter(row => row.position !== 3) },
   }));
   await openLight(page, 'light', { direct: true });
-  await expect(page.locator('.standings-qualification')).toHaveCount(24);
+  await expect(page.locator('tbody .standings-qualification')).toHaveCount(24);
   const pending = page.locator('.standings-qualification-pending');
   await expect(pending).toHaveText(dictionaries.zh['standings.qualificationPending']);
   await page.locator('#langToggle').click();
