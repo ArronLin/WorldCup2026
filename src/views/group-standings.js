@@ -11,6 +11,32 @@ const rankStatuses = new Map([
   [4, 'fourth'],
 ]);
 
+const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
+const thirdPlaceSlots = 8;
+
+function bestThirdPlaces(standings) {
+  let candidates = [];
+  for (const group of groups) {
+    const third = standings[group]?.filter(row => row.position === 3) ?? [];
+    if (third.length !== 1) return null;
+    candidates.push(third[0]);
+  }
+
+  const selected = [];
+  // Only the teams tied across the cutoff need the next FIFA criterion.
+  // The snapshot has no team conduct scores or applicable FIFA ranking.
+  for (const metric of ['points', 'goalDifference', 'goalsFor']) {
+    if (candidates.some(row => !Number.isFinite(row[metric]))) return null;
+    candidates.sort((a, b) => b[metric] - a[metric]);
+    const remaining = thirdPlaceSlots - selected.length;
+    const cutoff = candidates[remaining][metric];
+    selected.push(...candidates.filter(row => row[metric] > cutoff));
+    if (selected.length === thirdPlaceSlots) return new Set(selected);
+    candidates = candidates.filter(row => row[metric] === cutoff);
+  }
+  return null;
+}
+
 function pendingRankLabel() {
   const key = 'standings.rankingPending';
   const label = t(key);
@@ -75,7 +101,7 @@ if (!customElements.get('standings-group')) customElements.define('standings-gro
 export default async function standingsView() {
   const standingsData = await getStandings();
 
-  const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
+  const bestThird = bestThirdPlaces(standingsData);
   const legend = `<div class="standings-legend">
     <ul role="list">
       <li><span class="standings-swatch" data-standing-status="first" aria-hidden="true"></span>${t('standings.statusFirst')}</li>
@@ -89,6 +115,7 @@ export default async function standingsView() {
   let html = `<div class="standings-page">`;
   html += `<h1 class="page-title">${t('nav.groups')}</h1>`;
   html += `<p class="page-subtitle">${t('groups.subtitle')}</p>`;
+  if (!bestThird) html += `<p class="standings-qualification-pending">${t('standings.qualificationPending')}</p>`;
 
   html += `<div class="group-grid">`;
 
@@ -115,9 +142,12 @@ export default async function standingsView() {
     groupData.forEach((row) => {
       const status = rankStatuses.get(row.position);
       const statusAttribute = status ? `data-standing-status="${status}"` : '';
+      const qualification = status === 'first' || status === 'second' ? 'qualificationTopTwo'
+        : bestThird?.has(row) ? 'qualificationBestThird' : null;
+      const badge = qualification ? `<span class="standings-qualification">${t(`standings.${qualification}`)}</span>` : '';
       html += `<tr ${statusAttribute} data-route="/team/${row.code}" style="cursor:pointer">
         <td>${status ? row.position : pendingRankLabel()}</td>
-        <td><div class="team-cell">${flagSVG(row.code, 'sm')} ${L(row.name)}</div></td>
+        <td><div class="team-cell">${flagSVG(row.code, 'sm')} ${L(row.name)}</div>${badge}</td>
         <td>${row.played ?? 0}</td>
         <td>${row.won ?? 0}</td>
         <td>${row.drawn ?? 0}</td>

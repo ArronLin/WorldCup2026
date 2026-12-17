@@ -340,5 +340,19 @@ img, svg { display: block; max-width: 100%; }
   .search-item .search-sub { display: none; }
 }
 @media (max-width: 480px) {
-  .search-container { flex-basis: 96px; }
+  .topbar-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+    gap: var(--space-sm);
+    padding-block: var(--space-sm);
+  }
+  .topbar-inner > .logo,
+  .topbar-inner > .nav-links { grid-column: 1 / -1; }
+  .topbar-inner > .logo { justify-self: start; }
+  .search-results {
+    left: 0;
+    right: auto;
+    width: min(420px, calc(100vw - 2 * var(--space-md)));
+  }
 }

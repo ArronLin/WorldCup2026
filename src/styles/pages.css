@@ -128,6 +128,26 @@
 }
 [data-theme="light"] .standings-page .standings-table .pts { color: var(--text-primary); }
 
+.standings-qualification {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: min(100%, 10rem);
+  margin-top: var(--space-xs);
+  padding-inline: var(--space-xs);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.standings-qualification-pending {
+  margin: 0 0 var(--space-md);
+  color: var(--text-secondary);
+}
+
 .standings-legend {
   margin-top: var(--space-md);
   color: var(--text-secondary);
