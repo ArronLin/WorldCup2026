@@ -311,7 +311,7 @@ async function sampleContrast(target) {
   await target.evaluate(async element => {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const card = element.closest('standings-group');
-    await Promise.allSettled(card.getAnimations({ subtree: true }).map(animation => animation.finished));
+    await Promise.allSettled((card ?? element).getAnimations({ subtree: true }).map(animation => animation.finished));
   });
 
   return target.evaluate(element => {
@@ -346,6 +346,11 @@ async function sampleContrast(target) {
     }
     function text(node, label) {
       return measure(label, getComputedStyle(node).color, backgroundOf(node));
+    }
+
+    if (element.matches('.standings-qualification')) {
+      const { borderTopColor } = getComputedStyle(element);
+      return measure(element.dataset.qualification, borderTopColor, backgroundOf(element.parentElement));
     }
 
     if (element.matches('tr')) {
@@ -583,6 +588,31 @@ for (const width of [320, 1280]) {
       await expect(legend.getByRole('listitem')).toHaveText([
         dictionary['standings.qualificationTopTwoShort'], dictionary['standings.qualificationBestThirdShort'],
       ]);
+
+      const legendColors = {};
+      for (const mark of await legend.locator('.standings-qualification').all()) {
+        const { label, color, ratio } = await sampleContrast(mark);
+        const channels = color.match(/\d+/g).slice(0, 3).map(Number);
+        expect.soft(Math.max(...channels) - Math.min(...channels), `${label} 应使用醒目彩色，实际为 ${color}`).toBeGreaterThanOrEqual(60);
+        expect.soft(ratio, `${label} 图例对比度`).toBeGreaterThanOrEqual(3);
+        legendColors[label] = color;
+      }
+      expect.soft(legendColors['top-two']).not.toBe(legendColors['best-third']);
+
+      for (const [code, kind] of [['ARG', 'top-two'], ['AUT', 'top-two'], ['ALG', 'best-third']]) {
+        const row = group(page, 'J').locator(`tr[data-route="/team/${code}"]`);
+        await page.mouse.move(0, 0);
+        for (const hovered of [false, true]) {
+          if (hovered) await row.locator('td').first().hover();
+          const appearance = await sampleContrast(row);
+          const sample = appearance.marks.find(mark => mark.label.includes('当前晋级名额'));
+          expect(appearance.hovered, code).toBe(hovered);
+          expect(sample.color, code).toBe(legendColors[kind]);
+          expect(sample.ratio, `${code} 对比度（悬停 ${hovered}）`).toBeGreaterThanOrEqual(3);
+        }
+      }
+      await expect(group(page, 'J').locator('tr[data-route="/team/JOR"] .standings-qualification')).toHaveCount(0);
+      await page.mouse.move(0, 0);
 
       for (const [code, kind] of [['MEX', 'top-two'], ['RSA', 'top-two'], ['BIH', 'best-third']]) {
         const row = page.locator(`tr[data-route="/team/${code}"]`);

@@ -31,6 +31,8 @@
   --standing-third-mark: #e5a266;
   --standing-fourth-fill: #22262c;
   --standing-fourth-mark: #9ba6b6;
+  --standing-qualification-top-two: #ffd45a;
+  --standing-qualification-best-third: #d8b4fe;
 }
 
 /* Light theme */
@@ -63,6 +65,8 @@
   --standing-third-mark: #a45a1e;
   --standing-fourth-fill: #edf0f3;
   --standing-fourth-mark: #626c79;
+  --standing-qualification-top-two: #946000;
+  --standing-qualification-best-third: #6d28d9;
 }
 
 /* Shared tokens (both themes) */

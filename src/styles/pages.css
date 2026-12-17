@@ -135,13 +135,14 @@
   block-size: 10px;
   flex: none;
   border: 2px solid currentColor;
-  color: var(--text-primary);
 }
 .standings-qualification[data-qualification="top-two"] {
+  color: var(--standing-qualification-top-two);
   border-radius: 50%;
   background: currentColor;
 }
 .standings-qualification[data-qualification="best-third"] {
+  color: var(--standing-qualification-best-third);
   transform: rotate(45deg) scale(0.8);
 }
 .standings-table tr[data-standing-status] > td:first-child {
