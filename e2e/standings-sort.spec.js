@@ -7,6 +7,7 @@ const data = JSON.parse(readFileSync(new URL('../public/data/standings.json', im
 const dictionaries = Object.fromEntries(['zh', 'en'].map(lang => [lang, JSON.parse(readFileSync(new URL(`../public/i18n/${lang}.json`, import.meta.url), 'utf8'))]));
 const metrics = { points: 'pts', goalsFor: 'gf', goalsAgainst: 'ga', goalDifference: 'gd' };
 const rankStatuses = ['first', 'second', 'third', 'fourth'];
+const bestThirdCodes = ['ALG', 'BIH', 'COD', 'ECU', 'GHA', 'PAR', 'SEN', 'SWE'];
 const lightColors = [
   { status: 'first', fill: 'rgb(217, 242, 229)', mark: 'rgb(40, 119, 85)' },
   { status: 'second', fill: 'rgb(222, 235, 255)', mark: 'rgb(36, 93, 176)' },
@@ -72,7 +73,11 @@ function order(g, metric, direction) {
   return [...fixture[g]].sort((a, b) => (a[metric] - b[metric]) * (direction === 'ascending' ? 1 : -1));
 }
 async function rows(card, expected, lang) {
-  const actual = await card.locator('tbody tr').evaluateAll(es => es.map(e => ({ route: e.dataset.route, qualification: e.dataset.standingStatus, cells: [...e.cells].map(c => c.textContent.trim()) })));
+  const actual = await card.locator('tbody tr').evaluateAll(es => es.map(e => ({
+    route: e.dataset.route,
+    qualification: e.dataset.standingStatus,
+    cells: [...e.cells].map(c => (c.querySelector('.team-cell') ?? c).textContent.trim()),
+  })));
   expect(actual).toEqual(expected.map(r => ({ route: `/team/${r.code}`, qualification: rankStatuses[r.position - 1], cells: [r.position, `${r.code} ${r.name[lang]}`, r.played, r.won, r.drawn, r.lost, r.goalsFor, r.goalsAgainst, r.goalDifference > 0 ? `+${r.goalDifference}` : r.goalDifference, r.points].map(String) })));
 }
 
@@ -254,6 +259,7 @@ for (const { unavailable, acceptance } of [
     }
     const before = calls;
     await enter(page); await allMetrics(page, 'zh');
+    await expectQualification(page, 'zh');
     const groups = Object.keys(fixture).filter(letter => fixture[letter].length);
     const theme = await page.locator('html').getAttribute('data-theme');
     for (const letter of groups) {
@@ -348,9 +354,11 @@ async function sampleContrast(target) {
       const mark = stripe.match(/^rgb\([^)]+\)/)?.[0];
       const code = element.dataset.route.split('/').at(-1);
       const fill = backgroundOf(element);
+      const badge = team.querySelector('.standings-qualification');
       return {
         code, status: element.dataset.standingStatus ?? 'pending', hovered: element.matches(':hover'), fill, mark, stripe,
         text: [text(rank, `${code}·排名`), text(team.querySelector('.team-cell'), `${code}·球队`),
+          ...(badge ? [text(badge, `${code}·当前晋级名额`)] : []),
           ...stats.map((cell, index) => text(cell, `${code}·${element.closest('table').tHead.rows[0].cells[index + 2].textContent.trim()}`))],
         marks: mark ? [measure(`${code}·色条／行`, mark, backgroundOf(rank)),
           measure(`${code}·色条／表格`, mark, backgroundOf(element.parentElement))] : [],
@@ -530,13 +538,87 @@ test('排序后刷新两版快照，同一球队从第二变第三，待定球�
   await attachGroup(card, testInfo, 'snapshot-after');
 });
 
-test('[V030] 未完赛演示快照的第三名统一为橙色，来源和当前排名说明可读', async ({ page }, testInfo) => {
+async function expectQualification(page, lang) {
+  const topTwo = page.locator('tr:is([data-standing-status="first"], [data-standing-status="second"]) .standings-qualification');
+  const bestThird = page.locator('tr[data-standing-status="third"] .standings-qualification');
+  await expect(topTwo).toHaveCount(24);
+  await expect(bestThird).toHaveCount(8);
+  await expect(topTwo.first()).toHaveText(dictionaries[lang]['standings.qualificationTopTwo']);
+  await expect(bestThird.first()).toHaveText(dictionaries[lang]['standings.qualificationBestThird']);
+  expect(await bestThird.evaluateAll(items => items.map(item => item.closest('tr').dataset.route.split('/').at(-1)).sort()))
+    .toEqual(bestThirdCodes);
+  await expect(page.locator('tr[data-standing-status="fourth"] .standings-qualification')).toHaveCount(0);
+}
+
+test('积分榜显示当前晋级名额，窄屏、语言、主题和排序切换后仍可识别', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await openLight(page, 'light', { direct: true });
+  await expectQualification(page, 'zh');
+  const card = group(page, 'B');
+  const badge = card.locator('tr[data-route="/team/BIH"] .standings-qualification');
+  await expect(badge).toBeVisible();
+  await page.locator('#themeToggle').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.locator('#langToggle').click();
+  await expectQualification(page, 'en');
+  await button(card, 'points').click();
+  await button(card, 'points').click();
+  await expectQualification(page, 'en');
+  await badge.click();
+  await expect(page).toHaveURL(/#\/team\/BIH$/);
+});
+
+for (const [lang, theme] of [['zh', 'light'], ['en', 'dark']]) {
+  test(`320 像素顶栏可用键盘导航和搜索（${lang}，${theme}）`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await openLight(page, theme, { direct: true, lang });
+
+    const search = page.locator('#searchInput');
+    await page.locator('#navLinks .nav-link').last().focus();
+    await page.keyboard.press('Tab');
+    await expect(search).toBeFocused();
+
+    const results = page.locator('#searchResults');
+    const team = results.locator('.search-item').first();
+    await expect(async () => {
+      await search.fill('');
+      await search.fill('BIH');
+      await expect(team).toHaveAttribute('href', '#/team/BIH', { timeout: 1000 });
+    }).toPass({ timeout: 10000 });
+    await expect(team).toBeVisible();
+    const { x, width } = await results.boundingBox();
+    expect(x).toBeGreaterThanOrEqual(0);
+    expect(x + width).toBeLessThanOrEqual(320);
+
+    await page.keyboard.press('ArrowDown');
+    await expect(team).toHaveClass(/\bactive\b/);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#\/team\/BIH$/);
+    await expect(results).toBeHidden();
+  });
+}
+
+test('跨组第三名数据不足时显示待定说明并保留组内前二标识', async ({ page }) => {
+  await page.route('**/data/standings.json', route => route.fulfill({
+    json: { ...data, A: data.A.filter(row => row.position !== 3) },
+  }));
+  await openLight(page, 'light', { direct: true });
+  await expect(page.locator('.standings-qualification')).toHaveCount(24);
+  const pending = page.locator('.standings-qualification-pending');
+  await expect(pending).toHaveText(dictionaries.zh['standings.qualificationPending']);
+  await page.locator('#langToggle').click();
+  await expect(pending).toHaveText(dictionaries.en['standings.qualificationPending']);
+  await expect(page.locator('tr[data-standing-status="third"] .standings-qualification')).toHaveCount(0);
+});
+
+test('[V030] 未完赛演示快照保留组内名次配色、当前晋级名额和来源说明', async ({ page }, testInfo) => {
   const unfinished = Object.fromEntries(Object.entries(data).map(([letter, records]) => [
     letter,
     records.map(row => ({ ...row, played: 2 })),
   ]));
   await page.route('**/data/standings.json', route => route.fulfill({ json: unfinished }));
   await openLight(page);
+  await expectQualification(page, 'zh');
   const appearance = {};
   for (const [letter, records] of Object.entries(unfinished)) {
     const card = group(page, letter);

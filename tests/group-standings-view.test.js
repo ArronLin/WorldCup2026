@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import zh from '../public/i18n/zh.json';
 import en from '../public/i18n/en.json';
+import snapshot from '../public/data/standings.json';
 import { setLang, t } from '../src/i18n.js';
 import { getStandings } from '../src/store.js';
 import standingsView from '../src/views/group-standings.js';
@@ -57,6 +58,66 @@ const rows = (table) => [...table.querySelectorAll('tbody tr')];
 const codes = (table) => rows(table).map(row => row.dataset.route.split('/').at(-1));
 const header = (table, column) => table.tHead.rows[0].cells[column.index];
 const activeHeaders = (table) => [...table.querySelectorAll('th[aria-sort="ascending"], th[aria-sort="descending"]')];
+
+describe('当前晋级名额', () => {
+  const expectedThird = ['ALG', 'BIH', 'COD', 'ECU', 'GHA', 'PAR', 'SEN', 'SWE'];
+  const label = {
+    topTwo: '当前晋级名额 · 小组前二',
+    bestThird: '当前晋级名额 · 最佳第三',
+    pending: '当前数据不足，最佳第三名的晋级名额待定。',
+  };
+
+  function markedTeams(standing, text) {
+    const marked = [...document.querySelectorAll(`tbody tr[data-standing-status="${standing}"] .standings-qualification`)];
+    expect(marked.map(badge => badge.textContent)).toEqual(marked.map(() => text));
+    return marked.map(badge => badge.closest('tr').dataset.route.split('/').at(-1)).sort();
+  }
+
+  function expectTopTwo() {
+    for (const [position, standing] of [[1, 'first'], [2, 'second']]) {
+      expect(markedTeams(standing, label.topTwo)).toEqual(Object.values(snapshot).map(group =>
+        group.find(row => row.position === position).code).sort());
+    }
+    expect(markedTeams('fourth', '')).toEqual([]);
+  }
+
+  function withThird(code, patch) {
+    return Object.fromEntries(Object.entries(snapshot).map(([group, groupRows]) =>
+      [group, groupRows.map(row => row.code === code ? { ...row, ...patch } : row)]));
+  }
+
+  it('在完整快照中标明 24 支组内前二和 8 支第三名，前八内部并列不影响集合', async () => {
+    await mount(snapshot);
+    expectTopTwo();
+    expect(markedTeams('third', label.bestThird)).toEqual(expectedThird);
+    expect(document.body.textContent).not.toContain(label.pending);
+  });
+
+  it('第 8／9 名积分和净胜球相同时用进球数裁决', async () => {
+    const sen = Object.values(snapshot).flat().find(row => row.code === 'SEN');
+    await mount(withThird('IRN', { goalDifference: sen.goalDifference, goalsFor: sen.goalsFor + 1 }));
+    expect(markedTeams('third', label.bestThird)).toEqual(expectedThird.map(code => code === 'SEN' ? 'IRN' : code).sort());
+  });
+
+  it.each([
+    ['边界并列', () => {
+      const sen = Object.values(snapshot).flat().find(row => row.code === 'SEN');
+      return withThird('IRN', { goalDifference: sen.goalDifference, goalsFor: sen.goalsFor });
+    }],
+    ['缺少第三名', () => withThird('IRN', { position: null })],
+    ['边界缺少比较字段', () => withThird('IRN', { goalDifference: null })],
+    ['同组第三名不唯一', () => ({ ...snapshot, A: [...snapshot.A, { ...snapshot.A[2], code: 'XXX' }] })],
+  ])('%s时暂缓全部第三名标识，数据恢复后重新标注', async (_case, incomplete) => {
+    await mount(incomplete());
+    expect(markedTeams('third', label.bestThird)).toEqual([]);
+    expectTopTwo();
+    expect(document.body.textContent).toContain(label.pending);
+
+    await mount(snapshot);
+    expect(markedTeams('third', label.bestThird)).toEqual(expectedThird);
+    expect(document.body.textContent).not.toContain(label.pending);
+  });
+});
 
 it.each([['zh', zh], ['en', en]])('每张有球队的卡片在表格外显示完整图例（%s）', async (lang, dictionary) => {
   await setLang(lang);
