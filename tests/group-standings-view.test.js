@@ -69,8 +69,14 @@ describe('当前晋级名额', () => {
 
   function markedTeams(standing, text) {
     const marked = [...document.querySelectorAll(`tbody tr[data-standing-status="${standing}"] .standings-qualification`)];
-    expect(marked.map(badge => badge.textContent)).toEqual(marked.map(() => text));
-    return marked.map(badge => badge.closest('tr').dataset.route.split('/').at(-1)).sort();
+    for (const mark of marked) {
+      const row = mark.closest('tr');
+      expect(mark.parentElement).toBe(row.cells[0]);
+      expect(mark.getAttribute('aria-hidden')).toBe('true');
+      expect(mark.textContent).toBe('');
+      expect(row.cells[1].querySelector('.visually-hidden')?.textContent).toBe(text);
+    }
+    return marked.map(mark => mark.closest('tr').dataset.route.split('/').at(-1)).sort();
   }
 
   function expectTopTwo() {
@@ -91,6 +97,25 @@ describe('当前晋级名额', () => {
     expectTopTwo();
     expect(markedTeams('third', label.bestThird)).toEqual(expectedThird);
     expect(document.body.textContent).not.toContain(label.pending);
+  });
+
+  it.each([
+    ['zh', ['小组前二', '最佳第三名'], [label.topTwo, label.bestThird]],
+    ['en', ['Group top two', 'Best third-place teams'], ['Current slot · Group top two', 'Current slot · Best third place']],
+  ])('%s：名次图形与标题图例对应，球队行保留完整辅助说明', async (lang, legendLabels, rowLabels) => {
+    await setLang(lang);
+    await mount(snapshot);
+    const legend = document.querySelector('.standings-page > .standings-qualification-legend');
+    expect(legend).not.toBeNull();
+    expect([...legend.querySelectorAll('li')].map(item => item.textContent.trim())).toEqual(legendLabels);
+    for (const [index, [code, kind]] of [['MEX', 'top-two'], ['BIH', 'best-third']].entries()) {
+      const row = document.querySelector(`tr[data-route="/team/${code}"]`);
+      expect(row.querySelectorAll('.standings-qualification')).toHaveLength(1);
+      expect(row.cells[0].querySelector('.standings-qualification')?.dataset.qualification).toBe(kind);
+      expect(legend.querySelectorAll(`[data-qualification="${kind}"][aria-hidden="true"]`)).toHaveLength(1);
+      expect(row.cells[1].querySelector('.visually-hidden')?.textContent).toBe(rowLabels[index]);
+    }
+    expect(document.querySelector('tr[data-route="/team/KOR"] .standings-qualification')).toBeNull();
   });
 
   it('第 8／9 名积分和净胜球相同时用进球数裁决', async () => {

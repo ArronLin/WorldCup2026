@@ -13,6 +13,14 @@ const rankStatuses = new Map([
 
 const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
 const thirdPlaceSlots = 8;
+const qualificationLabels = {
+  'top-two': 'standings.qualificationTopTwo',
+  'best-third': 'standings.qualificationBestThird',
+};
+
+function qualificationMark(kind) {
+  return `<span class="standings-qualification" data-qualification="${kind}" aria-hidden="true"></span>`;
+}
 
 function bestThirdPlaces(standings) {
   let candidates = [];
@@ -115,6 +123,13 @@ export default async function standingsView() {
   let html = `<div class="standings-page">`;
   html += `<h1 class="page-title">${t('nav.groups')}</h1>`;
   html += `<p class="page-subtitle">${t('groups.subtitle')}</p>`;
+  html += `<div class="standings-qualification-legend">
+    <p id="standings-qualification-title">${t('standings.qualificationLegend')}</p>
+    <ul role="list" aria-labelledby="standings-qualification-title">
+      <li>${qualificationMark('top-two')}${t('standings.qualificationTopTwoShort')}</li>
+      <li>${qualificationMark('best-third')}${t('standings.qualificationBestThirdShort')}</li>
+    </ul>
+  </div>`;
   if (!bestThird) html += `<p class="standings-qualification-pending">${t('standings.qualificationPending')}</p>`;
 
   html += `<div class="group-grid">`;
@@ -142,12 +157,14 @@ export default async function standingsView() {
     groupData.forEach((row) => {
       const status = rankStatuses.get(row.position);
       const statusAttribute = status ? `data-standing-status="${status}"` : '';
-      const qualification = status === 'first' || status === 'second' ? 'qualificationTopTwo'
-        : bestThird?.has(row) ? 'qualificationBestThird' : null;
-      const badge = qualification ? `<span class="standings-qualification">${t(`standings.${qualification}`)}</span>` : '';
+      const qualification = status === 'first' || status === 'second' ? 'top-two'
+        : bestThird?.has(row) ? 'best-third' : null;
+      const mark = qualification ? qualificationMark(qualification) : '';
+      const qualificationText = qualification
+        ? `<span class="visually-hidden">${t(qualificationLabels[qualification])}</span>` : '';
       html += `<tr ${statusAttribute} data-route="/team/${row.code}" style="cursor:pointer">
-        <td>${status ? row.position : pendingRankLabel()}</td>
-        <td><div class="team-cell">${flagSVG(row.code, 'sm')} ${L(row.name)}</div>${badge}</td>
+        <td>${status ? row.position : pendingRankLabel()}${mark}</td>
+        <td><div class="team-cell">${flagSVG(row.code, 'sm')} ${L(row.name)}</div>${qualificationText}</td>
         <td>${row.played ?? 0}</td>
         <td>${row.won ?? 0}</td>
         <td>${row.drawn ?? 0}</td>
