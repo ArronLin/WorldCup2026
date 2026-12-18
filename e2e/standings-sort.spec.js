@@ -603,7 +603,13 @@ for (const width of [320, 1280]) {
         const row = group(page, 'J').locator(`tr[data-route="/team/${code}"]`);
         await page.mouse.move(0, 0);
         for (const hovered of [false, true]) {
-          if (hovered) await row.locator('td').first().hover();
+          // Center the row before moving the pointer. Scrolling to a distant group
+          // can otherwise move the cell away before the contrast sample is taken.
+          if (hovered) {
+            await row.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+            await row.locator('td').first().hover();
+          }
+          await expect.poll(() => row.evaluate(el => el.matches(':hover')), { message: code }).toBe(hovered);
           const appearance = await sampleContrast(row);
           const sample = appearance.marks.find(mark => mark.label.includes('当前晋级名额'));
           expect(appearance.hovered, code).toBe(hovered);
