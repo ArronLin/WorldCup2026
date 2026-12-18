@@ -138,7 +138,6 @@
 }
 .standings-qualification[data-qualification="top-two"] {
   color: var(--standing-qualification-top-two);
-  border-radius: 50%;
   background: currentColor;
 }
 .standings-qualification[data-qualification="best-third"] {

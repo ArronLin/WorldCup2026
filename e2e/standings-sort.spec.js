@@ -658,21 +658,33 @@ for (const width of [320, 1280]) {
       await expect(page.locator('tr[data-route="/team/KOR"] .standings-qualification')).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
-      // Match the legend to the row solely by shape using color-neutral screenshots.
-      const shapes = await page.locator('.standings-qualification').evaluateAll(nodes => {
-        return Object.fromEntries(['top-two', 'best-third'].map(kind => {
-          const styles = nodes.filter(node => node.dataset.qualification === kind).map(node => {
+      const groupA = group(page, 'A');
+      const rankSwatches = groupA.locator('.standings-swatch');
+      await expect(rankSwatches).toHaveCount(4);
+      const rankShapes = await rankSwatches.evaluateAll(nodes => nodes.map(node => {
+        const style = getComputedStyle(node);
+        return `${style.borderRadius} ${style.transform}`;
+      }));
+      expect(rankShapes).toEqual(Array(4).fill('50% none'));
+
+      for (const [kind, expectedShape] of [['top-two', '0px none'], ['best-third', /^0px matrix\(/]]) {
+        const legendMark = legend.locator(`[data-qualification="${kind}"]`);
+        await expect(legendMark).toBeVisible();
+        const shape = await legendMark.evaluate(node => {
+          const style = getComputedStyle(node);
+          return `${style.borderRadius} ${style.transform}`;
+        });
+        expect(rankShapes, `${kind} 的图形应区别于组内排名圆点`).not.toContain(shape);
+        expect(shape).toMatch(expectedShape);
+        const rowShapes = await page.locator(`tbody [data-qualification="${kind}"]`).evaluateAll(nodes =>
+          nodes.map(node => {
             const style = getComputedStyle(node);
             return `${style.borderRadius} ${style.transform}`;
-          });
-          return [kind, [...new Set(styles)]];
-        }));
-      });
-      expect(shapes['top-two']).toHaveLength(1);
-      expect(shapes['best-third']).toHaveLength(1);
-      expect(shapes['top-two']).not.toEqual(shapes['best-third']);
+          }));
+        expect(new Set(rowShapes), `${kind} 的球队行标记应与顶部图例一致`).toEqual(new Set([shape]));
+      }
       await testInfo.attach('积分榜标题与图例', { body: await page.screenshot(), contentType: 'image/png' });
-      await attachGroup(group(page, 'A'), testInfo, 'qualification-group-a');
+      await attachGroup(groupA, testInfo, 'qualification-group-a');
       await page.addStyleTag({ content: '.standings-page { filter: grayscale(1); }' });
       await attachGroup(group(page, 'B'), testInfo, 'qualification-group-b-grayscale');
     });
