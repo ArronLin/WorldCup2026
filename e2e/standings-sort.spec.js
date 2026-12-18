@@ -601,16 +601,20 @@ for (const width of [320, 1280]) {
 
       for (const [code, kind] of [['ARG', 'top-two'], ['AUT', 'top-two'], ['ALG', 'best-third']]) {
         const row = group(page, 'J').locator(`tr[data-route="/team/${code}"]`);
-        await page.mouse.move(0, 0);
         for (const hovered of [false, true]) {
-          // Center the row before moving the pointer. Scrolling to a distant group
-          // can otherwise move the cell away before the contrast sample is taken.
-          if (hovered) {
-            await row.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
-            await row.locator('td').first().hover();
-          }
-          await expect.poll(() => row.evaluate(el => el.matches(':hover')), { message: code }).toBe(hovered);
-          const appearance = await sampleContrast(row);
+          // Layout can shift between pointer movement and the post-animation
+          // sample. Only use a sample that observed the requested pointer state.
+          let appearance;
+          await expect.poll(async () => {
+            if (hovered) {
+              await row.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+              await row.locator('td').first().hover();
+            } else {
+              await page.mouse.move(0, 0);
+            }
+            appearance = await sampleContrast(row);
+            return appearance.hovered;
+          }, { message: code, timeout: 5000 }).toBe(hovered);
           const sample = appearance.marks.find(mark => mark.label.includes('当前晋级名额'));
           expect(appearance.hovered, code).toBe(hovered);
           expect(sample.color, code).toBe(legendColors[kind]);
