@@ -1,28 +1,30 @@
 # 精彩比赛验证指南
 
-## 准备环境
+## 准备
 
-在仓库 2 的实施分支 `req/11-add-exciting-matches` 根目录使用 Node.js 24 或更高版本。以锁文件安装依赖 `npm ci`；若环境尚无 Playwright Chromium，运行 `npx playwright install chromium`。赛事数据使用仓库快照，异常和边界比赛使用测试夹具，无需 AI 凭据。
+在仓库 2 的实现分支 `req/11-add-exciting-matches` 使用 Node.js 24 或更高版本，按 `package-lock.json` 执行 `npm ci`。首次运行浏览器测试且缺少 Chromium 时执行 `npx playwright install chromium`。本功能无需模型密钥。以下步骤供实施后运行，本次计划未执行测试。
 
-## 随行为变更执行
+## 从导航走到详情
 
-1. 先在拟新增的 `tests/exciting-matches-rankings.test.js` 写资格、排序、累计与并列断言，执行 `npm test -- tests/exciting-matches-rankings.test.js`。每组先确认目标行为断言失败，再最小实现并复跑。缺模块、无测试、依赖或语法错误需先解决，再取得业务 Red。
-2. 对页面状态、反馈和独立链接使用 `npm test -- tests/exciting-matches-view.test.js`。以有效 2–1 和口径不明的点球场次混合输入，预期比赛榜只有前者、球队榜只累计前者双方各一场，并出现部分数据提示。删除有效场次后，空文案和排除提示须同时出现。
-3. 完成页面接入后执行 `npm run test:e2e -- e2e/exciting-matches.spec.js`。以 [页面契约](contracts/rankings-ui.md) 核对实际路由、键盘焦点、语言、主题、国旗回退和各榜独立展开状态。测试在浏览器数据读取边界提供夹具，保留真实导航和渲染；同一排名场景分别在无 AI 配置、AI 服务会失败的条件下运行，监听请求并断言榜单相关 AI 请求为零。
-4. 本地查看可运行 `npm run dev`，打开终端给出的地址，用现有导航进入「精彩比赛」。从默认榜展开，再切换至球队榜并返回，比赛榜应保持展开；打开一支球队再返回榜单，应回到默认榜和前 10 条。测试条件和期望名次见 [数据模型](data-model.md)。
+1. 执行 `npm run dev`，打开终端显示的地址，在网站导航选择「精彩比赛」。检查默认标签、快照说明和原有导航。直接进入 `#/exciting-matches` 应显示同一页面。
+2. 通过测试中的本地快照响应提供明确完赛的 3–2、4–0、1–0 三场比赛。两个比赛榜应分别显示 5、4、1 和 4、1、1。将其中一场替换为仅有数字比分、没有完赛依据的旧记录，核对它在四榜均无贡献。在新浏览器上下文中执行，避免沿用旧快照缓存。保留发布的 JSON 原样。
+3. 使用至少 12 条有效记录的合成样例，在四榜切换、展开、收起，分别打开比赛、主队、客队和球队榜条目。核对详情身份；返回页面时检查默认状态。英文、主题、各视口和键盘的具体用例以[实施计划](plan.md)为准。
+4. 在首次导航前监听请求。在测试上下文中分别模拟 AI 未配置及 AI 端点不可用，保持监听直到两类详情均完成渲染。检查榜单相关 AI 请求数为 0。另用新上下文分别让比赛、球队快照请求失败，核对加载失败文案及正常导航。页面各状态的预期见[交互契约](contracts/rankings-ui.md)。
 
-## 项目级交付检查
+## 实施时的定向验证
 
-全部行为合入后统一执行一次以下检查。以进程结果、实际被发现的用例及其断言为依据。
+用 `npm test -- tests/exciting-matches-ranking.test.js` 验证真实的资格判断、完整榜单与球队累计。用 `npm test -- tests/exciting-matches-view.test.js` 验证页面状态和链接。用 `npm run test:e2e -- e2e/exciting-matches.spec.js` 验证真实导航、加载失败和跨设备操作。每项可单测的新增行为先运行目标断言，记录预期失败，再实现、复跑及回归。环境或模块加载错误须先修复。样例仅替换数据和外部服务，不替换排行或视图逻辑。
 
-```sh
-npm run build
-npm test
-npm run test:e2e
-npm run test:coverage
-npm run coverage:added -- --base-commit bfe5771ad5eadc4c894ccf9140b2e3710bedf96b --output coverage/exciting-matches-added.json
-```
+## 全项目交付检查
 
-构建须通过静态数据校验和 Vite 打包；完整 Vitest、Playwright 回归须通过。以冻结提交和实施差异界定变更范围，包含新增文件。`tests/added-coverage.test.js` 表明现有 `coverage:added` 验证新增可执行行，应单独查看 `coverage/coverage-final.json` 中 V8 的 `branchMap` 和 `b`。将变更的业务判断映射到对应的分支结果，按文件记录命中结果数和总结果数，含零命中分支。所有纳入文件合计的命中数除以总数须至少 80%，先比较原始分数再展示百分比。不能可靠定位变更分支、缺少文件或缺少分支结果时记录未核验和具体缺口。
+| 命令 | 判定依据 |
+| --- | --- |
+| `npm run build` | 赛事数据、词典校验成功，Vite 构建成功并生成 `dist/`。 |
+| `npm test` | 全部适用 Vitest 用例实际执行，通过新增断言与已有回归。 |
+| `npm run test:e2e` | 在本次构建上运行完整 Playwright 用例，核对具体场景结果和实际跳过项。 |
+| `npm run test:coverage` | 取得本次源码对应的 V8 分支位置及命中次数，保留 `coverage/coverage-final.json`、`coverage/source-hashes.json` 和 `coverage/lcov.info`。 |
+| `npm run coverage:added -- --base-commit bfe5771ad5eadc4c894ccf9140b2e3710bedf96b --output coverage/exciting-matches-added.json` | 使用冻结 Git 提交和本次源码核对变更范围。项目现有用例 `tests/added-coverage.test.js` 验证了该入口的可执行行口径。 |
 
-覆盖范围含资格判断、累计、并列排序、状态切换、异常渲染及导航中的新增可执行判断。仅纯样式、译文和声明式标记排除，用浏览器及双语词典验证弥补。完整浏览器版本扩展范围仍待批准，本次无新增人工签认项。以上均为待执行步骤。
+分支验收以本次新增或修改的自有业务判断为范围，包括完赛与比分资格、球队引用、统计、同值排序、名次、截断、状态切换、加载与异常展示，以及路由集成新增的条件。将 Git 差异（含新增文件）对应到 V8 `branchMap`，按 `b` 中各分支出口是否实际命中计数。新文件计入全部业务分支；旧文件计入新增或修改判断的各出口。保留文件及位置、命中出口数和出口总数；用两者之比核对 **至少 80%**。纯 CSS、词典值和静态标记无可执行分支，通过浏览器和词典测试验证。无法可靠映射的范围注明原因，覆盖率记为未核验，不能用行数或全仓百分比替代。
+
+分别记录通过、失败、跳过和未执行。浏览器版本扩展建议待批准，本功能无新增最终人工签认项。

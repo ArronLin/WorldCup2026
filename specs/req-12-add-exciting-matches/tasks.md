@@ -1,150 +1,247 @@
-# 实施任务 · 新增「精彩比赛」页面
+# 精彩比赛实施任务
 
-依据 [功能规格](spec.md)、[实施计划](plan.md)、[设计决策](research.md)、[数据模型](data-model.md)、[页面契约](contracts/rankings-ui.md)及[验证指南](quickstart.md)。全部任务待执行。环境核对并入首次计算任务，项目级检查并入最后的导航接入任务。
+依据 `spec.md`、`plan.md`、`research.md`、`data-model.md`、`contracts/rankings-ui.md` 和 `quickstart.md`。共 5 项，共用基础 2 项，三个故事各 1 项。准备工作随对应任务执行。所有任务待实施。
 
-## 共用基础与用户故事 1 · 查找精彩比赛（P1）
+## T001–T005 共用的开工与收尾检查
 
-- [ ] T001 筛选有效完赛记录并生成两个比赛榜
+每项实施任务开工前调用项目既有 `inspect-tasks` 入口，核对本次获准执行的任务编号、当前状态、各前置任务的完成状态及拟写入的每个路径。依赖满足且路径全部获授权后方可实施。收尾时再次调用该入口，将实际写入路径（含生成物）、实际验证结果与授权范围及原生任务状态逐项比对。两次调用的实际命令、退出码、原始输出、发现的差异和处理结果均存入 `artifacts/add-exciting-matches/evidence/<任务编号>/`。差异未解决时保留未完成状态。实施期间任务正文保持冻结。
+
+## 共用基础 · 排名与双语词典
+
+- [ ] T001 [P] 从同一份有效完赛记录生成四个完整排行榜
   **验证步骤** <!-- specflow:detail -->
-  > 用真实旧格式样本和可复算夹具核对两个比赛榜、并列及排除数，保留先行失败与通过报告。
-  > 在实施分支核对 node --version（24+）、锁文件和 Vitest 可用性，使用宿主按 npm ci 准备的环境。只读 public/data/matches.json、public/data/teams.json、现有比分展示与数据契约。先执行 npm test -- tests/data-contract.test.js，核对比赛唯一性、队码及日期的既有保护用例。从真实快照选一条无状态旧格式比赛，在测试及逐例报告中记录比赛 ID、双方队码、来源路径，以及来源能否分别证明完赛和正式比分。以这条记录断言资格、两个比赛榜中的结果及排除数，供 T002 按同一 ID 复核。任一依据缺失时，两榜均无该场，排除数加一。已知非终态直接忽略。
-  > 先写 Vitest 测试。新模块可先提供可导入的空接口。逐组执行 npm test -- tests/exciting-matches-rankings.test.js --reporter=json --outputFile=artifacts/exciting-matches/unit-eligibility/red.json，确认断言实际运行且因资格、统计或排名缺失而失败。独立保留每次尝试的文件名；收集、语法和依赖错误不能计入。最小实现后用同一命令改写输出目的为该目录的 green.json，重构后有改动再复跑。
-  > 3–2、4–0、1–0 的总进球为 5、4、1，分差为 4、1、1；用两组并列样例核对 1、1、3 和 1、1、1、4。检查无状态样本无依据时排除、已知未开赛和进行中均不触发部分提示；冻结或深比较输入，核对原顺序。保留命令、退出码、逐例结果及旧格式依据。
+  > T001 开工核准依赖和拟写路径，手算四榜并比对真实函数，保存业务断言先失败后通过的输出；收尾核实写入范围、状态与证据。
+  > 使用 Node.js 24+ 和按 package-lock.json 预装的依赖。缺依赖时在独立执行环境按 npm ci 准备，勿改清单、锁文件或与另一任务共用安装中的目录。只读核对快照形状、比分字段与独立完赛依据。构造深冻结的本地样本，标明合成状态字段与已核实生产语义。先在 tests/exciting-matches-ranking.test.js 写断言；以最小可导入接口运行 npm test -- tests/exciting-matches-ranking.test.js，确认是目标数值、资格或排序断言失败。
+  > 显式未开始 0–0 和进行中 2–1 直接跳过；独有球队无条目。依次加入只有比分的旧场、只有点球比分、主客比分分别缺失、null、空串、数字字符串、负数、小数、NaN、Infinity、缺主客队及未知代码。逐种比较混合输入与仅有效输入的四榜，相应排除数增加，双方场次不变；仅无效时四榜为空。用完赛加时 1–1、点球 5–4 验证双方各进失一球，各计一场。主客交换、明确完赛 0–0 和未完赛零比分分开断言。
+  > 对 3–2、4–0、1–0 校验两个比赛榜；对同队 2–1、1–0 校验累计 3、1、2。用不同日期、同日原序、球队字典顺序与字母排序相反的样例，以及跨第十位的并列组，比对全部 ID、值和竞赛名次。断言双方场次、无重复、源对象内容与顺序不变。最小实现后用 npm test -- tests/exciting-matches-ranking.test.js tests/data-contract.test.js 验证新逻辑及发布快照契约；如重构再回归。将命令、断言、退出码和运行时发现保存在 artifacts/add-exciting-matches/evidence/T001/。
 
-在 `tests/exciting-matches-rankings.test.js` 先写目标断言，在 `src/features/exciting-matches/rankings.js` 实现只读资格筛选、排除计数、比赛指标和全榜竞赛排名。依据 `data-model.md` 的 `比赛输入.比赛 ID`、`比赛输入.日期`、`比赛输入.阶段`、`比赛输入.主客队代码`、`比赛输入.完赛依据`、`比赛输入.主客正式比分`、`比赛输入.可选点球大战比分`、`比赛输入.原始下标` 读取原始值。依据 `data-model.md` 的 `有效比赛.可定位详情的比赛 ID`、`有效比赛.双方球队`、`有效比赛.日期`、`有效比赛.阶段`、`有效比赛.正式比分`、`有效比赛.原始下标` 输出合格记录。依据 `data-model.md` 的 `排名条目.榜单标识`、`排名条目.比赛 ID 或球队代码`、`排名条目.统计值`、`排名条目.名次`、`排名条目.关联展示数据` 构造条目。用真实旧格式记录核实资格依据，用合成完赛夹具独立核对两个比赛榜。
+在 `src/features/exciting-matches/ranking.js` 实现纯计算。按 `data-model.md` 的 `match.id`、`home.code`、`away.code` 和“有效比赛”“球队累计”“榜单条目”表中各字段定义实现身份、原序、比分、累计、计入场次、统计值与全榜名次。对照真实原始形状区分跳过与排除，返回排除数。用 `tests/exciting-matches-ranking.test.js` 对深冻结输入验证旧记录、临时比分、缺边、错误类型、独立完赛依据、加时和点球。手算双方进失球、升降序及同值顺序，核对源对象和顺序。共用计算的页面提示由 T003 验收。已查赛事契约和既有关注筛选测试；新模块用本任务的数值断言验证。
 
 
 **功能验收场景**
 
-- 输入 3–2、4–0、1–0 三场完赛，比赛两榜分别得到 5、4、1 和 4、1、1。（AC2，FR-002、FR-003） · `V001`
-- 两项并列第一时全榜名次为 1、1、3，三项并列第一时为 1、1、1、4。（AC9，FR-004） · `V009`
+- 未开始比赛带有占位比分 0–0：比赛和仅参加该场的球队均不入榜。 (AC4, FR-002) · `V002`
+- 进行中比赛已有临时比分 2–1：四榜均不计入该场。 (AC4, FR-002) · `V003`
+- 完赛且加时后 1–1、点球大战 5–4：总进球 2、比分差 0，双方各进 1 球失 1 球，各计 1 场。 (AC5, FR-002) · `V004`
+- 三场有效比分为 3–2、4–0、1–0：总进球榜依次为 5、4、1，比分差榜依次为 4、1、1。 (AC2, FR-003) · `V009`
+- 一队仅有未开始比赛，另一队有效完赛 0–0：只有后者具备失球榜资格，显示 0 失球、完赛 1 场。 (AC4, FR-003) · `V011`
 
 **已有功能回归**
 
-- 已发布赛程的每场比赛都有唯一编号、有效日期和可识别的双方球队。
+- 发布快照的每场比赛都能识别双方球队和比赛日期
   - 用例 · `contains 104 uniquely identified matches with known teams` · `tests/data-contract.test.js`
   - 关联源码 · `public/data/matches.json`
 
 
-## 用户故事 2 · 比较球队表现（P1）
-
-- [ ] T002 从同一批有效比赛生成球队进球榜和失球榜
+- [ ] T002 [P] 提供全部排行榜控件、统计单位与状态的中英文文案
   **验证步骤** <!-- specflow:detail -->
-  > 复算四榜并运行原有回归。用 T001 同一样本核对比赛指标、双方进失球、场次和排除数，保留关联来源依据的逐例报告。
-  > 使用前置任务的生产资格接口，先补测试再运行 npm test -- tests/exciting-matches-rankings.test.js --reporter=json --outputFile=artifacts/exciting-matches/unit-totals/red.json，确认新增行为具体断言失败。以最小实现转绿，同命令以 green.json 保存结果；后续尝试使用独立文件名。
-  > 分别断言 2–1、1–0 的同一队进 3 失 1 计 2 场；未完赛球队缺席，完赛零失球球队上榜；加时 1–1、点球 5–4 只计 1–1。加入无法确认口径、缺失、负数、小数、数字字符串、未知队码的候选，与仅含有效比赛的四榜作逐项深比较，核对排除数、进失球、场次和双方输入。用 12 场有效比赛独立复算球队累计，让比赛总进球榜第 11、12 场均有进球，分别核对两场对双方进失球和场次的贡献。比赛同值按日期和源顺序，球队同值按球队表顺序，换译名顺序不变。检查现有比赛榜断言仍通过，记录实际命令、退出码与逐例结果。
-  > 先用不含 T001 样本的一批有效比赛生成基线，再仅加入 T001 记录的同一比赛 ID，沿用该样本的来源依据。若能证明完赛且正式比分为主队 h、客队 a，按比赛 ID 核对两榜新增条目的总进球 h+a 和分差 |h−a|。按队码核对主队进球增加 h、失球增加 a，客队进球增加 a、失球增加 h，双方各增一场，排除数不变。若任一依据缺失，四榜须与基线逐项相同，双方进球、失球和场次均无增量，排除数恰增一。用例报告关联样本 ID、来源、预期及实际结果。
+  > T002 开工核准依赖和拟写路径，逐项比对双语文案及插值，保存翻译断言与词典契约结果；收尾核实写入范围、状态与证据。
+  > 在已有锁定依赖的独立环境先写 tests/exciting-matches-i18n.test.js，运行 npm test -- tests/exciting-matches-i18n.test.js，记录尚缺文案的断言失败。测试内使用独立的预期值；从 public/i18n/zh.json 与 public/i18n/en.json 读取实际值，禁止用一个词典生成另一个词典的期望。
+  > 逐字核对 contracts/rankings-ui.md 的四个中英文标签、快照说明、空榜、部分排除及加载失败。为导航、标题、标签组、可读名次、总进球、比分差、累计进球、累计失球、有效完赛场次、比赛详情、显示条数、展开全部、收起逐项核对自然语言语义与完整值；用 1、2、10、12 验证实际插值、可读单位和显示数量。两个词典都提供对应值且无裸键或语言回退。
+  > 补齐词典后执行 npm test -- tests/exciting-matches-i18n.test.js tests/data-contract.test.js 和 npm run validate:data；保留命令、业务失败、最终断言与退出码到 artifacts/add-exciting-matches/evidence/T002/。
 
-扩展 `src/features/exciting-matches/rankings.js` 和 `tests/exciting-matches-rankings.test.js`。依据 `data-model.md` 的 `球队累计.球队代码`、`球队累计.球队表中的固定下标`、`球队累计.进球`、`球队累计.失球`、`球队累计.计入场次` 进行全量累计。用两场可复算赛果和一个从未有效完赛的球队独立验证，核对同一输入对四榜的贡献、并列顺序和输入不变性。
+在 `public/i18n/zh.json`、`public/i18n/en.json` 实现导航、标题、标签组及四标签、名次、四项指标、计入场次、已显示条数、比赛详情、展开和收起、快照说明、空榜、部分排除及加载失败文案。`tests/exciting-matches-i18n.test.js` 独立核对两份词典每个实际值、占位符和插值结果；有契约原文的逐字比对。复用已有日期、阶段、队名和语言主题控件。
 
-
-**功能验收场景**
-
-- 一队两场分别为 2–1、1–0 时，两张球队榜给出进 3、失 1、计入 2 场，并分别按进球降序、失球升序排列。（AC3，FR-003） · `V002`
-- 已开赛但未结束的比赛即使有数字比分也不入榜，仅有未开始比赛的球队缺席，真正完赛且零失球的球队入榜。（AC4，FR-002、FR-003） · `V003`
-- 加时终场 1–1、点球大战 5–4 时总进球为 2、分差为 0，双方各进失 1 球、计入 1 场。（AC5，FR-002） · `V004`
-- 有效完赛混入口径不明的点球比赛后，四榜与只用有效比赛逐项相同，排除数增加且源输入深度相等。（AC6、AC20，FR-002、FR-009） · `V005`
-- 已结束但比分缺失时排除该场，双方场次和进失球均不增加。（AC7，FR-002） · `V006`
-- 已结束但比分为负数、小数或数字字符串时，各样本均被排除且不贡献四榜。（AC7，FR-002） · `V007`
-- 已结束但一方球队不能关联时整场排除，已识别的一方也不增加场次。（AC7，FR-002） · `V008`
-- 同值比赛按日期再按源顺序排列，同值球队按球队表顺序排列，切换译名后结果相同。（AC10，FR-004） · `V010`
-- 无状态旧格式样本只有在来源能证明完赛和正式比分时才贡献四榜，否则计入排除数。（AC4、AC6，FR-002、FR-008） · `V012`
-
-
-## 用户故事 1、2 · 阅读榜单并进入详情（P1）
-
-- [ ] T003 展示双语排名、详情链接和数据状态
-  **验证步骤** <!-- specflow:detail -->
-  > 以真实排名和页面渲染检查两类详情链接、奖牌、双语反馈及词典一致性，保存逐例结果。
-  > 在既有 Vitest 环境为视图用例启用 jsdom。仅替换快照读取结果，保留真实排名和渲染。先写断言并执行 npm test -- tests/exciting-matches-view.test.js --reporter=json --outputFile=artifacts/exciting-matches/unit-view/red.json，核对先行失败来自目标行为。最小实现后运行 npm test -- tests/exciting-matches-view.test.js tests/data-contract.test.js --reporter=json --outputFile=artifacts/exciting-matches/unit-view/green.json。后续尝试分别保存。
-  > 两种语言核对契约中的快照说明、空、失败、部分排除和全部排除；局部排除保留有效行，全部排除同时显示两个提示，未完赛不产生错误提示。测试视图挂载于含导航的 DOM，核对读取失败后原导航可激活。单条只有金牌，竞赛排名缺位不补牌，第四名起数字可读。比赛每行比对双方旗名、比分、日期、阶段、指标及三个独立链接的 href 和激活目标；球队行比对名次、累计、场次和详情地址。在两类行触发图片加载失败，检查失效图片隐藏但队名和链接可用。核对双语词典键回归用例，保存命令、退出码和逐例结果。
-
-在 `src/views/exciting-matches.js` 消费真实排名，对照 `contracts/rankings-ui.md` 更新 `public/i18n/zh.json`、`public/i18n/en.json`。在 `tests/exciting-matches-view.test.js` 验证比赛行、球队行、失效国旗、奖牌及所有数据状态。两类详情地址可从实际 DOM 独立验证，真实导航由 T005 验证。
-
-
-**功能验收场景**
-
-- 零条时显示空状态，无奖牌、无记录、无展开按钮。（AC12、AC17，FR-005、FR-008） · `V013`
-- 一条时只显示第一名和金牌，无展开按钮。（AC12、AC16，FR-004、FR-005） · `V014`
-- 一场有效一场排除时四榜均显示部分数据提示，可操作有效条目的详情入口。（AC6、AC7，FR-008） · `V019`
-- 候选全部排除时四榜同时显示部分提示及空状态，无奖牌、占位记录或展开按钮。（AC8，FR-008） · `V020`
-- 读取失败时显示加载失败文案，用户仍可通过原导航离开页面。（AC17，FR-008） · `V021`
-- 比赛行展示双方国旗队名、正式比分、日期、阶段、名次和指标，激活主队、客队或比赛链接分别到达对应详情。（AC15，FR-006） · `V022`
-- 球队行展示国旗、名称、名次、累计值和场次，国旗缺失时仍可读队名并打开对应详情且无破损图片。（AC16，FR-006） · `V023`
-- 并列者显示相同奖牌及可读名次，名次跳号时不补牌，第四名起只显示数字名次。（AC9，FR-004） · `V024`
 
 **已有功能回归**
 
-- 切换语言时两套词典提供相同的界面文案键。
+- 切换语言后同一界面仍有对应翻译键
   - 用例 · `keeps Chinese and English translation keys aligned` · `tests/data-contract.test.js`
   - 关联源码 · `public/i18n/en.json`
 
 
-## 用户故事 3 · 展开榜单并跨设备浏览（P2）
+## 用户故事 1 · 查找精彩比赛（P1）
 
-- [ ] T004 保留各榜展开状态并适配窄屏和键盘操作
+- [ ] T003 接入赛事导航，让有效比赛在数据不完整时仍可浏览
   **验证步骤** <!-- specflow:detail -->
-  > 实点比赛榜验证 10→12→10 条，每个状态均核对两张球队榜的全量累计和场次。并列、焦点及独立展开断言须通过，保留逐例报告。
-  > 沿用已通过的页面测试环境。新增 9、10、11、12 条记录、边界并列和切换用例，先执行 npm test -- tests/exciting-matches-view.test.js --reporter=json --outputFile=artifacts/exciting-matches/unit-interaction/red.json，核对目标断言失败，再实现状态及页面局部样式，同命令输出 green.json，后续尝试分别保存。
-  > 断言九条、十条均无展开控件；十一条截断并列不改名次，展开后身份无遗漏重复；十二条经历 10、12、10，aria-expanded、文案和焦点同步。
-  > 复用 T002 的 12 场有效赛果及固定顺序，确保总进球榜第 11、12 场都有进球。从原始比分按队码独立算出每队进球、失球及场次，期望值计算不调用生产排名函数。在同一次页面停留中，依次检查比赛榜默认 10 条、点击展开后 12 条、点击收起后 10 条。在每个状态分别切到两张球队榜，必要时展开球队榜，通过详情链接取得队码，逐队断言页面的累计进球或失球及场次等于同一份全量期望值，并核对球队集合完整。每次返回比赛榜确认展开状态保持。逐例保留三个状态的队码、期望和实际值，使按可见十场重算的错误在收起状态触发断言失败。
-  > 活动按钮通过 aria-pressed 报告，切换保留所选按钮焦点；跨四榜独立保留展开标记，重绘、语言、主题不会改变次序和状态。离开清除状态，重入恢复默认。限域样式支持换行、长队名和可见焦点；实际尺寸与遮挡由导航任务浏览器矩阵验证。记录命令、退出码与逐例结果。
+  > T003 开工核准依赖和拟写路径，从真实导航验证四类快照及三个详情入口，保存断言和浏览器附件；三项语言回归须前后两轮逐例通过，收尾核实写入范围、状态与证据。
+  > 先核对实际导航注册、异步路由卸载、store 读取缓存与验证，以及球队详情取快照和射手、比赛详情取相邻场的调用链。index.html 已提供动态 #navLinks 容器，无需写入。检查锁定 Chromium、空闲端口 4173、两项基础交付。在变更前发现并执行 tasks.md 登记的保护测试。先运行 `npm run build`，以 CI=1 在独占预览端口运行 `npm run test:e2e -- e2e/match-detail-navigation.spec.js e2e/smoke.spec.js e2e/follow-teams.empty-retry.spec.js e2e/follow-teams.language.spec.js --output=artifacts/add-exciting-matches/browser/T003/<变更前轮次>`。将逐例报告保存在 T003 证据目录，重跑使用独立轮次。正文受限的 tests/router-follow.test.js、e2e/match-detail-navigation.spec.js 及运行时才可确认的标题用 npx vitest list 和 npx playwright test --list 作定向发现，清单写至 artifacts/add-exciting-matches/evidence/T003/inventory/T003.protect.md；用实施前后真实运行报告逐项核对。
+  > 先编写 jsdom 与 Playwright 断言，npm test -- tests/exciting-matches-view.test.js 和本任务浏览器目标用例实际取得功能失败，然后最小接入。夹具只替换 HTTP 数据；全新上下文首次导航前分别拦截比赛、球队 JSON，使用真实路由、读取器、缓存、验证和视图。混合与全部无效两组对每一种输入分别测试：无独立完赛依据的旧成对比分、主客比分分别缺失、null、负数、小数、空串或数字字符串、只有点球比分、缺主队或客队、任一代码未在词典。非有限数在真实 JSON 解码边界用数值溢出响应验证，不能编码的 NaN 在解码后交给同一生产入口单测。每次分别打开四榜，与仅用有效样例复算的完整数值、名次、双方场次及独有球队缺席比较，核对部分提示。全部排除时还要显示空状态且无记录、奖牌、展开或读取失败；仅未开赛、进行中及真实空快照没有排除提示。两种读取分别注入拒绝、非成功响应及错误顶层结构，断言加载失败、无旧榜且可使用原导航。
+  > 如原始读入失败影响部分数据，先在该真实边界取得断言失败，再最小调整读取或派生视图；保留原始排除信息、成功的合法赛程、真实读取失败及重试。保持同一混合响应直至详情渲染，特意安排缺边记录紧邻有效比赛编号，含可复核的有效射手与球队场次。分别从排行点击比赛、主队和客队；检查最终路由身份、真实标题、比分或球队比赛列表和射手统计、关注控件；主客队链接不触发比赛跳转。查清 getTeamTopScorers 对所有相关比赛的实际取值，保护其有效贡献。相邻导航、详情、球队过滤或整批读取的修复以路径上的失败断言为依据。全程核对源快照不变。
+  > 导航与直接打开均选中总进球榜，显示四标签、快照文案、双方旗名、比分、日期、阶段、统计值；切换比赛榜核对总进球及比分差。以并列首二和首三验证可读名次与确实存在的奖牌。离开页面后才兑现延迟响应，断言不会覆盖随后路由。
+  > 运行 npm test -- tests/exciting-matches-view.test.js tests/router-follow.test.js tests/match-detail-navigation.test.js tests/follow-team-detail.test.js。每次浏览器运行前用 npm run build 生成当次 dist/，CI=1 使用本次构建和独占预览端口。以 npm run test:e2e -- e2e/exciting-matches.spec.js e2e/match-detail-navigation.spec.js e2e/smoke.spec.js e2e/follow-teams.empty-retry.spec.js e2e/follow-teams.language.spec.js --output=artifacts/add-exciting-matches/browser/T003/<轮次> 统一执行本任务已编写用例与保护用例；轮次用实际唯一名称。新用例均以 testInfo.outputPath 和 testInfo.attach 保存截图、断言上下文等附件。保存命令、报告、失败及恢复记录至 artifacts/add-exciting-matches/evidence/T003/。逐题比对只读文件 `e2e/follow-teams.language.spec.js` 的三条保护记录与变更前后两轮报告。每轮三项均须实际执行并通过，跳过和未执行单列。
+  > V005, V007, V020 · 在校验前注入原始输入，逐类覆盖规格所列的无效记录（包括适用的关联缺失）。经过真实读取与校验，核对该场景的可见结果，不用校验后的快照替代。
 
-在 `src/views/exciting-matches.js`、`src/styles/pages.css` 及 `tests/exciting-matches-view.test.js` 落实 `data-model.md` 的 `页面状态.当前榜标识` 和 `页面状态.按四个榜标识保存的展开标记`。用 9 至 12 条记录独立检查切榜、展开、收起、焦点、语言主题及截断边界。已查现有赛程、球队和排名页样式及仓库测试索引；新增选择器限定于本页，专属交互用例随任务实现。
+依赖 T001、T002。在 `src/app.js`、`src/router.js` 的实际注册处接入 `#/exciting-matches` 与动态 `#navLinks`，在 `src/views/exciting-matches.js` 读取两份快照、显示四个可选择标签、比赛榜和基础球队条目。按 `data-model.md` 的输入资格表处理顶层失败、跳过和排除。构建比赛、主队、客队三个同级链接。按 `contracts/rankings-ui.md` 验证默认页、快照说明、真实名次、奖牌、两榜顺序、缺旗回退及原导航。基本球队条目可显示共用结果及提示，完整球队详情交互由 T004 交付。
+
+在 `tests/exciting-matches-view.test.js`、`e2e/exciting-matches.spec.js` 从首次读取前替换原始 HTTP 响应。对每种无效输入分别构造混合及全部无效样例，核对四榜和提示。对非有限值在 JSON 解码边界补测。切换到其他路由后再释放延迟响应，确认旧写入无效。`src/store.js` 正文未提供，实施时检查 fetch、缓存、验证、归一化、`getMatches/getTeams/getMatch/getTournamentSnapshot/getTeamTopScorers` 的实际路径。在原始响应处证明读入结果；若实测整批拒绝或静默丢失排除信息，在该文件将排行榜所需的原始读取与其他消费契约隔开，保留失败和重试语义。`src/views/match-detail.js` 的相邻链接读取双方代码，`src/views/team-detail.js` 的球队筛选同样直接读取双方代码。使用同一混合响应，从有效比赛分别进入三个详情（将缺主或客队记录置于相邻编号），断言实际标题、身份、双方比分或球队赛程和射手内容；沿真实路径最小修复不安全取值与聚合，保留完整合法比赛及与排名无关的原有赛程。禁止替换详情或读取器制造通过。
 
 
 **功能验收场景**
 
-- 有效比赛超过十场时球队累计覆盖第十一场及后续记录，收起比赛榜不会改变累计值。（AC3、AC13，FR-003、FR-005） · `V011`
-- 九条时恰好显示九条，无展开按钮。（AC12，FR-005） · `V015`
-- 十条时恰好显示十条，无展开按钮。（AC12，FR-005） · `V016`
-- 十一条且末两条同值时先显示十条，展开后出现相同名次的第十一条且无遗漏重复。（AC12、AC13，FR-004、FR-005） · `V017`
-- 十二条时首次、展开、收起分别显示 10、12、10 条，按钮文案和展开状态同步更新。（AC11，FR-005） · `V018`
-- 展开某榜、切榜再返回或切换语言主题后，选中项、各榜展开状态和原排序保持正确。（AC10、AC14、AC18，FR-005、FR-007） · `V025`
-
-
-## 导航接入与交付 · 全部故事
-
-- [ ] T005 接入赛事导航并验证四榜的完整浏览流程
-  **验证步骤** <!-- specflow:detail -->
-  > 验证真实导航、十二种语言主题视口组合和两种 AI 环境，再运行完整浏览器与单元回归，保存逐例证据和变更分支分子分母。
-  > 使用 Node.js 24+、锁定依赖及 Chromium，核对 4173 空闲，设置 CI=1，从本次 dist 启动 Playwright 配置中的独立 preview。先编写可发现的浏览器用例，使用真实路由、排名、渲染与详情，夹具只替换快照或外部服务边界。以 npm run build 生成接入前版本，运行 npm run test:e2e -- e2e/exciting-matches.spec.js --output artifacts/exciting-matches/integration/red/browser --reporter=json，将 JSON 报告写入同轮 red/playwright.json。记录真实入口或目标交互断言失败。受保护的 tests/router-follow.test.js 和 e2e/match-detail-navigation.spec.js 用 npm exec -- vitest list 及 npm run test:e2e -- --list 枚举具体标题，清单放在 artifacts/exciting-matches/integration/inventory/T005.protect.md，保存既有用例的接入前结果与最终报告对照；只读运行原用例。
-  > 核对实际注册位置后只改承载导航和路由的文件。从旧导航与直达地址打开默认榜；实际激活主客队、比赛及球队行链接，断言 URL 和详情内容；检查重入恢复默认，原赛程入口、筛选、语言切换、用户主动打开模拟聊天均可用。数据读取失败后仍能经原导航离开。
-  > 为每种中文/英文 × 浅色/深色 × 320/768/1280 像素生成独立可发现的测试，四榜均超过十条。各组合实际用指针和键盘切榜、展开收起并打开详情，检查可见焦点、按钮状态、完整翻译、正文奖牌可辨、目标未被覆盖及页面无横向溢出。断言任一条目最多切榜一次、展开一次、激活一次。用无凭据和预置 AI 请求失败两个隔离上下文，各自监听浏览器直连与代理请求，检查四榜和两类详情均可用、榜单 AI 请求为零、源数据深度相等。新增附件均用 testInfo.outputPath 和 testInfo.attach，按运行器划分用例与重试。
-  > 接入后执行 npm run build（含数据校验），在最终输入上执行 npm run test:e2e -- --output artifacts/exciting-matches/integration/final/browser --reporter=json，JSON 报告保存为 artifacts/exciting-matches/integration/final/playwright.json。完整回归覆盖转绿及保护用例；同一输入无需先跑等价子集。每次补跑在 integration 下使用独立轮次目录，保存命令、退出码、报告、运行器附件、所需下载及失败信息。用 npm run test:coverage -- --reporter=json --outputFile=artifacts/exciting-matches/integration/final/vitest.json 完整运行 Vitest 一次，核对发现数和逐例结果。
-  > 执行 npm run coverage:added -- --base-commit bfe5771ad5eadc4c894ccf9140b2e3710bedf96b --output coverage/exciting-matches-added.json，保留 coverage/source-hashes.json、coverage/coverage-final.json 和新增行审计。另以基线差异含新增文件对照 branchMap 与 b，在 integration/final/branches.json 记录每个变更业务判断的位置、命中和总分支结果，含零命中。合计命中/总数按原始分数至少 80%。资格、累计、并列、状态、异常渲染、导航新增判断均计入；纯样式、译文和声明式标记注明排除理由及替代验证。无法可靠映射则记录未核验及缺口。构建、完整单测、浏览器、增量行审计和分支门槛分别报告。
-
-在 `src/app.js`、`src/router.js` 核对并扩展实际导航和路由注册点，在 `e2e/exciting-matches.spec.js` 从真实页面进入四榜和两类详情。先取得浏览器断言失败，再实施接入。最终源码上运行一次完整带覆盖率的 Vitest 和一次完整 Playwright，另行核验构建及变更覆盖率。每个环境均须有实际断言结果。附件使用 `testInfo.outputPath()` 和 `testInfo.attach()`，各轮报告分目录保留。
-
-
-**功能验收场景**
-
-- 从原导航进入精彩比赛默认选中比赛总进球榜，四榜可用，原赛程入口仍能打开并筛选赛程。（AC1，FR-001） · `V026`
-- 展开球队榜后进入详情再返回，页面恢复比赛总进球榜，四榜均恢复默认前十条。（AC14，FR-005） · `V027`
-- 从默认页查找任一有效条目，至多切榜一次、展开一次、激活详情一次即到达匹配的比赛或球队。（AC21，FR-005、FR-006） · `V028`
-- 中文浅色 320 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V029`
-- 中文浅色 768 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V030`
-- 中文浅色 1280 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V031`
-- 中文深色 320 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V032`
-- 中文深色 768 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V033`
-- 中文深色 1280 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V034`
-- 英文浅色 320 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V035`
-- 英文浅色 768 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V036`
-- 英文浅色 1280 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V037`
-- 英文深色 320 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V038`
-- 英文深色 768 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V039`
-- 英文深色 1280 像素下用指针及键盘切换四榜、展开并进入正确详情，文案、焦点及活动态可辨，无遮挡或横向溢出。（AC18、AC19，FR-007） · `V040`
-- AI 未配置时四榜及两类详情均可浏览，榜单相关 AI 请求数为零，比赛和球队输入保持原状。（AC20，FR-009） · `V041`
-- AI 服务预置故障时四榜及两类详情均可浏览，榜单相关 AI 请求数为零，比赛和球队输入保持原状。（AC20，FR-009） · `V042`
+- 旧快照有成对数字比分但无独立完赛依据：该场不进入四榜，不增加双方进球、失球和场次，显示部分数据提示。 (AC4, AC6, FR-002) · `V001`
+- 有效比赛旁有一场仅能确认点球大战比分的完赛记录：四榜与仅有有效比赛时一致，排除场次的独有球队不入榜，页面提示部分比赛未计入，源记录保持原样。 (AC6, FR-002, FR-008) · `V005`
+- 已完赛比赛缺少任一主比分：显示部分排除提示，不从另一字段补分，不产生比赛条目或球队贡献。 (AC7, FR-002) · `V006`
+- 已完赛比赛的比分为负数、小数、字符串或非有限数：每种输入均排除整场并显示提示，其他有效记录正常排名。 (AC7, FR-002) · `V007`
+- 已完赛比赛缺少主队、客队或任一代码无法匹配球队：整场被排除，已识别的一方也不增加场次，页面显示提示。 (AC7, FR-002) · `V008`
+- 前两条并列第一：显示可读名次 1、1、3，对应金、金、铜。 (AC9, FR-004) · `V012`
+- 前三条并列第一：显示可读名次 1、1、1、4，前三条均为金牌，第 4 名显示数字，无银牌或铜牌。 (AC9, FR-004) · `V013`
+- 从网站导航选择「精彩比赛」：新页显示快照说明及四个约定标签，默认选中「进球最多的比赛」，原导航仍可使用。 (AC1, FR-001, FR-008) · `V015`
+- 打开有效比赛条目：展示双方国旗、队名、最终比分、比赛日期、阶段、可读名次和本榜数值；比赛链接进入对应比赛详情。 (AC15, FR-006) · `V016`
+- 分别激活比赛条目的主队和客队名称：各自直接打开对应球队详情，均不触发比赛跳转。 (AC15, FR-006) · `V017`
+- 所有候选比赛均因数据不完整被排除：同时显示「部分比赛数据不完整，未计入排名」和「暂无已结束比赛数据」，无奖牌、记录或展开按钮，不显示加载失败。 (AC8, FR-008) · `V020`
+- 比赛快照读取失败：显示「排行榜暂时无法加载」，不展示空榜或旧榜，原导航仍可用。 (AC17, FR-008) · `V021`
+- 球队快照读取失败：显示「排行榜暂时无法加载」，不将所有比赛误报为缺少球队，原导航仍可用。 (AC17, FR-008) · `V022`
+- 成功读取空快照：显示「暂无已结束比赛数据」，无奖牌、记录、部分数据提示或展开按钮。 (AC12, AC17, FR-008) · `V024`
 
 **已有功能回归**
 
-- 赛程阶段筛选及切换语言后的原导航仍可使用。
+- 赛程筛选和语言切换后仍能使用原导航
   - 用例 · `routes, language switch and schedule filters are available` · `e2e/smoke.spec.js`
   - 关联源码 · `src/app.js`
-- 用户可以主动打开模拟聊天并获得回答。
+- 既有模拟聊天仍可按需打开并回答问题
   - 用例 · `mock chat loads lazily and accepts a question` · `e2e/smoke.spec.js`
   - 关联源码 · `src/app.js`
+- 缺号跨阶段比赛的前后场仍正确
+  - 用例 · `[V001] 无序缺号与跨阶段` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 双向导航保留唯一返回赛程入口
+  - 用例 · `同时显示上一场和下一场时，返回赛程链接仍然唯一` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 跨位数按数值编号导航
+  - 用例 · `[V002] 跨位数编号` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 日期逆序仍按比赛编号导航
+  - 用例 · `[V005] 时间逆序仍按编号` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 完整快照的逐场相邻入口正确
+  - 用例 · `[V006] 完整快照独立排序逐场核对` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 首场提供下一场入口
+  - 用例 · `[V009] 首场仅下一场` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 末场提供上一场入口
+  - 用例 · `[V010] 末场仅上一场` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 唯一比赛仍显示详情
+  - 用例 · `[V011] 单场无导航容器且保留详情` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 无此比赛时可以返回赛程
+  - 用例 · `不存在比赛仍显示返回链接` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 上一场显示中文队名
+  - 用例 · `[V012] zh previous` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 下一场显示中文队名
+  - 用例 · `[V013] zh next` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 上一场显示英文队名
+  - 用例 · `[V014] en previous` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 下一场显示英文队名
+  - 用例 · `[V015] en next` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 中文详情保留待定队位与快照说明
+  - 用例 · `[V018] zh undecided position and snapshot` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 英文详情保留待定队位与快照说明
+  - 用例 · `[V019] en undecided position and snapshot` · `tests/match-detail-navigation.test.js`
+  - 关联源码 · `src/views/match-detail.js`
+- 球队详情保留关注控件和原有比赛
+  - 用例 · `renders a real accessible follow control and preserves all original team matches` · `tests/follow-team-detail.test.js`
+  - 关联源码 · `src/views/team-detail.js`
+- 缺少球队参数可返回球队列表
+  - 用例 · `rejects missing, invalid and unknown team codes: undefined` · `tests/follow-team-detail.test.js`
+  - 关联源码 · `src/views/team-detail.js`
+- 空球队代码可返回球队列表
+  - 用例 · `rejects missing, invalid and unknown team codes:` · `tests/follow-team-detail.test.js`
+  - 关联源码 · `src/views/team-detail.js`
+- 小写球队代码显示找不到球队
+  - 用例 · `rejects missing, invalid and unknown team codes: arg` · `tests/follow-team-detail.test.js`
+  - 关联源码 · `src/views/team-detail.js`
+- 未知球队代码显示找不到球队
+  - 用例 · `rejects missing, invalid and unknown team codes: XXX` · `tests/follow-team-detail.test.js`
+  - 关联源码 · `src/views/team-detail.js`
+- 非法球队代码无法进入关注操作
+  - 用例 · `rejects missing, invalid and unknown team codes: ARG<script>` · `tests/follow-team-detail.test.js`
+  - 关联源码 · `src/views/team-detail.js`
+- 读取失败可重试并保留已关注球队
+  - 用例 · `separates data failure from unknown team and never initializes or clears a saved list` · `tests/follow-team-detail.test.js`
+  - 关联源码 · `src/views/team-detail.js`
+- 关注存储异常时仍能浏览比赛
+  - 用例 · `shows corrupted/read/write failures as warnings without suppressing valid browsing` · `tests/follow-team-detail.test.js`
+  - 关联源码 · `src/views/team-detail.js`
+- 禁用本地存储时仍可临时关注
+  - 用例 · `boots the actual app and permits temporary follow when all localStorage access is denied` · `tests/follow-team-detail.test.js`
+  - 关联源码 · `src/app.js`
+- 赛程能区分未关注与无比赛状态
+  - 用例 · `no follows and no matches are separate, and removing the last follow updates returning schedule` · `e2e/follow-teams.empty-retry.spec.js`
+  - 关联源码 · `src/store.js`
+- 赛程读取失败后可重试并保留关注
+  - 用例 · `schedule 503 retries without losing saved follows` · `e2e/follow-teams.empty-retry.spec.js`
+  - 关联源码 · `src/store.js`
+- 中英文往返切换保留球队详情、赛程筛选、结果和快照说明
+  - 用例 · `Chinese-English-Chinese preserves details, filters, results and static notice` · `e2e/follow-teams.language.spec.js`
+  - 关联源码 · `src/app.js`
+- 两种赛程空状态及未保存提示可随中英文双向切换
+  - 用例 · `both empty states and unsaved warning translate in both directions` · `e2e/follow-teams.language.spec.js`
+  - 关联源码 · `src/app.js`
+- 无 AI 时英文用户可从球队经赛程进入比赛详情，两种主题的窄屏控件均可用
+  - 用例 · `English full journey works without AI; controls fit a narrow screen in both themes` · `e2e/follow-teams.language.spec.js`
+  - 关联源码 · `src/views/team-detail.js`
+
+
+## 用户故事 2 · 比较球队表现（P1）
+
+- [ ] T004 让用户按累计进失球比较球队并进入对应详情
+  **验证步骤** <!-- specflow:detail -->
+  > T004 开工核准依赖和拟写路径，复算两种球队榜，验证缺旗时可进入同队详情并保存断言、截图和运行结果；收尾核实写入范围、状态与证据。
+  > 在 T003 的真实加载路径上新增视图与浏览器断言，用 npm test -- tests/exciting-matches-view.test.js 运行目标断言，记录数值、场次、链接或回退的业务失败。合成比赛包含一队两场分别 2–1、1–0、一支有效零失球队、仅参加排除场次的队，以及仅未开赛的队；按全部有效比赛独立计算双方进球、失球、计入场次。使用足以让球队榜和比赛榜均超过十条的场次及球队，保证可见球队有来自第十一场以后的贡献；在默认十条上核对进球降序、失球升序、同值球队原序、全量累计、可读名次。
+  > 在两种球队榜分别查看国旗、名称、名次、单位和场次，从同一混合快照进入对应球队详情，检查实际队名、赛程而非仅看 hash。分别模拟无国旗资源和图像加载错误，在比赛与球队条目检查无破图且名字、链接可操作。使用 T002 的实际中英文词典。
+  > 最小实现后复跑 npm test -- tests/exciting-matches-view.test.js；执行 npm run build，以 CI=1 占用独立 4173 预览当前 dist/，运行 npm run test:e2e -- e2e/exciting-matches.spec.js --output=artifacts/add-exciting-matches/browser/T004/<轮次>。每轮使用独立子目录，新增用例通过 testInfo.outputPath 和 testInfo.attach 保留附件。将业务失败和通过日志写入 artifacts/add-exciting-matches/evidence/T004/。
+
+依赖 T003。在 `src/views/exciting-matches.js` 完成球队榜两种统计单位、计入场次、名次、旗帜和独立链接。在 `tests/exciting-matches-view.test.js` 和 `e2e/exciting-matches.spec.js` 用原始比赛与球队响应核对两个榜及详情。队名和代码必须来自同一条记录；验证球队仅打无效比赛、有效零封、多个同值和旗帜请求失败的情况。用超过十场的小样本同时核对所有有效场次累计，默认最多显示前十条。T005 接续展开交互。
+
+
+**功能验收场景**
+
+- 某队两场以 2–1、1–0 完赛：进球榜累计 3 球，失球榜累计 1 球，计入 2 场；球队进球降序、失球升序，前 10 条截断不改变累计值。 (AC3, FR-003) · `V010`
+- 打开球队榜条目：显示国旗、队名、名次、累计值及完赛场次，球队名称链接打开该队详情。 (AC16, FR-006) · `V018`
+- 国旗资源不可用：失效图片不显示，球队名称仍可阅读并可进入详情。 (AC16, FR-006) · `V019`
+
+
+## 用户故事 3 · 展开榜单并跨设备浏览（P2）
+
+- [ ] T005 完成可用键盘浏览的四榜切换、展开与跨设备布局
+  **验证步骤** <!-- specflow:detail -->
+  > T005 开工核准依赖和拟写路径，验证切榜焦点及展开、收起按钮焦点，完成浏览状态、12 种显示环境、两种 AI 环境、构建、全量回归与分支覆盖检查；留存附件及分支明细，收尾逐项核实五项任务的写入范围、状态与证据。
+  > 先在 npm test -- tests/exciting-matches-view.test.js 和当前构建的目标 Playwright 用例取得预期业务失败。比较每榜 0、1、9、10、11、12 条的完整 ID、可见序列、按钮及显示数量；第十和十一条并列时默认正好十条，展开后同名次、无重复或遗漏。展开一个榜切至其他榜再返回，改变语言与主题，再收起，检查四个独立布尔值、被选标签、数值、同值日期和源序。离开后重入检查四榜恢复默认，迟到响应不污染下一页。对各榜目标逐条从默认状态计数，最多一次切换、一次展开、一次点击进入对应真实详情。
+  > 建立中文/英文 × 浅/深 × 320/768/1280 共十二个独立浏览器环境。每个环境均测试四榜，使用可展开的比赛和球队数据，分别以指针及真实键盘从页面入口经 Tab 到标签组、方向键移动并选中、Tab 到展开按钮、用 Enter 或空格展开收起、Tab 到正确详情链接并回车；核对焦点在重绘后仍可见，活动标签语义与面板关联正确，实际渲染详情身份正确。在 `e2e/exciting-matches.spec.js` 使用有 12 条记录的榜单，每次键盘操作触发重绘后、下一次按键前立即检查实际焦点。方向键切榜后按预期标签名定位，同时断言 `aria-selected=true` 和 `toBeFocused()`。键盘展开后立即对当前榜的「收起」按钮断言 `toBeFocused()`，收起后立即对该榜的「展开全部」按钮断言 `toBeFocused()`；英文使用对应名称。全程不调用 `focus()`，任何其他控件持有焦点均须在继续按 Tab 前触发失败。对标题、标签、名次、按钮、单位、队名和阶段逐项比对实际语言；用空集、混合、全排除及任一读取失败的数据检查各状态文案。测整页滚动宽度、文本与控件边界和点击命中，检查标签换行、长队名、比分、奖牌和焦点在两种主题下可辨。
+  > 用两个全新浏览器上下文分别模拟无 AI 配置及 AI 代理或直连端点故障。预先登记故障响应与监听器，在首次应用导航前覆盖全部相关请求，准备环境的流量单列；直到启动、首次异步渲染、四榜切换、展开收起、语言主题切换和分别进入实际比赛及球队详情并完成渲染，全程不清零、不卸载监听。检查请求数为零、浏览步骤完成，无新增密钥输入或凭据读写；比较操作前后源比赛与球队对象及发布文件，合法的语言、主题存储单列。
+  > 最终变更完成后，核对 Node.js 24+、锁定依赖、Chromium 和独占端口 4173，运行 npm run build，校验数据与词典并检查 dist/。用 npm run test:coverage 一次执行完整 Vitest 和 V8 采集；用 CI=1 运行 npm run test:e2e -- --output=artifacts/add-exciting-matches/browser/T005/<轮次> 在本次 dist/ 上执行完整 Playwright。Red、修复及最终轮次各有独立输出；新测试以 testInfo.outputPath 分配用例内文件，再用 testInfo.attach 附上截图、请求统计和相关断言。最终相同输入不重复执行定向套件。
+  > 确认 coverage/coverage-final.json、coverage/lcov.info、coverage/source-hashes.json 对应本轮源码，执行 npm run coverage:added -- --base-commit bfe5771ad5eadc4c894ccf9140b2e3710bedf96b --output coverage/exciting-matches-added.json。保留其实际行口径，再用 Git 差异含新增文件、branchMap 和 b 按位置统计新增或变更业务判断的所有出口及命中数，记录至 coverage/exciting-matches-branches.json。范围含读取、资格、统计、详情防护、路由、视图异常、排序、截断和状态判断。逐项说明静态 HTML、CSS 和词典的排除及行为验证，以命中出口数/总出口数核对至少 80%；无法可靠映射则标为未核验并说明缺口。保留命令、结果、失败、跳过和未执行项于 artifacts/add-exciting-matches/evidence/T005/。最后调用 `inspect-tasks` 逐项核对 T001–T005 的原生状态、开工与收尾记录、实际写入路径和验证证据。任一任务缺证、越界或状态不符，整体交付保持未完成，将差异记入 T005 证据目录。
+  > V046, V047 · 在首次触发前开始监听并记录基线，单独核对准备阶段的请求。从首次触发到全部操作完成，断言目标请求总数为零，不能在进入页面或首次结果出现后重置计数。
+
+依赖 T004。在 `src/views/exciting-matches.js` 落实 `data-model.md`“页面状态与生命周期”的当前标签和各榜展开值，处理语言重绘、焦点恢复和重入。在 `src/styles/pages.css` 限定新页样式。用 `tests/exciting-matches-view.test.js`、`e2e/exciting-matches.spec.js` 比较完整 ID 序列及第十、十一条名次。每种语言×主题×宽度都用指针和真实 Tab、方向键、Enter、空格遍历四榜、展开、收起和进入详情；断言焦点、活动面板、标签换行、文字、奖牌、按钮可点击区域及整页宽度。分别从空、混合、全部排除、读取失败响应检查语言值。两种 AI 环境各在全新上下文首次导航前监听代理和直连请求及密钥访问，贯穿启动、四榜操作、语言主题重绘、两种真实详情完成渲染；计数全程不清零。
+
+
+**功能验收场景**
+
+- 存在同值比赛和球队，用户改变语言、主题或展开状态：同值比赛按日期升序，同日保持比赛原序；同值球队保持球队原序，名次及数值不变。 (AC10, FR-004) · `V014`
+- 从默认页寻找任一有效比赛或球队：最多切换一次榜单、展开一次并激活一次详情入口，详情身份对应正确。 (AC21, FR-006) · `V023`
+- 某榜仅 1 条：显示 1 条及其真实名次，无额外奖牌、展开或收起按钮。 (AC12, AC16, FR-005) · `V025`
+- 某榜有 9 条：全部显示，无展开或收起按钮。 (AC12, FR-005) · `V026`
+- 某榜有 10 条：全部显示，无展开或收起按钮。 (AC12, FR-005) · `V027`
+- 某榜有 11 条：默认显示 10 条，展开后显示全部 11 条，无遗漏或重复。 (AC12, FR-005) · `V028`
+- 某榜有 12 条：依次查看、展开、收起，显示 10、12、10 条，按钮依次为「展开全部」「收起」「展开全部」。 (AC11, FR-005) · `V029`
+- 第 10、11 条统计值相同：默认只显示前 10 条，展开后第 11 条与第 10 条保留相同的全榜名次。 (AC13, FR-004, FR-005) · `V030`
+- 展开一个榜后切换其他榜再返回：各榜独立保留展开状态，其他榜仍按各自状态显示。 (AC14, FR-005) · `V031`
+- 在已展开的非默认榜切换语言及主题：所选榜、展开状态、完整排名均保留，新文案采用当前语言。 (AC14, AC18, FR-007) · `V032`
+- 离开页面再返回：恢复总进球比赛榜，各榜默认最多 10 条。 (AC14, FR-005) · `V033`
+- 中文浅色、320 像素下操作四榜：可切换、展开并进入正确详情，标签换行，焦点和入口可见，无横向溢出。 (AC18, AC19, FR-007) · `V034`
+- 中文浅色、768 像素下操作四榜：可切换、展开并进入正确详情，焦点和入口可见，无横向溢出。 (AC18, AC19, FR-007) · `V035`
+- 中文浅色、1280 像素下操作四榜：可切换、展开并进入正确详情，焦点和入口可见，无横向溢出。 (AC18, AC19, FR-007) · `V036`
+- 中文深色、320 像素下操作四榜：可切换、展开并进入正确详情，焦点和入口可见，无横向溢出。 (AC18, AC19, FR-007) · `V037`
+- 中文深色、768 像素下操作四榜：可切换、展开并进入正确详情，焦点和入口可见，无横向溢出。 (AC18, AC19, FR-007) · `V038`
+- 中文深色、1280 像素下操作四榜：可切换、展开并进入正确详情，焦点和入口可见，无横向溢出。 (AC18, AC19, FR-007) · `V039`
+- 英文浅色、320 像素下操作四榜：可切换、展开并进入正确详情，英文控件和焦点可见，无横向溢出。 (AC18, AC19, FR-007) · `V040`
+- 英文浅色、768 像素下操作四榜：可切换、展开并进入正确详情，英文控件和焦点可见，无横向溢出。 (AC18, AC19, FR-007) · `V041`
+- 英文浅色、1280 像素下操作四榜：可切换、展开并进入正确详情，英文控件和焦点可见，无横向溢出。 (AC18, AC19, FR-007) · `V042`
+- 英文深色、320 像素下操作四榜：可切换、展开并进入正确详情，英文控件和焦点可见，无横向溢出。 (AC18, AC19, FR-007) · `V043`
+- 英文深色、768 像素下操作四榜：可切换、展开并进入正确详情，英文控件和焦点可见，无横向溢出。 (AC18, AC19, FR-007) · `V044`
+- 英文深色、1280 像素下操作四榜：可切换、展开并进入正确详情，英文控件和焦点可见，无横向溢出。 (AC18, AC19, FR-007) · `V045`
+- AI 未配置，从启动到进入四榜、切换、展开收起、切换语言主题并打开两类详情直至渲染完成：浏览可用，榜单 AI 请求为 0，无新增密钥输入或存储，源比赛和球队未被修改。 (AC20, FR-009) · `V046`
+- AI 服务设为故障，从启动到进入四榜、切换、展开收起、切换语言主题并打开两类详情直至渲染完成：浏览可用，榜单 AI 请求为 0，无新增密钥输入或存储，源比赛和球队未被修改。 (AC20, FR-009) · `V047`
 
 **交付验证**
 
@@ -152,8 +249,6 @@
 - 全量单测与覆盖率（`npm run test:coverage`）
 
 
-## 依赖与增量交付
+## 依赖与交付顺序
 
-共 5 项。故事 1 涉及 T001、T003、T005；故事 2 涉及 T002、T003、T005；故事 3 涉及 T004、T005，共用项只计一次。建议先验证故事 1 从导航进入两个比赛榜并打开正确详情的最小体验。故事 2 可用两场赛果独立复算，故事 3 可用十二条记录独立核对跨设备操作。完整交付包括三个故事。
-
-执行顺序为 T001 → T002 → T003 → T004 → T005。计算任务共用排名模块和测试文件，视图任务共用页面和 DOM 用例，导航集成依赖完整视图，此拆分没有可独立并行写入的任务。没有新增人工签认项。
+T001 与 T002 可在已备好锁定依赖的独立执行环境并行。两者完成后依次执行 T003 → T004 → T005，后三项共用视图、测试文件和预览端口。首个可演示增量为 T003 的比赛发现及详情；T004 增加球队比较，T005 完成整页验收。最终构建、全套浏览器回归和变更范围单测分支覆盖率随 T005 交付。本次未新增人工签认项。
