@@ -10,6 +10,7 @@ describe('published tournament data', () => {
     expect(matches).toHaveLength(104);
     expect(new Set(matches.map((match) => match.id)).size).toBe(104);
     for (const match of matches) {
+      expect(match.status, `match ${match.id} status`).toBe('finished');
       expect(teams[match.home.code]).toBeTruthy();
       expect(teams[match.away.code]).toBeTruthy();
       expect(isValidISODate(match.date), `match ${match.id} date`).toBe(true);

@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-11",
     "time": "1:00 p.m. UTC−6",
@@ -78,6 +79,7 @@
   },
   {
     "id": 2,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-11",
     "time": "8:00 p.m. UTC−6",
@@ -132,6 +134,7 @@
   },
   {
     "id": 3,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-18",
     "time": "12:00 p.m. UTC−4",
@@ -185,6 +188,7 @@
   },
   {
     "id": 4,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-18",
     "time": "7:00 p.m. UTC−6",
@@ -231,6 +235,7 @@
   },
   {
     "id": 5,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-24",
     "time": "7:00 p.m. UTC−6",
@@ -278,6 +283,7 @@
   },
   {
     "id": 6,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-24",
     "time": "7:00 p.m. UTC−6",
@@ -324,6 +330,7 @@
   },
   {
     "id": 7,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-12",
     "time": "3:00 p.m. UTC−4",
@@ -395,6 +402,7 @@
   },
   {
     "id": 8,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-13",
     "time": "12:00 p.m. UTC−7",
@@ -454,6 +462,7 @@
   },
   {
     "id": 9,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-18",
     "time": "12:00 p.m. UTC−7",
@@ -534,6 +543,7 @@
   },
   {
     "id": 10,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-18",
     "time": "3:00 p.m. UTC−7",
@@ -627,6 +637,7 @@
   },
   {
     "id": 11,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-24",
     "time": "12:00 p.m. UTC−7",
@@ -687,6 +698,7 @@
   },
   {
     "id": 12,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-24",
     "time": "12:00 p.m. UTC−7",
@@ -754,6 +766,7 @@
   },
   {
     "id": 13,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-13",
     "time": "6:00 p.m. UTC−4",
@@ -807,6 +820,7 @@
   },
   {
     "id": 14,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-13",
     "time": "9:00 p.m. UTC−4",
@@ -865,6 +879,7 @@
   },
   {
     "id": 15,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-19",
     "time": "6:00 p.m. UTC−4",
@@ -905,6 +920,7 @@
   },
   {
     "id": 16,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-19",
     "time": "8:30 p.m. UTC−4",
@@ -977,6 +993,7 @@
   },
   {
     "id": 17,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-24",
     "time": "6:00 p.m. UTC−4",
@@ -1043,6 +1060,7 @@
   },
   {
     "id": 18,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-24",
     "time": "6:00 p.m. UTC−4",
@@ -1124,6 +1142,7 @@
   },
   {
     "id": 19,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-12",
     "time": "6:00 p.m. UTC−7",
@@ -1222,6 +1241,7 @@
   },
   {
     "id": 20,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-13",
     "time": "9:00 p.m. UTC−7",
@@ -1269,6 +1289,7 @@
   },
   {
     "id": 21,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-19",
     "time": "12:00 p.m. UTC−7",
@@ -1346,6 +1367,7 @@
   },
   {
     "id": 22,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-19",
     "time": "8:00 p.m. UTC−7",
@@ -1410,6 +1432,7 @@
   },
   {
     "id": 23,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-25",
     "time": "7:00 p.m. UTC−7",
@@ -1478,6 +1501,7 @@
   },
   {
     "id": 24,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-25",
     "time": "7:00 p.m. UTC−7",
@@ -1516,6 +1540,7 @@
   },
   {
     "id": 25,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-14",
     "time": "12:00 p.m. UTC−5",
@@ -1598,6 +1623,7 @@
   },
   {
     "id": 26,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-14",
     "time": "7:00 p.m. UTC−4",
@@ -1650,6 +1676,7 @@
   },
   {
     "id": 27,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-20",
     "time": "4:00 p.m. UTC−4",
@@ -1697,6 +1724,7 @@
   },
   {
     "id": 28,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-20",
     "time": "7:00 p.m. UTC−5",
@@ -1753,6 +1781,7 @@
   },
   {
     "id": 29,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-25",
     "time": "4:00 p.m. UTC−4",
@@ -1812,6 +1841,7 @@
   },
   {
     "id": 30,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-25",
     "time": "4:00 p.m. UTC−4",
@@ -1884,6 +1914,7 @@
   },
   {
     "id": 31,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-14",
     "time": "3:00 p.m. UTC−5",
@@ -1957,6 +1988,7 @@
   },
   {
     "id": 32,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-14",
     "time": "8:00 p.m. UTC−6",
@@ -2032,6 +2064,7 @@
   },
   {
     "id": 33,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-20",
     "time": "12:00 p.m. UTC−5",
@@ -2119,6 +2152,7 @@
   },
   {
     "id": 34,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-20",
     "time": "10:00 p.m. UTC−6",
@@ -2173,6 +2207,7 @@
   },
   {
     "id": 35,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-25",
     "time": "6:00 p.m. UTC−5",
@@ -2232,6 +2267,7 @@
   },
   {
     "id": 36,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-25",
     "time": "6:00 p.m. UTC−5",
@@ -2286,6 +2322,7 @@
   },
   {
     "id": 37,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-15",
     "time": "12:00 p.m. UTC−7",
@@ -2351,6 +2388,7 @@
   },
   {
     "id": 38,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-15",
     "time": "6:00 p.m. UTC−7",
@@ -2412,6 +2450,7 @@
   },
   {
     "id": 39,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-21",
     "time": "12:00 p.m. UTC−7",
@@ -2450,6 +2489,7 @@
   },
   {
     "id": 40,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-21",
     "time": "6:00 p.m. UTC−7",
@@ -2523,6 +2563,7 @@
   },
   {
     "id": 41,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-26",
     "time": "8:00 p.m. UTC−7",
@@ -2606,6 +2647,7 @@
   },
   {
     "id": 42,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-26",
     "time": "8:00 p.m. UTC−7",
@@ -2687,6 +2729,7 @@
   },
   {
     "id": 43,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-15",
     "time": "12:00 p.m. UTC−4",
@@ -2725,6 +2768,7 @@
   },
   {
     "id": 44,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-15",
     "time": "6:00 p.m. UTC−4",
@@ -2772,6 +2816,7 @@
   },
   {
     "id": 45,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-21",
     "time": "12:00 p.m. UTC−4",
@@ -2833,6 +2878,7 @@
   },
   {
     "id": 46,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-21",
     "time": "6:00 p.m. UTC−4",
@@ -2912,6 +2958,7 @@
   },
   {
     "id": 47,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-26",
     "time": "7:00 p.m. UTC−5",
@@ -2962,6 +3009,7 @@
   },
   {
     "id": 48,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-26",
     "time": "6:00 p.m. UTC−6",
@@ -3020,6 +3068,7 @@
   },
   {
     "id": 49,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-16",
     "time": "3:00 p.m. UTC−4",
@@ -3074,6 +3123,7 @@
   },
   {
     "id": 50,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-16",
     "time": "6:00 p.m. UTC−4",
@@ -3142,6 +3192,7 @@
   },
   {
     "id": 51,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-22",
     "time": "5:00 p.m. UTC−4",
@@ -3196,6 +3247,7 @@
   },
   {
     "id": 52,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-22",
     "time": "8:00 p.m. UTC−4",
@@ -3257,6 +3309,7 @@
   },
   {
     "id": 53,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-26",
     "time": "3:00 p.m. UTC−4",
@@ -3325,6 +3378,7 @@
   },
   {
     "id": 54,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-26",
     "time": "3:00 p.m. UTC−4",
@@ -3411,6 +3465,7 @@
   },
   {
     "id": 55,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-16",
     "time": "8:00 p.m. UTC−5",
@@ -3458,6 +3513,7 @@
   },
   {
     "id": 56,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-16",
     "time": "9:00 p.m. UTC−7",
@@ -3519,6 +3575,7 @@
   },
   {
     "id": 57,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-22",
     "time": "12:00 p.m. UTC−5",
@@ -3584,6 +3641,7 @@
   },
   {
     "id": 58,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-22",
     "time": "8:00 p.m. UTC−7",
@@ -3644,6 +3702,7 @@
   },
   {
     "id": 59,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-27",
     "time": "9:00 p.m. UTC−5",
@@ -3719,6 +3778,7 @@
   },
   {
     "id": 60,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-27",
     "time": "9:00 p.m. UTC−5",
@@ -3792,6 +3852,7 @@
   },
   {
     "id": 61,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-17",
     "time": "12:00 p.m. UTC−5",
@@ -3851,6 +3912,7 @@
   },
   {
     "id": 62,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-17",
     "time": "8:00 p.m. UTC−6",
@@ -3918,6 +3980,7 @@
   },
   {
     "id": 63,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-23",
     "time": "12:00 p.m. UTC−5",
@@ -3992,6 +4055,7 @@
   },
   {
     "id": 64,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-23",
     "time": "8:00 p.m. UTC−6",
@@ -4044,6 +4108,7 @@
   },
   {
     "id": 65,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-27",
     "time": "7:30 p.m. UTC−4",
@@ -4076,6 +4141,7 @@
   },
   {
     "id": 66,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-27",
     "time": "7:30 p.m. UTC−4",
@@ -4161,6 +4227,7 @@
   },
   {
     "id": 67,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-17",
     "time": "3:00 p.m. UTC−5",
@@ -4229,6 +4296,7 @@
   },
   {
     "id": 68,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-17",
     "time": "7:00 p.m. UTC−4",
@@ -4281,6 +4349,7 @@
   },
   {
     "id": 69,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-23",
     "time": "4:00 p.m. UTC−4",
@@ -4319,6 +4388,7 @@
   },
   {
     "id": 70,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-23",
     "time": "7:00 p.m. UTC−4",
@@ -4359,6 +4429,7 @@
   },
   {
     "id": 71,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-27",
     "time": "5:00 p.m. UTC−4",
@@ -4418,6 +4489,7 @@
   },
   {
     "id": 72,
+    "status": "finished",
     "stage": "group",
     "date": "2026-06-27",
     "time": "5:00 p.m. UTC−4",
@@ -4478,6 +4550,7 @@
   },
   {
     "id": 73,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-06-28",
     "time": "12:00 p.m. UTC−7",
@@ -4524,6 +4597,7 @@
   },
   {
     "id": 74,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-06-29",
     "time": "12:00 p.m. UTC−5",
@@ -4602,6 +4676,7 @@
   },
   {
     "id": 75,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-06-29",
     "time": "4:30 p.m. UTC−4",
@@ -4684,6 +4759,7 @@
   },
   {
     "id": 76,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-06-29",
     "time": "7:00 p.m. UTC−6",
@@ -4736,6 +4812,7 @@
   },
   {
     "id": 77,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-06-30",
     "time": "12:00 p.m. UTC−5",
@@ -4790,6 +4867,7 @@
   },
   {
     "id": 78,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-06-30",
     "time": "5:00 p.m. UTC−4",
@@ -4837,6 +4915,7 @@
   },
   {
     "id": 79,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-06-30",
     "time": "8:00 p.m. UTC−6}}",
@@ -4902,6 +4981,7 @@
   },
   {
     "id": 80,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-01",
     "time": "12:00 p.m. UTC−4",
@@ -4962,6 +5042,7 @@
   },
   {
     "id": 81,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-01",
     "time": "1:00 p.m. UTC−7",
@@ -5042,6 +5123,7 @@
   },
   {
     "id": 82,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-01",
     "time": "5:00 p.m. UTC−7",
@@ -5101,6 +5183,7 @@
   },
   {
     "id": 83,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-02",
     "time": "12:00 p.m. UTC−7",
@@ -5155,6 +5238,7 @@
   },
   {
     "id": 84,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-02",
     "time": "7:00 p.m. UTC−4",
@@ -5221,6 +5305,7 @@
   },
   {
     "id": 85,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-02",
     "time": "8:00 p.m. UTC−7",
@@ -5274,6 +5359,7 @@
   },
   {
     "id": 86,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-03",
     "time": "1:00 p.m. UTC−5",
@@ -5338,6 +5424,7 @@
   },
   {
     "id": 87,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-03",
     "time": "6:00 p.m. UTC−4",
@@ -5412,6 +5499,7 @@
   },
   {
     "id": 88,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-03",
     "time": "8:30 p.m. UTC−5",
@@ -5476,6 +5564,7 @@
   },
   {
     "id": 89,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-04",
     "time": "12:00 p.m. UTC−5",
@@ -5572,6 +5661,7 @@
   },
   {
     "id": 90,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-04",
     "time": "5:00 p.m. UTC−4",
@@ -5624,6 +5714,7 @@
   },
   {
     "id": 91,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-05",
     "time": "4:00 p.m. UTC−4",
@@ -5678,6 +5769,7 @@
   },
   {
     "id": 92,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-05",
     "time": "7:00 p.m. UTC−6}}",
@@ -5782,6 +5874,7 @@
   },
   {
     "id": 93,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-06",
     "time": "2:00 p.m. UTC−5",
@@ -5834,6 +5927,7 @@
   },
   {
     "id": 94,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-06",
     "time": "5:00 p.m. UTC−7",
@@ -5908,6 +6002,7 @@
   },
   {
     "id": 95,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-07",
     "time": "12:00 p.m. UTC−4",
@@ -6006,6 +6101,7 @@
   },
   {
     "id": 96,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-07",
     "time": "1:00 p.m. UTC−7",
@@ -6073,6 +6169,7 @@
   },
   {
     "id": 97,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-09",
     "time": "4:00 p.m. UTC−4",
@@ -6120,6 +6217,7 @@
   },
   {
     "id": 98,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-10",
     "time": "12:00 p.m. UTC−7",
@@ -6192,6 +6290,7 @@
   },
   {
     "id": 99,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-11",
     "time": "5:00 p.m. UTC−4",
@@ -6246,6 +6345,7 @@
   },
   {
     "id": 100,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-11",
     "time": "8:00 p.m. UTC−5",
@@ -6331,6 +6431,7 @@
   },
   {
     "id": 101,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-14",
     "time": "2:00 p.m. UTC−5",
@@ -6390,6 +6491,7 @@
   },
   {
     "id": 102,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-15",
     "time": "3:00 p.m. UTC−4",
@@ -6462,6 +6564,7 @@
   },
   {
     "id": 103,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-18",
     "time": "5:00 p.m. UTC−4",
@@ -6558,6 +6661,7 @@
   },
   {
     "id": 104,
+    "status": "finished",
     "stage": "knockout",
     "date": "2026-07-19",
     "time": "3:00 p.m. UTC−4",
