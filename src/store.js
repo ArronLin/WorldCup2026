@@ -24,7 +24,7 @@ async function loadJSON(name) {
   return result.status === 'ready' ? result.data : name === 'matches' ? [] : {};
 }
 
-export async function getTournamentSnapshot({ retry = false } = {}) {
+export async function getRawTournamentSnapshot({ retry = false } = {}) {
   if (retry) { cache.delete('teams'); cache.delete('matches'); }
   const [teamResult, matchResult] = await Promise.all([loadJSONResult('teams'), loadJSONResult('matches')]);
   if (teamResult.status === 'error') return teamResult;
@@ -35,12 +35,29 @@ export async function getTournamentSnapshot({ retry = false } = {}) {
     || Object.entries(teams).some(([code, team]) => !/^[A-Z]{3}$/.test(code) || !team || team.code !== code)) {
     return { status: 'error', dataset: 'teams', kind: 'invalid-data' };
   }
-  if (!Array.isArray(matches) || matches.some(m => !m || !Number.isInteger(m.id)
-    || !Object.hasOwn(teams, m.home?.code) || !Object.hasOwn(teams, m.away?.code)
-    || !matchCategory(m) || !isValidISODate(m.date))) {
+  if (!Array.isArray(matches)) {
     return { status: 'error', dataset: 'matches', kind: 'invalid-data' };
   }
   return { status: 'ready', teams, matches };
+}
+
+function isBrowsableMatch(match, teams) {
+  return match && Number.isInteger(match.id)
+    && Object.hasOwn(teams, match.home?.code) && Object.hasOwn(teams, match.away?.code)
+    && matchCategory(match) && isValidISODate(match.date);
+}
+
+export async function getTournamentSnapshot({ retry = false, allowIncompleteMatches = false } = {}) {
+  const snapshot = await getRawTournamentSnapshot({ retry });
+  if (snapshot.status !== 'ready') return snapshot;
+  const { teams, matches } = snapshot;
+  if (allowIncompleteMatches) {
+    return { ...snapshot, matches: matches.filter(match => isBrowsableMatch(match, teams)) };
+  }
+  if (matches.some(match => !isBrowsableMatch(match, teams))) {
+    return { status: 'error', dataset: 'matches', kind: 'invalid-data' };
+  }
+  return snapshot;
 }
 
 export function clearDataCache() {
@@ -71,7 +88,7 @@ export async function getMatches() {
 
 export async function getMatch(id) {
   const matches = await getMatches();
-  return matches.find(m => m.id === Number(id));
+  return Array.isArray(matches) ? matches.find(m => m?.id === Number(id)) : undefined;
 }
 
 export async function getMatchesByStage(stage) {
@@ -123,8 +140,10 @@ export async function getPlayerNames() {
 }
 
 // Get team's top scorers from all matches
-export async function getTeamTopScorers(teamCode) {
-  const matches = await getMatches();
+export async function getTeamTopScorers(teamCode, matches) {
+  if (matches === null || matches === undefined) {
+    matches = await getMatches();
+  }
   const scorerMap = {};
   matches.forEach(m => {
     if (m.goals) {
