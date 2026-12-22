@@ -57,6 +57,30 @@ async function attach(page, info, name, context, screenshot = false) {
 test.use({ locale: 'zh-CN' });
 test.describe.configure({ mode: 'parallel' });
 
+test('随包赛事快照通过导航填充四张排行榜', async ({ page }) => {
+  const matchesResponse = page.waitForResponse(response => new URL(response.url()).pathname === '/data/matches.json');
+  const teamsResponse = page.waitForResponse(response => new URL(response.url()).pathname === '/data/teams.json');
+  await enter(page);
+  await expect(page.getByRole('tab', { selected: true })).toHaveText(labels[0]);
+  await expect(rankRows(page).first()).toBeVisible();
+
+  const [matches, teams] = await Promise.all([matchesResponse, teamsResponse]);
+  expect(matches.ok()).toBe(true);
+  expect(teams.ok()).toBe(true);
+  const matchesData = await matches.json();
+  const teamsData = await teams.json();
+  expect(matchesData.map(match => match.status)).toEqual(Array(104).fill('finished'));
+  expect(teamsData[matchesData[0].home.code]).toBeTruthy();
+
+  for (const [index, label] of labels.entries()) {
+    await select(page, index);
+    await expect(page.getByRole('tab', { selected: true })).toHaveText(label);
+    await expect(rankRows(page).first()).toBeVisible();
+    await expect(page.getByText(incomplete, { exact: true })).toHaveCount(0);
+    await expect(page.getByText(empty, { exact: true })).toHaveCount(0);
+  }
+});
+
 test('[V015] 真实导航、直达及默认标签', async ({ page }, info) => {
   await install(page, completed);
   await enter(page);
@@ -71,12 +95,17 @@ test('[V015] 真实导航、直达及默认标签', async ({ page }, info) => {
 });
 
 test('[V016] 比赛条目含完整统计、队旗和三个独立入口', async ({ page }, info) => {
-  await install(page, completed);
+  await install(page, [{ ...completed[0], date: '2026-06-12' }, ...completed.slice(1)]);
   await enter(page);
+  const matchLinks = rankRows(page).getByRole('link', { name: '比赛详情', exact: true });
+  await expect(rankRows(page).locator('[data-rank]')).toHaveText(['第 1 名', '第 2 名', '第 3 名']);
+  await expect(rankRows(page).locator('.exciting-entry-meta')).toHaveText([/总进球 5$/, /总进球 4$/, /总进球 1$/]);
+  expect(await matchLinks.evaluateAll(links => links.map(link => link.hash)))
+    .toEqual(['#/match/10', '#/match/20', '#/match/30']);
   const row = rankRows(page).first();
   await expect(row).toContainText('第 1 名');
   await expect(row).toContainText('3–2');
-  await expect(row).toContainText('2026年6月11日');
+  await expect(row).toContainText('2026年6月12日');
   await expect(row).toContainText('小组赛');
   await expect(row).toContainText('总进球 5');
   await expect(row.locator('img.flag')).toHaveCount(2);
@@ -86,7 +115,10 @@ test('[V016] 比赛条目含完整统计、队旗和三个独立入口', async (
   await expect(row.getByRole('link', { name: '阿根廷', exact: true })).toHaveAttribute('href', '#/team/ARG');
   await expect(row.getByRole('link', { name: '巴西', exact: true })).toHaveAttribute('href', '#/team/BRA');
   await select(page, 1);
-  await expect(rankRows(page)).toHaveText([/比分差 4/, /比分差 1/, /比分差 1/]);
+  await expect(rankRows(page).locator('[data-rank]')).toHaveText(['第 1 名', '第 2 名', '第 2 名']);
+  await expect(rankRows(page).locator('.exciting-entry-meta')).toHaveText([/比分差 4$/, /比分差 1$/, /比分差 1$/]);
+  expect(await matchLinks.evaluateAll(links => links.map(link => link.hash)))
+    .toEqual(['#/match/20', '#/match/30', '#/match/10']);
   await attach(page, info, '比分差榜', { values: [4, 1, 1] }, true);
 });
 
@@ -190,6 +222,9 @@ for (const [marker, title, data, hasExclusions] of [
     await expect(rankRows(page)).toHaveCount(0);
     await expect(page.getByRole('button', { name: '展开全部' })).toHaveCount(0);
     await attach(page, info, title, { data, hasExclusions }, true);
+    await page.locator('#navLinks a[href="#/history"]').click();
+    await expect(page).toHaveURL(/#\/history$/);
+    await expect(page.locator('.history-page')).toBeVisible();
   });
 }
 
