@@ -19,7 +19,7 @@ const followFocusKeys = new Set(['follow-team', 'follow-only', 'follow-retry', '
   'follow-stage-semifinal', 'follow-stage-third_place', 'follow-stage-final',
   'teams-batch-toggle']);
 const dateFocusKeys = new Set(['schedule-date-start', 'schedule-date-end', 'schedule-date-apply', 'schedule-date-clear', 'schedule-calendar-start', 'schedule-calendar-end']);
-const shellFocusKeys = new Set(['/', '/schedule', '/groups', '/bracket', '/teams', '/history', '/awards'].map(path => 'shell-nav:' + path));
+const shellFocusKeys = new Set(['/', '/schedule', '/groups', '/bracket', '/teams', '/history', '/exciting-matches', '/awards'].map(path => 'shell-nav:' + path));
 
 function resolveFocusElement(description, app) {
   if (description?.kind === 'element') {

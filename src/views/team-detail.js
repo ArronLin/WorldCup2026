@@ -7,7 +7,7 @@ import { renderFollowNotice, renderDataError } from '../features/follow-teams/vi
 import { L, formatDate, flagSVG, stageLabel, icon, translatePlayer, translateStadium } from '../utils.js';
 
 export default async function teamDetailView(teamCode) {
-  const result = await getTournamentSnapshot({ retry: consumeRetry() });
+  const result = await getTournamentSnapshot({ retry: consumeRetry(), allowIncompleteMatches: true });
   if (result.status !== 'ready') return renderDataError(followState.getSnapshot());
   followState.initialize(result.teams);
   const team = /^[A-Z]{3}$/.test(teamCode) ? result.teams[teamCode] : null;
@@ -18,7 +18,7 @@ export default async function teamDetailView(teamCode) {
 
   const allTeams = result.teams;
   const matches = result.matches.filter(m => m.home.code === team.code || m.away.code === team.code);
-  const topScorers = await getTeamTopScorers(team.code);
+  const topScorers = await getTeamTopScorers(team.code, result.matches);
   const snapshot = followState.getSnapshot();
   const followed = snapshot.teamCodes.includes(team.code);
   const lang = window.__lang || 'zh';

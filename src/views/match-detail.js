@@ -7,6 +7,7 @@ import { escapeDisplayText, initCopyMatchInfo } from '../features/copy-match-inf
 function adjacentMatches(matches, id) {
   let previous, next;
   for (const candidate of matches) {
+    if (!candidate?.home || !candidate.away) continue;
     if (candidate.id < id && (!previous || candidate.id > previous.id)) previous = candidate;
     if (candidate.id > id && (!next || candidate.id < next.id)) next = candidate;
   }
@@ -24,7 +25,7 @@ function navigationLink(match, label, teams) {
 
 export default async function matchDetailView(matchId) {
   const match = await getMatch(matchId);
-  if (!match) {
+  if (!match?.home || !match.away) {
     const lang = window.__lang || 'zh';
     return `<div class="loading"><p>${lang === 'zh' ? '比赛未找到' : 'Match not found'}</p><a href="#/schedule" class="back-link">${t('common.back')}</a></div>`;
   }

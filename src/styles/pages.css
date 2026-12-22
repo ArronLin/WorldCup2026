@@ -704,3 +704,83 @@
 .schedule-reset { min-height: 44px; margin-bottom: var(--space-md); }
 .schedule-reset:disabled { cursor: default; }
 .schedule-reset:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+/* Exciting Matches */
+.exciting-matches-page .exciting-snapshot,
+.exciting-matches-page [role="status"] {
+  color: var(--text-secondary);
+  margin-block-end: var(--space-sm);
+}
+
+.exciting-matches-page [role="tablist"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--space-sm);
+}
+
+.exciting-matches-page .filter-btn {
+  min-height: 44px;
+  padding-inline: var(--space-sm);
+  overflow-wrap: anywhere;
+}
+
+.exciting-matches-page [role="tab"][aria-selected="true"] {
+  background: var(--accent-gradient);
+  color: #0A0E1A;
+  border-color: transparent;
+}
+
+.exciting-matches-page :is(button, a):focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+.exciting-matches-page :is(button, a) {
+  scroll-margin-block: calc(var(--topbar-height) + var(--space-lg));
+}
+
+.exciting-matches-page .exciting-list-controls,
+.exciting-matches-page .exciting-entry-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.exciting-matches-page .exciting-list-controls {
+  justify-content: space-between;
+  margin-block: var(--space-md);
+}
+
+.exciting-matches-page .exciting-list-controls [role="status"] {
+  margin: 0;
+}
+
+.exciting-matches-page .match-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  list-style: none;
+}
+
+.exciting-matches-page [hidden] {
+  display: none;
+}
+
+.exciting-matches-page .match-card {
+  cursor: default;
+}
+
+.exciting-matches-page .exciting-entry-links a {
+  min-width: 0;
+  max-width: 100%;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+
+.exciting-matches-page .team-badge > [aria-hidden="true"] {
+  flex: none;
+}
+
+.exciting-matches-page .exciting-entry-meta {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}

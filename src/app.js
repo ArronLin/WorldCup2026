@@ -52,6 +52,10 @@ addRoute(/^\/awards\/?$/, async () => {
   const { default: view } = await import('./views/awards.js');
   return view();
 });
+addRoute(/^\/exciting-matches\/?$/, async () => {
+  const { default: view } = await import('./views/exciting-matches.js');
+  return view();
+});
 addRoute(/^\/match\/(\d+)\/?$/, async (id) => {
   const { default: view } = await import('./views/match-detail.js');
   return view(id);
@@ -76,6 +80,7 @@ function buildNav() {
     { href: '#/bracket', label: t('nav.bracket') },
     { href: '#/teams', label: t('nav.teams') },
     { href: '#/history', label: t('nav.history') },
+    { href: '#/exciting-matches', label: t('nav.excitingMatches') },
     { href: '#/awards', label: t('nav.awards') },
   ];
   const nav = document.getElementById('navLinks');
