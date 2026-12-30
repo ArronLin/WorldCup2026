@@ -1,10 +1,11 @@
 import { escapeDisplayText } from '../features/copy-match-info.js';
 import { buildExcitingMatchRankings } from '../features/exciting-matches/ranking.js';
+import { matchTeamName, renderFavoriteButton, renderFavoriteStatus } from '../features/match-favorites/button.js';
 import { isValidISODate } from '../features/schedule-date-range/date-range.js';
 import { t } from '../i18n.js';
 import { subscribeRouteLifecycle } from '../router.js';
 import { getRawTournamentSnapshot } from '../store.js';
-import { flagSVG, formatDateFull, L, stageLabel } from '../utils.js';
+import { flagSVG, formatDateFull, stageLabel } from '../utils.js';
 
 const boards = [
   { key: 'matchesByGoals', label: 'matchGoals', unit: 'totalGoals', matches: true },
@@ -87,8 +88,8 @@ subscribeRouteLifecycle(event => {
   page.addEventListener('keydown', handleTabKeys, options);
 });
 
-function renderTeamLink(code, teams) {
-  const name = escapeDisplayText(L(teams[code].name) || code);
+function renderTeamLink(code, teams, side = { code }) {
+  const name = matchTeamName(side, teams);
   const content = `<div aria-hidden="true">${flagSVG(code, 'sm')}</div><span>${name}</span>`;
   return `<a class="team-badge" href="#/team/${code}">${content}</a>`;
 }
@@ -108,11 +109,12 @@ function renderEntry(entry, board, snapshot, attributes) {
     </li>`;
   }
   const date = isValidISODate(entry.date) ? formatDateFull(entry.date) : '';
-  const stage = escapeDisplayText(stageLabel(snapshot.matches[entry.sourceIndex]));
+  const match = snapshot.matches[entry.sourceIndex];
+  const stage = escapeDisplayText(stageLabel(match));
   return `<li class="match-card"${attributes}>
-    <div class="match-card-header">${rank}</div>
-    <div class="exciting-entry-links">${renderTeamLink(entry.homeCode, snapshot.teams)} <strong>${entry.homeScore}–${entry.awayScore}</strong>
-      ${renderTeamLink(entry.awayCode, snapshot.teams)} <a href="#/match/${entry.id}">${label('matchDetails')}</a></div>
+    <div class="match-card-header" style="flex-wrap:wrap;gap:var(--space-xs)">${rank} ${renderFavoriteButton(match, snapshot.teams, 'input')}</div>
+    <div class="exciting-entry-links">${renderTeamLink(entry.homeCode, snapshot.teams, match.home)} <strong>${entry.homeScore}–${entry.awayScore}</strong>
+      ${renderTeamLink(entry.awayCode, snapshot.teams, match.away)} <a href="#/match/${entry.id}">${label('matchDetails')}</a></div>
     <p class="match-card-footer exciting-entry-meta">${[date, stage, stat].filter(Boolean).join(' · ')}</p>
   </li>`;
 }
@@ -161,6 +163,7 @@ export default async function excitingMatchesView() {
   return `<section class="exciting-matches-page">
     <h1 class="section-title">${label('title')}</h1>
     <p class="exciting-snapshot">${label('snapshot')}</p>
+    ${renderFavoriteStatus()}
     <div role="tablist" class="filter-tabs" aria-label="${label('tabs')}">${tabs}</div>
     ${feedback}
     ${panels}

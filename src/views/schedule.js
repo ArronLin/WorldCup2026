@@ -2,7 +2,7 @@ import { getCalendarBounds } from '../features/schedule-date-range/calendar.js';
 // ===== Schedule View =====
 import { t } from '../i18n.js';
 import { getTournamentSnapshot } from '../store.js';
-import { L, formatDate, flagSVG, stageLabel, translateStadium } from '../utils.js';
+import { formatDate, flagSVG, stageLabel, translateStadium } from '../utils.js';
 import { followState } from '../features/follow-teams/state.js';
 import { matchCategory, stageOrder, selectMatches } from '../features/follow-teams/matches.js';
 import { consumeRetry } from '../features/follow-teams/controller.js';
@@ -11,6 +11,7 @@ import { scheduleDateState } from '../features/schedule-date-range/state.js';
 import { filterMatchesByDate } from '../features/schedule-date-range/date-range.js';
 import { renderDateControls } from '../features/schedule-date-range/view.js';
 import { hasClearableScheduleFilters } from '../features/schedule-reset.js';
+import { matchTeamName, renderFavoriteButton, renderFavoriteStatus } from '../features/match-favorites/button.js';
 
 export default async function scheduleView() {
   const result = await getTournamentSnapshot({ retry: consumeRetry() });
@@ -23,6 +24,7 @@ export default async function scheduleView() {
   const present = new Set(result.matches.map(matchCategory));
   const tabs = stageOrder.filter(c => present.has(c));
   let html = '<div class="schedule-page"><h1 class="page-title">' + t('nav.schedule') + '</h1>';
+  html += renderFavoriteStatus();
   html += '<p class="page-subtitle" data-follow-count>' + t('follow.count', { count: matches.length }) + '</p>';
   html += '<div class="follow-controls"><label class="follow-switch"><input type="checkbox" data-follow-action="filter" data-follow-focus="follow-only" ' + (snapshot.followOnly ? 'checked' : '') + '> ' + t('follow.only') + '</label></div>';
   html += renderFollowNotice(snapshot);
@@ -68,20 +70,21 @@ function renderMatchCard(m, teams) {
   if (m.penaltyShootout) badges.push(`<span class="badge badge-pen">${t('match.penalties')}</span>`);
 
   return `
-    <div class="match-card" data-route="/match/${m.id}" data-route-focus="schedule-match:${m.id}" role="link" tabindex="0">
+    <div class="schedule-match">
+    <a class="match-card" style="display:block" href="#/match/${m.id}" data-route="/match/${m.id}" data-route-focus="schedule-match:${m.id}" role="link" tabindex="0">
       <div class="match-card-header">
         <span class="match-card-date">${formatDate(m.date)} ${m.time || ''}</span>
         <span class="match-card-stage">${stageLabel(m)}</span>
       </div>
       <div class="match-card-body">
         <div class="match-team home">
-          <span class="match-team-name">${L(ht.name)}</span>
+          <span class="match-team-name">${matchTeamName(m.home, teams)}</span>
           ${flagSVG(ht.code || m.home.code)}
         </div>
         <div class="match-score">${score}${penScore}</div>
         <div class="match-team away">
           ${flagSVG(at.code || m.away.code)}
-          <span class="match-team-name">${L(at.name)}</span>
+          <span class="match-team-name">${matchTeamName(m.away, teams)}</span>
         </div>
       </div>
       ${badges.length ? `<div style="margin-top:8px;text-align:center">${badges.join('')}</div>` : ''}
@@ -89,5 +92,7 @@ function renderMatchCard(m, teams) {
         <span class="venue">${translateStadium(m.stadium) || ''}</span>
         <span>${m.id}</span>
       </div>
+    </a>
+    <div style="margin-top:var(--space-sm)">${renderFavoriteButton(m, teams)}</div>
     </div>`;
 }
