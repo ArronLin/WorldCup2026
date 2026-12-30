@@ -784,3 +784,65 @@
   color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
+
+/* 常驻公告替代路由内的重复公告。赛事数据加载失败仍由页面单独重试。 */
+#topbar:has(#favoriteFeedback) ~ #app :is(
+  [data-favorite-notice],
+  [data-favorites-body] > [role="status"],
+  [data-favorites-body] > [role="alert"]:has(strong),
+  [data-favorites-body] > .follow-controls:has([data-favorite-undo])
+) { display: none; }
+
+#favoriteFeedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+#favoriteFeedback:has([role="status"]:not(:empty), button:not([hidden])) {
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--border-strong);
+}
+#favoriteFeedback [role="status"] { margin: 0; font-weight: 600; }
+#favoriteHint { color: var(--text-secondary); }
+#favoriteFeedback [hidden] { display: none; }
+#favoriteFeedback button, [data-favorite-match], .match-favorites-page button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is(#favoriteFeedback button, [data-favorite-match], .match-favorites-page :is(button, a)):focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 3px;
+}
+#navLinks a[href="#/favorites"]:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: -2px;
+}
+.match-favorites-page { overflow-wrap: anywhere; }
+.match-favorites-page .follow-demo { color: var(--text-secondary); }
+.match-favorites-page .match-card-header { flex-wrap: wrap; gap: var(--space-sm); }
+.match-favorites-page h2 { font-size: 1.1rem; }
+.match-favorites-page .team-badge { min-width: 0; max-width: 100%; }
+.match-favorites-page .follow-controls { gap: var(--space-sm); }
+.match-favorites-page .match-card .follow-controls:last-child { margin-bottom: 0; }
+.match-favorites-page .back-link { margin: 0; padding: var(--space-sm); }
+.match-favorites-page .match-grid { margin-top: var(--space-md); }
+
+@media (max-width: 480px) {
+  #navLinks { min-width: 0; }
+  .schedule-match, .schedule-match .match-team { min-width: 0; }
+  .schedule-match .match-card-body { gap: var(--space-xs); }
+  .schedule-match .match-team-name { white-space: normal; overflow-wrap: anywhere; }
+  .match-favorites-page .match-card h2.follow-controls { align-items: start; flex-direction: column; }
+  .match-favorites-page .match-card .follow-controls:last-child { justify-content: space-between; }
+}
+@media (max-height: 560px) {
+  .topbar:has(#favoriteFeedback [role="status"]:not(:empty)) { position: relative; }
+}

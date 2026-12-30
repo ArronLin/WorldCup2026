@@ -3,23 +3,20 @@ import { t } from '../i18n.js';
 import { getMatch, getMatches, getTeams } from '../store.js';
 import { L, formatDateFull, flagSVG, stageLabel, sortEvents, icon, translatePlayer, translateStadium } from '../utils.js';
 import { escapeDisplayText, initCopyMatchInfo } from '../features/copy-match-info.js';
+import { matchTeamName, renderFavoriteButton, renderFavoriteStatus } from '../features/match-favorites/button.js';
 
 function adjacentMatches(matches, id) {
   let previous, next;
   for (const candidate of matches) {
-    if (!candidate?.home || !candidate.away) continue;
+    if (!candidate?.home || !candidate.away || !Number.isSafeInteger(candidate.id) || candidate.id < 0) continue;
     if (candidate.id < id && (!previous || candidate.id > previous.id)) previous = candidate;
     if (candidate.id > id && (!next || candidate.id < next.id)) next = candidate;
   }
   return { previous, next };
 }
 
-function displayName(side, teams) {
-  return escapeDisplayText(L(teams[side.code]?.name || { en: side.name, zh: side.nameZh }));
-}
-
 function navigationLink(match, label, teams) {
-  const name = side => displayName(side, teams);
+  const name = side => matchTeamName(side, teams);
   return `<a class="adjacent-match-link" href="#/match/${match.id}">${label} · ${name(match.home)} vs ${name(match.away)}</a>`;
 }
 
@@ -36,7 +33,7 @@ export default async function matchDetailView(matchId) {
   const lang = window.__lang || 'zh';
 
   initCopyMatchInfo();
-  let html = `<div class="match-detail-page" data-copy-match-route="#/match/${Number(matchId)}" data-copy-match-lang="${lang}">`;
+  let html = `<div class="match-detail-page" data-copy-match-route="#/match/${match.id}" data-copy-match-lang="${lang}">`;
 
   // Back link
   html += `<a href="#/schedule" class="back-link">${icon('back')} ${t('common.back')}</a>`;
@@ -60,7 +57,7 @@ export default async function matchDetailView(matchId) {
         <div class="match-detail-team">
           ${flagSVG(homeCode, 'lg')}
           <span class="team-code">${homeCode}</span>
-          <span class="team-full" data-copy-match-field="home">${displayName(match.home, teams)}</span>
+          <span class="team-full" data-copy-match-field="home">${matchTeamName(match.home, teams)}</span>
         </div>
         <div class="match-detail-score">
           <span class="score-num">${match.homeScore ?? '-'}</span>
@@ -71,7 +68,7 @@ export default async function matchDetailView(matchId) {
         <div class="match-detail-team">
           ${flagSVG(awayCode, 'lg')}
           <span class="team-code">${awayCode}</span>
-          <span class="team-full" data-copy-match-field="away">${displayName(match.away, teams)}</span>
+          <span class="team-full" data-copy-match-field="away">${matchTeamName(match.away, teams)}</span>
         </div>
       </div>
       <div class="match-detail-meta">
@@ -82,6 +79,7 @@ export default async function matchDetailView(matchId) {
         ${match.referee ? `<span>${icon('whistle')} ${match.referee}</span>` : ''}
       </div>
       <div>
+        ${renderFavoriteButton(match, teams)}
         <button class="filter-btn" type="button" data-copy-match>${t('match.copyInfo.button')}</button>
         <span role="status" data-copy-match-status></span>
         <input type="text" data-copy-match-fallback readonly hidden aria-label="${t('match.copyInfo.button')}" />
@@ -89,6 +87,7 @@ export default async function matchDetailView(matchId) {
         <span role="status" data-copy-match-link-status></span>
         <input type="text" data-copy-match-link-fallback readonly hidden aria-label="${t('match.copyLink.button')}" />
       </div>
+      ${renderFavoriteStatus()}
       <p data-match-snapshot>${t('match.calendar.snapshot')}</p>
     </div>`;
 
