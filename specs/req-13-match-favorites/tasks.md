@@ -4,7 +4,7 @@
 
 ## 共用基础 · 保存、撤销与重试
 
-- [ ] T001 [P] 可靠保存收藏并恢复最近取消的记录
+- [x] T001 [P] 可靠保存收藏并恢复最近取消的记录
   **验证步骤** <!-- specflow:detail -->
   > 验证真实控制器的读写、单条恢复和期限边界，留存失败断言、通过结果、增量分支数据及共享存储回归回执。
   > 1. 在宿主独立副本核对冻结提交、Node.js 24+ 与锁文件，执行 npm ci。在修改生产源码之前，按 scripts/capture-coverage-baseline.mjs 的 patterns、normalize 和 sha256 从冻结 Git 树枚举所有生产文件，生成 specs/match-favorites/coverage-baseline.json，包含 schemaVersion、mode=git-tree、baseCommit、productionPatterns 和完整 files 列表。运行 npm run coverage:baseline -- --manifest specs/match-favorites/coverage-baseline.json --output .verification/baseline 验证能从冻结源重建。该命令在本次 SPECFLOW_TEST_OUTPUT_DIR 下的隔离仓库执行，重建数据留在隔离副本；持久产物仅为清单。
@@ -52,7 +52,7 @@
 
 ## 用户故事 4 · 中英文操作与状态文案（P2，共用前置）
 
-- [ ] T002 [P] 提供完整的中英文收藏操作与状态说明
+- [x] T002 [P] 提供完整的中英文收藏操作与状态说明
   **验证步骤** <!-- specflow:detail -->
   > 用两种真实词典逐项验证用户会读到的文案、动态名称和计数，保留聚焦测试及数据校验回执。
   > 1. 在独立副本使用 Node.js 24+ 和锁定依赖。对照 contracts/favorites-ui.md 建立两种语言各自的预期值，用 npx vitest run tests/match-favorites-i18n.test.js 先验证缺失文案导致预期断言失败。读取真实 JSON，并通过 src/i18n.js 的 setLang 和 t 验证插值。
@@ -63,7 +63,7 @@
 
 ## 用户故事 1 · 从比赛入口收藏（P1）
 
-- [ ] T003 [P] 在三个比赛入口显示并同步收藏按钮
+- [x] T003 [P] 在三个比赛入口显示并同步收藏按钮
   **验证步骤** <!-- specflow:detail -->
   > 按 T003 第 2–4 步核验三个入口共用比赛标识、单条保存与故障状态。两个详情地址均显示已收藏，从前导零地址取消后，赛程星形与存储一致。原导航及登记的五个详情复制用例均须有通过回执。
   > 1. 在两项依赖已就绪的独立副本核对实际视图初始化、路由点击委托和销毁机制。对正文受保护的精彩比赛视图及详情导航浏览器套件，先从真实入口验证行为，执行 npx playwright test e2e/match-detail-navigation.spec.js --list，保留原套件、具体用例及前后报告。需要运行时取得的标题仅记入本次 SPECFLOW_TEST_OUTPUT_DIR/inventory/T003.protect.md。
@@ -121,7 +121,7 @@
 
 ## 用户故事 2、3、4 · 回顾、移除及异常恢复（P1/P2）
 
-- [ ] T004 [P] 在收藏页排序比赛并逐条管理有效和失效记录
+- [x] T004 [P] 在收藏页排序比赛并逐条管理有效和失效记录
   **验证步骤** <!-- specflow:detail -->
   > 用固定样本逐条比较两种排序，并在真实视图验证仅失效、完全为空及读写重试，保留精确顺序和故障断言的回执。
   > 1. 在已含依赖的独立副本，从原始比赛/球队网络响应与收藏专用键提供数据，保持生产加载、关联、控制器和视图；先运行 npx vitest run tests/match-favorites-list.test.js tests/match-favorites-view.test.js，确认缺失行为导致断言失败。比对单条引用与详情实际接受的标识和主客队。分别输入有日期与缺日期混合、全部有效比赛缺日期、仅有失效引用、有效失效混合、成功读取空集合、未完成或失败的赛事请求。赛事未成功加载前不能判引用失效，恢复后重新关联，原收藏不被改写。
@@ -149,7 +149,7 @@
 
 ## 用户故事 1–4 · 导航、跨页撤销与整体交付
 
-- [ ] T005 接通主导航、跨页撤销和无障碍反馈
+- [x] T005 接通主导航、跨页撤销和无障碍反馈
   **验证步骤** <!-- specflow:detail -->
   > 三个入口各收藏一场，在即时保存、换页、刷新、同配置重开时逐场核对唯一记录、原时间及星形。主导航、跨页撤销、故障、无障碍、数据边界、最终构建和完整套件须通过，变更范围单测分支覆盖率≥80%。AC25 待授权 QA 按 T005 第 9 步用真实读屏软件核听播报、核对移除后的焦点，留证签认。
   > 1. 合入全部贡献，在独立副本使用 Node.js 24+、锁定依赖及 Chromium。打开当前应用核实 #navLinks 和移动导航、Hash 路由注册、页面重绘及语言事件；不能从受保护正文推测接口。通过 index.html 中 #app 外的反馈容器保持撤销入口，语言、主题和路由重绘复用控制器。先执行 npx vitest run tests/match-favorites-shell.test.js，以及 npx playwright test e2e/match-favorites.spec.js -g 后接对应单例标题，逐行为记录预期 Red，实施后同例 Green，再按需重构。
