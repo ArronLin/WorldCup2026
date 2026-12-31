@@ -49,11 +49,9 @@ function isBrowsableMatch(match, teams) {
 
 export async function getTournamentSnapshot({ retry = false, allowIncompleteMatches = false } = {}) {
   const snapshot = await getRawTournamentSnapshot({ retry });
-  if (snapshot.status !== 'ready') return snapshot;
+  // 球队详情需要原始记录来统计各队未计入的完赛，卡片另行筛选。
+  if (snapshot.status !== 'ready' || allowIncompleteMatches) return snapshot;
   const { teams, matches } = snapshot;
-  if (allowIncompleteMatches) {
-    return { ...snapshot, matches: matches.filter(match => isBrowsableMatch(match, teams)) };
-  }
   if (matches.some(match => !isBrowsableMatch(match, teams))) {
     return { status: 'error', dataset: 'matches', kind: 'invalid-data' };
   }

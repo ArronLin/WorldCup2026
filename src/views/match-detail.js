@@ -4,6 +4,7 @@ import { getMatch, getMatches, getTeams } from '../store.js';
 import { L, formatDateFull, flagSVG, stageLabel, sortEvents, icon, translatePlayer, translateStadium } from '../utils.js';
 import { escapeDisplayText, initCopyMatchInfo } from '../features/copy-match-info.js';
 import { matchTeamName, renderFavoriteButton, renderFavoriteStatus } from '../features/match-favorites/button.js';
+import { isValidISODate } from '../features/schedule-date-range/date-range.js';
 
 function adjacentMatches(matches, id) {
   let previous, next;
@@ -40,17 +41,21 @@ export default async function matchDetailView(matchId) {
 
   // Hero section
   const badges = [];
-  if (match.extraTime) badges.push(`<span class="badge badge-aet">${t('match.extraTime')}</span>`);
-  if (match.penaltyShootout) badges.push(`<span class="badge badge-pen">${t('match.penalties')}</span>`);
-
-  const penScore = match.penaltyShootout
-    ? `<span style="font-size:1.2rem;color:var(--text-muted)">(${match.penaltyShootout.home ?? '-'}-${match.penaltyShootout.away ?? '-'})</span>`
-    : '';
+  if (match.extraTime === true) badges.push(`<span class="badge badge-aet">${t('match.extraTime')}</span>`);
+  let penScore = '';
+  if (match.penaltyShootout != null) {
+    const { home, away } = match.penaltyShootout;
+    const decided = Number.isSafeInteger(home) && home >= 0
+      && Number.isSafeInteger(away) && away >= 0 && home !== away;
+    const label = decided ? t('match.penalties') : t('teamComparison.unavailablePens');
+    badges.push(`<span class="badge badge-pen">${label}</span>`);
+    if (decided) penScore = `<span style="font-size:1.2rem;color:var(--text-muted)">(${home}-${away})</span>`;
+  }
 
   html += `
     <div class="match-detail-hero">
       <div class="match-detail-stage">
-        <span class="badge badge-stage">${stageLabel(match)}</span>
+        <span class="badge badge-stage">${escapeDisplayText(stageLabel(match))}</span>
         ${badges.join('')}
       </div>
       <div class="match-detail-teams">
@@ -72,7 +77,7 @@ export default async function matchDetailView(matchId) {
         </div>
       </div>
       <div class="match-detail-meta">
-        ${Number.isFinite(Date.parse(`${match.date}T00:00:00`)) ? `<span>${icon('calendar')} <span data-copy-match-field="date">${formatDateFull(match.date)}</span></span>` : ''}
+        ${isValidISODate(match.date) ? `<span>${icon('calendar')} <span data-copy-match-field="date">${formatDateFull(match.date)}</span></span>` : ''}
         ${match.time ? `<span>${icon('clock')} <span data-copy-match-field="time">${escapeDisplayText(match.time)}</span></span>` : ''}
         ${match.stadium ? `<span>${icon('location')} <span data-copy-match-field="stadium">${escapeDisplayText(translateStadium(match.stadium))}</span></span>` : ''}
         ${match.attendance ? `<span>${t('match.attendance')}: ${match.attendance}</span>` : ''}
@@ -101,8 +106,9 @@ export default async function matchDetailView(matchId) {
 
   // Timeline
   const events = [];
-  if (match.goals) {
+  if (Array.isArray(match.goals)) {
     match.goals.forEach(g => {
+      if (typeof g?.player !== 'string' || !g.player.trim() || Object.hasOwn(Object.prototype, g.player)) return;
       events.push({
         minute: g.minute,
         type: 'goal',
@@ -113,8 +119,9 @@ export default async function matchDetailView(matchId) {
       });
     });
   }
-  if (match.cards) {
+  if (Array.isArray(match.cards)) {
     match.cards.forEach(c => {
+      if (!['yellow', 'second_yellow', 'red'].includes(c?.type)) return;
       events.push({
         minute: c.minute,
         type: c.type,
@@ -144,7 +151,7 @@ export default async function matchDetailView(matchId) {
         const team = teams[ev.team];
         const teamName = team ? L(team.name) : ev.team;
         const isHome = ev.team === homeCode;
-        desc = `<span class="player">${translatePlayer(ev.player)}</span>${goalType} <span class="team-tag">${teamName}</span>`;
+        desc = `<span class="player">${escapeDisplayText(translatePlayer(ev.player))}</span>${goalType} <span class="team-tag">${escapeDisplayText(teamName)}</span>`;
         sideHtml = `<span class="timeline-side">${isHome ? (lang === 'zh' ? '主' : 'HOME') : (lang === 'zh' ? '客' : 'AWAY')}</span>`;
       } else if (ev.type === 'yellow') {
         iconHtml = icon('yellowCard');
@@ -153,7 +160,7 @@ export default async function matchDetailView(matchId) {
         const team = ev.team ? (teams[ev.team] || { name: { en: ev.team, zh: ev.team } }) : null;
         const teamName = team ? L(team.name) : '';
         const isHome = ev.team === homeCode;
-        desc = `<span class="player">${playerName}</span> <span class="team-tag">${t('card.yellow')}${teamName ? ' · ' + teamName : ''}</span>`;
+        desc = `<span class="player">${escapeDisplayText(playerName)}</span> <span class="team-tag">${t('card.yellow')}${teamName ? ' · ' + escapeDisplayText(teamName) : ''}</span>`;
         if (ev.team) sideHtml = `<span class="timeline-side">${isHome ? (lang === 'zh' ? '主' : 'HOME') : (lang === 'zh' ? '客' : 'AWAY')}</span>`;
       } else if (ev.type === 'second_yellow') {
         iconHtml = icon('yellowCard') + icon('redCard');
@@ -162,7 +169,7 @@ export default async function matchDetailView(matchId) {
         const team = ev.team ? (teams[ev.team] || { name: { en: ev.team, zh: ev.team } }) : null;
         const teamName = team ? L(team.name) : '';
         const isHome = ev.team === homeCode;
-        desc = `<span class="player">${playerName}</span> <span class="team-tag">${t('card.secondYellow')}${teamName ? ' · ' + teamName : ''}</span>`;
+        desc = `<span class="player">${escapeDisplayText(playerName)}</span> <span class="team-tag">${t('card.secondYellow')}${teamName ? ' · ' + escapeDisplayText(teamName) : ''}</span>`;
         if (ev.team) sideHtml = `<span class="timeline-side">${isHome ? (lang === 'zh' ? '主' : 'HOME') : (lang === 'zh' ? '客' : 'AWAY')}</span>`;
       } else if (ev.type === 'red') {
         iconHtml = icon('redCard');
@@ -171,13 +178,13 @@ export default async function matchDetailView(matchId) {
         const team = ev.team ? (teams[ev.team] || { name: { en: ev.team, zh: ev.team } }) : null;
         const teamName = team ? L(team.name) : '';
         const isHome = ev.team === homeCode;
-        desc = `<span class="player">${playerName}</span> <span class="team-tag">${t('card.red')}${teamName ? ' · ' + teamName : ''}</span>`;
+        desc = `<span class="player">${escapeDisplayText(playerName)}</span> <span class="team-tag">${t('card.red')}${teamName ? ' · ' + escapeDisplayText(teamName) : ''}</span>`;
         if (ev.team) sideHtml = `<span class="timeline-side">${isHome ? (lang === 'zh' ? '主' : 'HOME') : (lang === 'zh' ? '客' : 'AWAY')}</span>`;
       }
 
       html += `
         <div class="timeline-event">
-          <span class="timeline-minute">${ev.minute}'</span>
+          <span class="timeline-minute">${escapeDisplayText(ev.minute ?? '')}'</span>
           <span class="timeline-icon ${iconClass}">${iconHtml}</span>
           <span class="timeline-desc">${desc}</span>
           ${sideHtml}

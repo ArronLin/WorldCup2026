@@ -2,23 +2,50 @@
 import { t } from '../i18n.js';
 import { getTournamentSnapshot, getTeamTopScorers } from '../store.js';
 import { followState } from '../features/follow-teams/state.js';
+import { matchCategory } from '../features/follow-teams/matches.js';
+import { isValidISODate } from '../features/schedule-date-range/date-range.js';
 import { consumeRetry } from '../features/follow-teams/controller.js';
 import { renderFollowNotice, renderDataError } from '../features/follow-teams/view.js';
-import { L, formatDate, flagSVG, stageLabel, icon, translatePlayer, translateStadium } from '../utils.js';
+import { formatDate, flagSVG, stageLabel, icon, translatePlayer, translateStadium } from '../utils.js';
+import { escapeDisplayText as escape } from '../features/copy-match-info.js';
+import { comparisonEntry, hasTeam, teamName, teamPage } from '../features/team-comparison/view.js';
+import { compareTeams } from '../features/team-comparison/model.js';
 
 export default async function teamDetailView(teamCode) {
-  const result = await getTournamentSnapshot({ retry: consumeRetry(), allowIncompleteMatches: true });
-  if (result.status !== 'ready') return renderDataError(followState.getSnapshot());
-  followState.initialize(result.teams);
-  const team = /^[A-Z]{3}$/.test(teamCode) ? result.teams[teamCode] : null;
-
-  if (!team) {
+  const page = teamPage(teamCode, renderDetail, retry => getTournamentSnapshot({ retry, allowIncompleteMatches: true }));
+  return page.load(!page.active && consumeRetry(), result => {
+    if (result.status !== 'ready') return renderDataError(followState.getSnapshot());
     return `<div class="loading"><p>${t('follow.teamNotFound')}</p><a href="#/teams" class="back-link">${t('common.back')}</a></div>`;
-  }
+  });
+}
 
-  const allTeams = result.teams;
-  const matches = result.matches.filter(m => m.home.code === team.code || m.away.code === team.code);
-  const topScorers = await getTeamTopScorers(team.code, result.matches);
+// 原卡片需要可排序日期和有效双方。完赛沿用比较模型的比分与唯一 ID 判断。
+function detailMatches(result, code) {
+  const opponents = new Map();
+  return result.matches.filter(m => {
+    const home = m?.home?.code, away = m?.away?.code;
+    if (home !== code && away !== code) return false;
+    const other = home === code ? away : home;
+    if (other === code || !hasTeam(result.teams, other) || !Number.isSafeInteger(m.id) || m.id < 0) return false;
+    if (!matchCategory(m) || !isValidISODate(m.date)) return false;
+    if (m.status !== 'finished') return [m.homeScore, m.awayScore].every(n => n == null || (Number.isSafeInteger(n) && n >= 0));
+    if (!opponents.has(other)) {
+      const { meetings } = compareTeams(result, code, other);
+      opponents.set(other, new Set(meetings.filter(row => row.scoreAvailable).map(row => row.id)));
+    }
+    return opponents.get(other).has(m.id);
+  });
+}
+
+async function renderDetail(result, teamCode) {
+  followState.initialize(result.teams);
+  const team = result.teams[teamCode];
+  const matches = detailMatches(result, teamCode);
+  const scorerMatches = matches.map(m => ({
+    goals: Array.isArray(m.goals) ? m.goals.filter(g => g?.team === teamCode
+      && typeof g.player === 'string' && g.player.trim() && !Object.hasOwn(Object.prototype, g.player)) : [],
+  }));
+  const topScorers = await getTeamTopScorers(team.code, scorerMatches);
   const snapshot = followState.getSnapshot();
   const followed = snapshot.teamCodes.includes(team.code);
   const lang = window.__lang || 'zh';
@@ -35,9 +62,10 @@ export default async function teamDetailView(teamCode) {
   html += `<div class="team-header">
     ${flagSVG(team.code, 'lg')}
     <div class="team-header-info">
-      <h2>${L(team.name)}</h2>
-      <p>${team.confederation || ''} · ${t('common.group')} ${team.group || ''}${team.ranking != null ? ' · ' + (lang === 'zh' ? '排名' : 'Ranking') + ' #' + team.ranking : ''}</p>
+      <h2>${teamName(result, teamCode)}</h2>
+      <p>${escape(team.confederation || '')} · ${t('common.group')} ${escape(team.group || '')}${team.ranking != null ? ' · ' + (lang === 'zh' ? '排名' : 'Ranking') + ' #' + escape(team.ranking) : ''}</p>
     </div>
+    ${comparisonEntry()}
   </div>`;
 
   html += '<div class="follow-controls"><button type="button" class="filter-btn" data-follow-action="toggle" data-team="' + team.code + '" data-follow-focus="follow-team" aria-pressed="' + followed + '">' + t(followed ? 'follow.unfollow' : 'follow.follow') + '</button></div>';
@@ -73,7 +101,7 @@ export default async function teamDetailView(teamCode) {
     html += `<div class="top-scorers">`;
     topScorers.forEach((s, i) => {
       html += `<div class="scorer-row">
-        <span><strong>${i + 1}.</strong> ${translatePlayer(s.player)} ${s.penalties > 0 ? `<span style="color:var(--text-muted);font-size:0.78rem">(${s.penalties} ${t('team.pen')})</span>` : ''}</span>
+        <span><strong>${i + 1}.</strong> ${escape(translatePlayer(s.player))} ${s.penalties > 0 ? `<span style="color:var(--text-muted);font-size:0.78rem">(${s.penalties} ${t('team.pen')})</span>` : ''}</span>
         <span class="pts" style="color:var(--accent);font-weight:800">${s.goals}</span>
       </div>`;
     });
@@ -86,9 +114,6 @@ export default async function teamDetailView(teamCode) {
   for (const m of matches) {
     const isHome = m.home.code === team.code;
     const oppCode = isHome ? m.away.code : m.home.code;
-    const oppData = isHome ? m.away : m.home;
-    // Prefer the {en,zh} name from teams.json; fall back to the match's name/nameZh.
-    const opp = allTeams[oppCode] || { name: { en: oppData.name, zh: oppData.nameZh || oppData.name }, code: oppCode };
     const myScore = isHome ? m.homeScore : m.awayScore;
     const oppScore = isHome ? m.awayScore : m.homeScore;
     // Score display: left score = left team, right score = right team
@@ -104,21 +129,21 @@ export default async function teamDetailView(teamCode) {
     html += `<div class="match-card" data-route="/match/${m.id}" role="link" tabindex="0">
       <div class="match-card-header">
         <span class="match-card-date">${formatDate(m.date)}</span>
-        <span class="match-card-stage">${stageLabel(m)}</span>
+        <span class="match-card-stage">${escape(stageLabel(m))}</span>
       </div>
       <div class="match-card-body">
         <div class="match-team home">
-          <span class="match-team-name">${isHome ? L(team.name) : L(opp.name)}</span>
+          <span class="match-team-name">${teamName(result, m.home.code, m.home)}</span>
           ${flagSVG(isHome ? team.code : oppCode)}
         </div>
         <div class="match-score" style="${resultColor ? `color:${resultColor}` : ''}">${score}</div>
         <div class="match-team away">
           ${flagSVG(isHome ? oppCode : team.code)}
-          <span class="match-team-name">${isHome ? L(opp.name) : L(team.name)}</span>
+          <span class="match-team-name">${teamName(result, m.away.code, m.away)}</span>
         </div>
       </div>
       <div class="match-card-footer">
-        <span class="venue">${translateStadium(m.stadium) || ''}</span>
+        <span class="venue">${escape(translateStadium(m.stadium) || '')}</span>
         <span>${isHome ? t('team.home') : t('team.away')}</span>
       </div>
     </div>`;
